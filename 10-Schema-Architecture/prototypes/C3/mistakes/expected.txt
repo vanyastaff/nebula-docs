@@ -1,0 +1,978 @@
+== a01_s16_field_renamed
+error[E0080]: evaluation panicked: stored values at `/max_attempts` have no place in this type. Renamed or moved? Write `was = "/max_attempts"` on the field that has them now. Gone? Write `dropped("/max_attempts")` on the type.
+   --> src/bin/a01_s16_field_renamed.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:162:13
+    |
+162 | /             stop(&[
+163 | |                 "stored values at `",
+164 | |                 row.at,
+165 | |                 "` have no place in this type. ",
+...   |
+171 | |                 "\")` on the type.",
+172 | |             ])
+    | |______________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a01_s16_field_renamed.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a02_s16_variant_renamed
+error[E0080]: evaluation panicked: `/speed` has no option `slow` any more. Renamed? `was = "slow"` on the variant. Gone? `breaks = "why"` on the field.
+   --> src/bin/a02_s16_variant_renamed.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:403:9
+    |
+403 |         self.kind(i, &r.ty, &now, r.breaks);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::kind`
+   --> prototypes/C3/core/src/audit.rs:532:21
+    |
+532 | /                     stop(&[
+533 | |                         "`",
+534 | |                         now.text(),
+535 | |                         "` has no option `",
+...   |
+539 | |                         "\"` on the variant. Gone? `breaks = \"why\"` on the field.",
+540 | |                     ])
+    | |______________________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a02_s16_variant_renamed.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a03_old_path_mistyped
+error[E0080]: evaluation panicked: `was = "/max_attemps"` on `attempts`: the last edition has no place `/max_attemps`
+   --> src/bin/a03_old_path_mistyped.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:144:5
+    |
+144 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:338:17
+    |
+338 | /                 stop(&[
+339 | |                     "`was = \"",
+340 | |                     r.was,
+341 | |                     "\"` on `",
+...   |
+345 | |                     "`",
+346 | |                 ])
+    | |__________________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a03_old_path_mistyped.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a04_new_question_without_a_word
+error[E0080]: evaluation panicked: `/region` is new and must be answered, but nobody has asked the stored nodes. Say what they mean: `absent = ..`. Or that they stop: `breaks = "why"`.
+   --> src/bin/a04_new_question_without_a_word.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:381:17
+    |
+381 | /                 stop(&[
+382 | |                     "`",
+383 | |                     now.text(),
+384 | |                     "` is new and must be answered, but nobody has asked the stored nodes. ",
+385 | |                     "Say what they mean: `absent = ..`. Or that they stop: `breaks = \"why\"`.",
+386 | |                 ])
+    | |__________________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a04_new_question_without_a_word.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a05_tighter_limit
+error[E0080]: evaluation panicked: `/max_attempts` has a tighter limit than its last edition: stored values can fall out. Say it to their owners: `breaks = "why"`
+   --> src/bin/a05_tighter_limit.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:470:21
+    |
+470 | /                     stop(&[
+471 | |                         "`",
+472 | |                         now.text(),
+473 | |                         "` has a tighter limit than its last edition: stored values can fall out. ",
+474 | |                         "Say it to their owners: `breaks = \"why\"`",
+475 | |                     ])
+    | |______________________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a05_tighter_limit.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a06_kind_changed
+error[E0080]: evaluation panicked: `/path` was `text` and is `bool`: say `was(..)` with a table, or `breaks = "why"`
+   --> src/bin/a06_kind_changed.rs:6:8
+    |
+  6 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:403:9
+    |
+403 |         self.kind(i, &r.ty, &now, r.breaks);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::kind`
+   --> prototypes/C3/core/src/audit.rs:497:13
+    |
+497 | /             stop(&[
+498 | |                 "`",
+499 | |                 now.text(),
+500 | |                 "` was `",
+...   |
+504 | |                 "`: say `was(..)` with a table, or `breaks = \"why\"`",
+505 | |             ])
+    | |______________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a06_kind_changed.rs:6:8
+  |
+6 | struct Send {
+  |        ^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a07_secret_decides
+error[E0277]: `nebula_form::Secret` cannot decide whether another field is asked
+   --> src/bin/a07_secret_decides.rs:7:16
+    |
+  7 |     #[ask(when(token == Secret::new("x")), absent = "")]
+    |                ^^^^^ the trait `Decides` is not implemented for `nebula_form::Secret`
+    |
+    = help: the following other types implement trait `Decides`:
+              Option<T>
+              Speed
+              bool
+              f64
+              i16
+              i32
+              i64
+              i8
+            and 5 others
+note: required by a bound in `give_like`
+   --> prototypes/C3/core/src/table.rs:190:24
+    |
+190 | pub fn give_like<S, T: Decides>(_: fn(&S) -> &T, v: T::Plain) -> Value {
+    |                        ^^^^^^^ required by this bound in `give_like`
+
+error[E0277]: `nebula_form::Secret` cannot decide whether another field is asked
+ --> src/bin/a07_secret_decides.rs:7:25
+  |
+7 |     #[ask(when(token == Secret::new("x")), absent = "")]
+  |                         ^^^^^^^^^^^^^^^^ the trait `Decides` is not implemented for `nebula_form::Secret`
+  |
+  = help: the following other types implement trait `Decides`:
+            Option<T>
+            Speed
+            bool
+            f64
+            i16
+            i32
+            i64
+            i8
+          and 5 others
+
+error[E0308]: mismatched types
+ --> src/bin/a07_secret_decides.rs:8:5
+  |
+8 |     path: String,
+  |     ^^^^^^^^^^^^ expected `&Option<_>`, found `&String`
+  |
+  = note: expected reference `&Option<_>`
+             found reference `&std::string::String`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+== a08_condition_on_a_plain_type
+error[E0308]: mismatched types
+ --> src/bin/a08_condition_on_a_plain_type.rs:8:5
+  |
+8 |     path: String,
+  |     ^^^^^^^^^^^^ expected `&Option<_>`, found `&String`
+  |
+  = note: expected reference `&Option<_>`
+             found reference `&std::string::String`
+
+For more information about this error, try `rustc --explain E0308`.
+== a09_condition_reads_nothing
+error[E0609]: no field `sped` on type `&Send`
+ --> src/bin/a09_condition_reads_nothing.rs:8:16
+  |
+8 |     #[ask(when(sped == Speed::Fast))]
+  |                ^^^^ unknown field
+  |
+help: a field with a similar name exists
+  |
+8 |     #[ask(when(speed == Speed::Fast))]
+  |                   +
+
+For more information about this error, try `rustc --explain E0609`.
+== a10_default_of_another_type
+error[E0308]: mismatched types
+  --> src/bin/a10_default_of_another_type.rs:10:20
+   |
+10 |     #[ask(absent = "many", limit = 1..=10)]
+   |                    ^^^^^^
+   |                    |
+   |                    expected `&u32`, found `&String`
+   |                    arguments to this function are incorrect
+   |
+   = note: expected reference `&u32`
+              found reference `&std::string::String`
+note: method defined here
+  --> prototypes/C3/core/src/table.rs:24:8
+   |
+24 |     fn give(&self) -> Value {
+   |        ^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+== a11_default_outside_of_the_limit
+error[E0080]: evaluation panicked: what `max_attempts` means when it is absent is outside of its own limit
+   --> src/bin/a11_default_outside_of_the_limit.rs:11:19
+    |
+ 11 |     max_attempts: u32,
+    |                   ^^^ evaluation of `_::_::{closure#0}::_` failed inside this call
+    |
+note: inside `sound`
+   --> prototypes/C3/core/src/audit.rs:780:70
+    |
+780 |                   Lit::Int(n) if (n as f64) < min || n as f64 > max => stop(&[
+    |  ______________________________________________________________________^
+781 | |                     "what `",
+782 | |                     rust,
+783 | |                     "` means when it is absent is outside of its own limit",
+784 | |                 ]),
+    | |__________________^ the failure occurred here
+
+For more information about this error, try `rustc --explain E0080`.
+== a12_option_with_a_default
+error: with `absent` the code always gets a value: write the type without `Option`
+  --> src/bin/a12_option_with_a_default.rs:10:11
+   |
+10 |     #[ask(absent = 3, limit = 1..=10)]
+   |           ^^^^^^
+
+== a13_circle_without_later
+warning: unused import: `nebula_form::*`
+ --> src/bin/a13_circle_without_later.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0391]: cycle detected when simplifying constant for the type system `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY`
+   --> src/bin/a13_circle_without_later.rs:4:10
+    |
+  4 | #[derive(Form)]
+    |          ^^^^
+    |
+    = note: ...which requires const-evaluating + checking `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY`...
+    = note: ...which requires caching mir of `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY` for CTFE...
+    = note: ...which requires elaborating drops for `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY`...
+    = note: ...which requires simplifying constant for the type system `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY::promoted[0]`...
+    = note: ...which requires const-evaluating + checking `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY::promoted[0]`...
+note: ...which requires optimizing promoted MIR for `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY`...
+   --> src/bin/a13_circle_without_later.rs:6:12
+    |
+  6 |     links: Vec<Link>,
+    |            ^^^
+note: ...which requires simplifying constant for the type system `nebula_form::take::<impl nebula_form::table::Ask for alloc::vec::Vec<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:162:5
+    |
+162 |     const TY: Ty = Ty::List(&T::TY);
+    |     ^^^^^^^^^^^^
+note: ...which requires const-evaluating + checking `nebula_form::take::<impl nebula_form::table::Ask for alloc::vec::Vec<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:162:30
+    |
+162 |     const TY: Ty = Ty::List(&T::TY);
+    |                              ^^^^^
+note: ...which requires simplifying constant for the type system `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY`...
+   --> src/bin/a13_circle_without_later.rs:8:10
+    |
+  8 | #[derive(Form)]
+    |          ^^^^
+    = note: ...which requires const-evaluating + checking `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY`...
+    = note: ...which requires caching mir of `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY` for CTFE...
+    = note: ...which requires elaborating drops for `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY`...
+    = note: ...which requires simplifying constant for the type system `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY::promoted[0]`...
+    = note: ...which requires const-evaluating + checking `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY::promoted[0]`...
+note: ...which requires optimizing promoted MIR for `_::<impl at src/bin/a13_circle_without_later.rs:8:10: 8:14>::TY`...
+   --> src/bin/a13_circle_without_later.rs:10:12
+    |
+ 10 |     block: Option<Box<Block>>,
+    |            ^^^^^^
+note: ...which requires simplifying constant for the type system `nebula_form::take::<impl nebula_form::table::Ask for core::option::Option<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:107:5
+    |
+107 |     const TY: Ty = T::TY;
+    |     ^^^^^^^^^^^^
+note: ...which requires const-evaluating + checking `nebula_form::take::<impl nebula_form::table::Ask for core::option::Option<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:107:20
+    |
+107 |     const TY: Ty = T::TY;
+    |                    ^^^^^
+note: ...which requires simplifying constant for the type system `nebula_form::take::<impl nebula_form::table::Ask for alloc::boxed::Box<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:152:5
+    |
+152 |     const TY: Ty = T::TY;
+    |     ^^^^^^^^^^^^
+note: ...which requires const-evaluating + checking `nebula_form::take::<impl nebula_form::table::Ask for alloc::boxed::Box<T>>::TY`...
+   --> prototypes/C3/core/src/take.rs:152:20
+    |
+152 |     const TY: Ty = T::TY;
+    |                    ^^^^^
+    = note: ...which again requires simplifying constant for the type system `_::<impl at src/bin/a13_circle_without_later.rs:4:10: 4:14>::TY`, completing the cycle
+note: cycle used when const-evaluating + checking `_::_`
+   --> src/bin/a13_circle_without_later.rs:4:10
+    |
+  4 | #[derive(Form)]
+    |          ^^^^
+    = note: for more information, see <https://rustc-dev-guide.rust-lang.org/overview.html#queries> and <https://rustc-dev-guide.rust-lang.org/query.html>
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0391`.
+== a14_type_that_cannot_be_asked
+error[E0277]: `IpAddr` cannot be asked in a form
+ --> src/bin/a14_type_that_cannot_be_asked.rs:7:11
+  |
+7 |     path: std::net::IpAddr,
+  |           ^^^^^^^^^^^^^^^^ the trait `Ask` is not implemented for `IpAddr`
+  |
+  = note: derive `Form` for it, or implement `Ask` over a known shape
+  = help: the following other types implement trait `Ask`:
+            ()
+            BTreeMap<std::string::String, T>
+            Box<T>
+            Decimal
+            Duration
+            Option<T>
+            Patch<T>
+            Send
+          and 22 others
+
+error[E0277]: `IpAddr` cannot be asked in a form
+   --> src/bin/a14_type_that_cannot_be_asked.rs:4:10
+    |
+  4 | #[derive(Form)]
+    |          ^^^^ the trait `Ask` is not implemented for `IpAddr`
+    |
+    = note: derive `Form` for it, or implement `Ask` over a known shape
+    = help: the following other types implement trait `Ask`:
+              ()
+              BTreeMap<std::string::String, T>
+              Box<T>
+              Decimal
+              Duration
+              Option<T>
+              Patch<T>
+              Send
+            and 22 others
+note: required by a bound in `pick`
+   --> prototypes/C3/core/src/take.rs:324:16
+    |
+324 | pub fn pick<T: Ask>(o: &mut BTreeMap<String, Tree>, key: &'static str) -> Result<T, Broken> {
+    |                ^^^ required by this bound in `pick`
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+== a15_limit_on_a_text
+error[E0080]: evaluation panicked: `path` is `text`, and `limit` is for numbers; `length` is for texts and lists
+   --> src/bin/a15_limit_on_a_text.rs:8:11
+    |
+  8 |     path: String,
+    |           ^^^^^^ evaluation of `_::_::{closure#0}::_` failed inside this call
+    |
+note: inside `sound`
+   --> prototypes/C3/core/src/audit.rs:755:13
+    |
+755 | /             stop(&[
+756 | |                 "`",
+757 | |                 rust,
+758 | |                 "` is `",
+759 | |                 k,
+760 | |                 "`, and `limit` is for numbers; `length` is for texts and lists",
+761 | |             ])
+    | |______________^ the failure occurred here
+
+For more information about this error, try `rustc --explain E0080`.
+== a16_a_setting_that_nobody_reads
+error: unknown word; known are `key`, `absent`, `start`, `limit`, `length`, `matches`, `unique_by`, `check`, `when`, `must`, `within`, `was`, `follow`, `breaks`, `fixed`, `by_hand`, `empty`, `each`, `format`, `max_bytes`, `later`, `label`, `help`, `example`, `group`, `look`, `flat`, `rest`, `case`, `loads`, `accept`, `max_size`
+ --> src/bin/a16_a_setting_that_nobody_reads.rs:7:11
+  |
+7 |     #[ask(limt = 1..=5)]
+  |           ^^^^
+
+warning: unused import: `nebula_form::*`
+ --> src/bin/a16_a_setting_that_nobody_reads.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+== a17_settings_at_the_wrong_place
+error: unknown word; known are `rule`
+ --> src/bin/a17_settings_at_the_wrong_place.rs:6:12
+  |
+6 |     #[form(nobody(a))]
+  |            ^^^^^^
+
+error: nobody reads `#[form(..)]` here; this place has `#[ask(..)]`
+  --> src/bin/a17_settings_at_the_wrong_place.rs:14:5
+   |
+14 |     #[form(limit = 1..=5)]
+   |     ^
+
+error: nobody reads `#[ask(..)]` here; this place has `#[form(..)]`
+  --> src/bin/a17_settings_at_the_wrong_place.rs:18:1
+   |
+18 | #[ask(limit = 1..=5)]
+   | ^
+
+warning: unused import: `nebula_form::*`
+ --> src/bin/a17_settings_at_the_wrong_place.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+== a18_flat_with_a_key_twice
+error[E0080]: evaluation panicked: the key `limit` of `limit` stands in the flat `page` too: two answers cannot stand at one place
+   --> src/bin/a18_flat_with_a_key_twice.rs:8:10
+    |
+  8 | #[derive(Form)]
+    |          ^^^^ evaluation of `_::_` failed inside this call
+    |
+note: inside `whole`
+   --> prototypes/C3/core/src/audit.rs:647:25
+    |
+647 | /                         stop(&[
+648 | |                             "the key `",
+649 | |                             o.key,
+650 | |                             "` of `",
+...   |
+654 | |                             "` too: two answers cannot stand at one place",
+655 | |                         ])
+    | |__________________________^ the failure occurred here
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused import: `nebula_form`
+ --> src/bin/a18_flat_with_a_key_twice.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0080`.
+== a19_computed_without_a_case
+error[E0080]: evaluation panicked: `e`: say once when `b` is asked: `case(..: when(..), ..: otherwise)`
+   --> src/bin/a19_computed_without_a_case.rs:9:10
+    |
+  9 | #[derive(Form)]
+    |          ^^^^ evaluation of `_::_` failed inside this call
+    |
+note: inside `whole`
+   --> prototypes/C3/core/src/audit.rs:674:13
+    |
+674 |             cases(r.rust, a, r.cases)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::cases`
+   --> prototypes/C3/core/src/audit.rs:699:13
+    |
+699 | /             stop(&[
+700 | |                 "`",
+701 | |                 rust,
+702 | |                 "`: say once when `",
+703 | |                 a.arms[i].key,
+704 | |                 "` is asked: `case(..: when(..), ..: otherwise)`",
+705 | |             ])
+    | |______________^ the failure occurred here
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0080]: evaluation panicked: `e`: say once when `a` is asked: `case(..: when(..), ..: otherwise)`
+   --> src/bin/a19_computed_without_a_case.rs:16:10
+    |
+ 16 | #[derive(Form)]
+    |          ^^^^ evaluation of `_::_` failed inside this call
+    |
+note: inside `whole`
+   --> prototypes/C3/core/src/audit.rs:674:13
+    |
+674 |             cases(r.rust, a, r.cases)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::cases`
+   --> prototypes/C3/core/src/audit.rs:699:13
+    |
+699 | /             stop(&[
+700 | |                 "`",
+701 | |                 rust,
+702 | |                 "`: say once when `",
+703 | |                 a.arms[i].key,
+704 | |                 "` is asked: `case(..: when(..), ..: otherwise)`",
+705 | |             ])
+    | |______________^ the failure occurred here
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused import: `nebula_form`
+ --> src/bin/a19_computed_without_a_case.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0080`.
+== a20_a_loader_needs_a_secret
+warning: unused import: `nebula_form_derive::Form`
+ --> src/bin/a20_a_loader_needs_a_secret.rs:2:5
+  |
+2 | use nebula_form_derive::Form;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `nebula_form::Secret` cannot decide whether another field is asked
+  --> src/bin/a20_a_loader_needs_a_secret.rs:6:18
+   |
+ 6 |     type Needs = (Secret,);
+   |                  ^^^^^^^^^ the trait `Decides` is not implemented for `nebula_form::Secret`
+   |
+   = help: the following other types implement trait `Decides`:
+             Option<T>
+             bool
+             f64
+             i16
+             i32
+             i64
+             i8
+             std::string::String
+           and 4 others
+   = note: required for `nebula_form::Secret` to implement `Need`
+   = note: required for `(nebula_form::Secret,)` to implement `Needs`
+note: required by a bound in `nebula_form::Load::Needs`
+  --> prototypes/C3/core/src/loads.rs:69:17
+   |
+67 | pub trait Load: Send + Sync + 'static {
+68 |     const ID: &'static str;
+69 |     type Needs: Needs;
+   |                 ^^^^^ required by this bound in `Load::Needs`
+
+For more information about this error, try `rustc --explain E0277`.
+== a21_a_loader_with_another_answer
+error[E0308]: mismatched types
+   --> src/bin/a21_a_loader_with_another_answer.rs:15:19
+    |
+ 15 |     #[ask(loads(L(schema)))]
+    |                   ^^^^^^
+    |                   |
+    |                   expected `&u32`, found `&String`
+    |                   arguments to this function are incorrect
+    |
+    = note: expected reference `&u32`
+               found reference `&std::string::String`
+note: function defined here
+   --> prototypes/C3/core/src/loads.rs:259:8
+    |
+259 | pub fn the<T>(_: &T) -> T {
+    |        ^^^
+
+For more information about this error, try `rustc --explain E0308`.
+== a22_an_order_of_texts
+error[E0277]: a `std::string::String` has no order that a form knows
+   --> src/bin/a22_an_order_of_texts.rs:4:10
+    |
+  4 | #[derive(Form)]
+    |          ^^^^ the trait `HasOrder` is not implemented for `std::string::String`
+    |
+    = help: the following other types implement trait `HasOrder`:
+              Decimal
+              Duration
+              Option<T>
+              chrono::datetime::DateTime<chrono::offset::fixed::FixedOffset>
+              chrono::naive::date::NaiveDate
+              f64
+              i16
+              i32
+            and 6 others
+note: required by a bound in `nebula_form::one_order`
+   --> prototypes/C3/core/src/kinds.rs:893:24
+    |
+893 | pub fn one_order<S, A: HasOrder, B: HasOrder<Unit = A::Unit>>(_: fn(&S) -> &A, _: fn(&S) -> &B) {}
+    |                        ^^^^^^^^ required by this bound in `one_order`
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused import: `nebula_form`
+ --> src/bin/a22_an_order_of_texts.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0277`.
+== a23_accept_on_a_text
+error[E0277]: `accept` and `max_size` stand on a `File`, not on a `std::string::String`
+   --> src/bin/a23_accept_on_a_text.rs:7:8
+    |
+  7 |     a: String,
+    |        ^^^^^^ the trait `IsFile` is not implemented for `std::string::String`
+    |
+help: the following other types implement trait `IsFile`
+   --> prototypes/C3/core/src/file.rs:345:1
+    |
+345 | impl IsFile for File {}
+    | ^^^^^^^^^^^^^^^^^^^^ `nebula_form::File`
+346 | impl IsFile for Option<File> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Option<nebula_form::File>`
+347 | impl IsFile for Patch<File> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Patch<nebula_form::File>`
+note: required by a bound in `nebula_form::is_file`
+   --> prototypes/C3/core/src/file.rs:349:19
+    |
+349 | pub fn is_file<T: IsFile>() {}
+    |                   ^^^^^^ required by this bound in `is_file`
+
+warning: unused import: `nebula_form`
+ --> src/bin/a23_accept_on_a_text.rs:1:5
+  |
+1 | use nebula_form::*;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0277`.
+== a24_a_secret_made_plain
+error[E0080]: evaluation panicked: `/token` was a secret. No word makes it readable: write `dropped("/token")` on the type and ask anew under another name
+   --> src/bin/a24_a_secret_made_plain.rs:7:8
+    |
+  7 | struct Send {
+    |        ^^^^ evaluation of `_::AUDIT` failed inside this call
+    |
+note: inside `audit::<4>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<4>::row`
+   --> prototypes/C3/core/src/audit.rs:392:13
+    |
+392 | /             stop(&[
+393 | |                 "`",
+394 | |                 now.text(),
+395 | |                 "` was a secret. No word makes it readable: write `dropped(\"",
+396 | |                 at.text(),
+397 | |                 "\")` on the type and ask anew under another name",
+398 | |             ])
+    | |______________^ the failure occurred here
+
+note: erroneous constant encountered
+ --> src/bin/a24_a_secret_made_plain.rs:7:8
+  |
+7 | struct Send {
+  |        ^^^^
+
+warning: unused import: `nebula_form`
+ --> src/bin/a24_a_secret_made_plain.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0080`.
+== a25_q1_input_renamed_without_was
+error[E0080]: evaluation panicked: `/instant` is new and must be answered, but nobody has asked the stored nodes. Say what they mean: `absent = ..`. Or that they stop: `breaks = "why"`.
+   --> src/bin/a25_q1_input_renamed_without_was.rs:25:16
+    |
+ 25 |     pub struct DateTime {
+    |                ^^^^^^^^ evaluation of `v2::_::AUDIT` failed inside this call
+    |
+note: inside `audit::<10>`
+   --> prototypes/C3/core/src/audit.rs:146:5
+    |
+146 |     a.ty(ty, P::NEW, P::NEW, 0, dropped, "");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<10>::ty`
+   --> prototypes/C3/core/src/audit.rs:245:21
+    |
+245 |                     self.row(&t.rows[i], now, old, scope, drops);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::Audit::<10>::row`
+   --> prototypes/C3/core/src/audit.rs:381:17
+    |
+381 | /                 stop(&[
+382 | |                     "`",
+383 | |                     now.text(),
+384 | |                     "` is new and must be answered, but nobody has asked the stored nodes. ",
+385 | |                     "Say what they mean: `absent = ..`. Or that they stop: `breaks = \"why\"`.",
+386 | |                 ])
+    | |__________________^ the failure occurred here
+
+note: erroneous constant encountered
+  --> src/bin/a25_q1_input_renamed_without_was.rs:25:16
+   |
+25 |     pub struct DateTime {
+   |                ^^^^^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+== a26_empty_on_a_number
+warning: unused import: `nebula_form::*`
+ --> src/bin/a26_empty_on_a_number.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0080]: evaluation panicked: `n` is `int`, and `empty` is for texts
+   --> src/bin/a26_empty_on_a_number.rs:7:8
+    |
+  7 |     n: u32,
+    |        ^^^ evaluation of `_::_::{closure#0}::_` failed inside this call
+    |
+note: inside `sound`
+   --> prototypes/C3/core/src/audit.rs:766:13
+    |
+766 |             stop(&["`", rust, "` is `", k, "`, and `", l.id, "` is for texts"])
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+
+For more information about this error, try `rustc --explain E0080`.
+== a27_an_order_of_texts_in_a_condition
+warning: unused import: `nebula_form::*`
+ --> src/bin/a27_an_order_of_texts_in_a_condition.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: a `std::string::String` has no order that a form knows
+   --> src/bin/a27_an_order_of_texts_in_a_condition.rs:7:16
+    |
+  7 |     #[ask(when(name > "b"))]
+    |                ^^^^ the trait `HasOrder` is not implemented for `std::string::String`
+    |
+    = help: the following other types implement trait `HasOrder`:
+              Decimal
+              Duration
+              Option<T>
+              chrono::datetime::DateTime<chrono::offset::fixed::FixedOffset>
+              chrono::naive::date::NaiveDate
+              f64
+              i16
+              i32
+            and 6 others
+note: required by a bound in `in_order`
+   --> prototypes/C3/core/src/table.rs:196:23
+    |
+196 | pub fn in_order<S, T: crate::HasOrder>(_: fn(&S) -> &T) {}
+    |                       ^^^^^^^^^^^^^^^ required by this bound in `in_order`
+
+For more information about this error, try `rustc --explain E0277`.
+== a28_owed_when_on_a_plain_type
+warning: unused import: `nebula_form::*`
+ --> src/bin/a28_owed_when_on_a_plain_type.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: mismatched types
+ --> src/bin/a28_owed_when_on_a_plain_type.rs:8:5
+  |
+8 |     x: String,
+  |     ^^^^^^^^^ expected `&Option<_>`, found `&String`
+  |
+  = note: expected reference `&Option<_>`
+             found reference `&std::string::String`
+
+For more information about this error, try `rustc --explain E0308`.
+== a29_each_without_rows
+warning: unused import: `nebula_form::*`
+ --> src/bin/a29_each_without_rows.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `u32` has no rows, so `each(..)` says nothing
+   --> src/bin/a29_each_without_rows.rs:7:8
+    |
+  7 |     x: u32,
+    |        ^^^ the trait `Rows` is not implemented for `u32`
+    |
+help: the following other types implement trait `Rows`
+   --> prototypes/C3/core/src/take.rs:285:1
+    |
+285 | impl<T: Ask> Rows for Vec<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Vec<T>`
+...
+288 | impl<T: Ask> Rows for BTreeMap<String, T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BTreeMap<std::string::String, T>`
+...
+291 | impl<T: Rows> Rows for Option<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Option<T>`
+...
+294 | impl<T: Rows> Rows for Patch<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Patch<T>`
+
+For more information about this error, try `rustc --explain E0277`.
+== a30_by_hand_and_fixed
+error: `by_hand` (nothing from outside) says more than `fixed` (no program): write one
+ --> src/bin/a30_by_hand_and_fixed.rs:6:11
+  |
+6 |     #[ask(by_hand, fixed)]
+  |           ^^^^^^^
+
+warning: unused import: `nebula_form::*`
+ --> src/bin/a30_by_hand_and_fixed.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+== a31_one_key_two_kinds_in_a_computed_enum
+warning: unused import: `nebula_form::*`
+ --> src/bin/a31_one_key_two_kinds_in_a_computed_enum.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0080]: evaluation panicked: the key `x` of `p` asks for two kinds of answers in two alternatives
+   --> src/bin/a31_one_key_two_kinds_in_a_computed_enum.rs:10:10
+    |
+ 10 | #[derive(Form)]
+    |          ^^^^ evaluation of `_::_` failed inside this call
+    |
+note: inside `whole`
+   --> prototypes/C3/core/src/audit.rs:674:13
+    |
+674 |             cases(r.rust, a, r.cases)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::cases`
+   --> prototypes/C3/core/src/audit.rs:721:21
+    |
+721 |                     alike(rust, other, of)
+    |                     ^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nebula_form::audit::alike`
+   --> prototypes/C3/core/src/audit.rs:597:17
+    |
+597 | /                 stop(&[
+598 | |                     "the key `",
+599 | |                     r.key,
+600 | |                     "` of `",
+601 | |                     own,
+602 | |                     "` asks for two kinds of answers in two alternatives",
+603 | |                 ])
+    | |__________________^ the failure occurred here
+    = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0080`.
+== a32_an_unknown_format
+error: known formats are `url`, `email`, `uuid`, `time`, `int64`, `iso_duration`
+ --> src/bin/a32_an_unknown_format.rs:6:11
+  |
+6 |     #[ask(format = "urll")]
+  |           ^^^^^^
+
+warning: unused import: `nebula_form::*`
+ --> src/bin/a32_an_unknown_format.rs:2:5
+  |
+2 | use nebula_form::*;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+

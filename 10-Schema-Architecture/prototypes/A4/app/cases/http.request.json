@@ -1,0 +1,386 @@
+{
+  "cases": [
+    {
+      "draft": {
+        "data": {
+          "path": "/"
+        }
+      },
+      "errors": []
+    },
+    {
+      "draft": {
+        "data": {
+          "path": ""
+        }
+      },
+      "errors": [
+        [
+          "/path",
+          "required"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "max_attempts": 40,
+          "path": "/"
+        }
+      },
+      "errors": [
+        [
+          "/max_attempts",
+          "range"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "headers": [
+            {
+              "name": "a",
+              "value": "1"
+            },
+            {
+              "name": "a",
+              "value": "2"
+            }
+          ],
+          "path": "/"
+        }
+      },
+      "errors": [
+        [
+          "/headers",
+          "unique_by"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "path": null
+        },
+        "sources": [
+          {
+            "kind": "expression",
+            "path": "/path",
+            "text": "$x"
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "form": {
+    "form_version": 3,
+    "root": {
+      "is": "record",
+      "items": [
+        {
+          "absent": {
+            "arm": "GET"
+          },
+          "ask": "method",
+          "type": {
+            "arms": [
+              {
+                "arm": "GET",
+                "label": "Get"
+              },
+              {
+                "arm": "POST",
+                "label": "Post"
+              },
+              {
+                "arm": "PUT",
+                "label": "Put"
+              },
+              {
+                "arm": "PATCH",
+                "label": "Patch"
+              },
+              {
+                "arm": "DELETE",
+                "label": "Delete"
+              },
+              {
+                "arm": "HEAD",
+                "label": "Head"
+              },
+              {
+                "arm": "OPTIONS",
+                "label": "Options"
+              }
+            ],
+            "is": "choice",
+            "name": "HttpMethod",
+            "wire": "name"
+          },
+          "view": {
+            "label": "Method"
+          }
+        },
+        {
+          "absent": "refused",
+          "ask": "path",
+          "empty": false,
+          "type": {
+            "is": "text"
+          },
+          "view": {
+            "example": "/orders/42",
+            "help": "Starts with / and is added to the base URL of the resource.",
+            "label": "Path"
+          }
+        },
+        {
+          "absent": "empty",
+          "ask": "query",
+          "type": {
+            "is": "list",
+            "of": {
+              "is": "record",
+              "items": [
+                {
+                  "absent": "refused",
+                  "ask": "name",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Name"
+                  }
+                },
+                {
+                  "absent": "refused",
+                  "ask": "value",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Value"
+                  }
+                }
+              ],
+              "name": "Parameter"
+            }
+          },
+          "view": {
+            "label": "Query",
+            "widget": "key_value"
+          }
+        },
+        {
+          "absent": "empty",
+          "ask": "headers",
+          "limits": {
+            "unique_by": [
+              "name"
+            ]
+          },
+          "type": {
+            "is": "list",
+            "of": {
+              "is": "record",
+              "items": [
+                {
+                  "absent": "refused",
+                  "ask": "name",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Name"
+                  }
+                },
+                {
+                  "absent": "refused",
+                  "ask": "value",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Value"
+                  }
+                }
+              ],
+              "name": "Parameter"
+            }
+          },
+          "view": {
+            "help": "The credential comes from the resource and cannot be set here.",
+            "label": "Headers",
+            "widget": "key_value"
+          }
+        },
+        {
+          "absent": {
+            "arm": "none"
+          },
+          "ask": "body",
+          "type": {
+            "arms": [
+              {
+                "arm": "none",
+                "label": "None"
+              },
+              {
+                "arm": "json",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "json",
+                    "type": {
+                      "is": "json"
+                    },
+                    "view": {
+                      "label": "JSON"
+                    }
+                  }
+                ],
+                "label": "JSON"
+              },
+              {
+                "arm": "form",
+                "items": [
+                  {
+                    "absent": "empty",
+                    "ask": "fields",
+                    "type": {
+                      "is": "list",
+                      "of": {
+                        "is": "record",
+                        "items": [
+                          {
+                            "absent": "refused",
+                            "ask": "name",
+                            "empty": false,
+                            "type": {
+                              "is": "text"
+                            },
+                            "view": {
+                              "label": "Name"
+                            }
+                          },
+                          {
+                            "absent": "refused",
+                            "ask": "value",
+                            "empty": false,
+                            "type": {
+                              "is": "text"
+                            },
+                            "view": {
+                              "label": "Value"
+                            }
+                          }
+                        ],
+                        "name": "Parameter"
+                      }
+                    },
+                    "view": {
+                      "label": "Fields",
+                      "widget": "key_value"
+                    }
+                  }
+                ],
+                "label": "Form"
+              },
+              {
+                "arm": "text",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "text",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Text",
+                      "widget": "textarea"
+                    }
+                  },
+                  {
+                    "absent": {
+                      "is": "text/plain; charset=utf-8"
+                    },
+                    "ask": "content_type",
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "example": "application/xml",
+                      "label": "Content type"
+                    }
+                  }
+                ],
+                "label": "Text"
+              }
+            ],
+            "is": "choice",
+            "name": "Body",
+            "wire": "mode/value"
+          },
+          "view": {
+            "label": "Body"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "idempotency_key",
+          "type": {
+            "is": "text"
+          },
+          "view": {
+            "example": "order-42",
+            "help": "For POST and PATCH, when the API supports the Idempotency-Key header.",
+            "label": "Idempotency key"
+          }
+        },
+        {
+          "absent": {
+            "is": false
+          },
+          "ask": "accept_rejections",
+          "type": {
+            "is": "bool"
+          },
+          "view": {
+            "help": "Pass on an answer such as 404 or 422 instead of failing.",
+            "label": "Return refusals"
+          }
+        },
+        {
+          "absent": {
+            "is": 3
+          },
+          "ask": "max_attempts",
+          "limits": {
+            "range": [
+              1,
+              10
+            ]
+          },
+          "type": {
+            "bounds": [
+              "0",
+              "4294967295"
+            ],
+            "is": "int"
+          },
+          "view": {
+            "label": "Attempts"
+          }
+        }
+      ],
+      "name": "RequestInput"
+    }
+  }
+}

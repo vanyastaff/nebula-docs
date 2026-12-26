@@ -1,0 +1,25 @@
+[
+  {
+    "document": {
+      "database": "d",
+      "host": "h"
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "database": "",
+      "host": "h/x",
+      "port": 0,
+      "statement_timeout_ms": 240001
+    },
+    "says": [
+      "/database required",
+      "/host pattern",
+      "/port range",
+      "/statement_timeout_ms range"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "document": {
+      "cases": [
+        {
+          "condition": {
+            "mode": "all",
+            "value": {
+              "all": [
+                {
+                  "mode": "leaf",
+                  "value": {
+                    "field": "",
+                    "op": "eq"
+                  }
+                }
+              ]
+            }
+          },
+          "port": "p"
+        }
+      ]
+    },
+    "says": [
+      "/cases/0/condition/value/all/0/value/field required"
+    ]
+  }
+]

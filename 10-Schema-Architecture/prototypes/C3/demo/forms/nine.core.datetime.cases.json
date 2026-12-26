@@ -1,0 +1,57 @@
+[
+  {
+    "document": {
+      "format": "",
+      "input": "x",
+      "op": "format"
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "input": "x",
+      "op": "format"
+    },
+    "says": [
+      "/format required"
+    ]
+  },
+  {
+    "document": {
+      "data": null,
+      "format": "%Y",
+      "input": "x",
+      "op": "parse"
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "amount": -1,
+      "input": "x",
+      "op": "add",
+      "unit": "days"
+    },
+    "says": [
+      "/amount range"
+    ]
+  },
+  {
+    "document": {
+      "data": [
+        1
+      ],
+      "from": "x",
+      "op": "diff",
+      "to": "y",
+      "unit": "days"
+    },
+    "says": [
+      "/data wrong_kind"
+    ]
+  }
+]

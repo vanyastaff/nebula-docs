@@ -1,0 +1,3 @@
+[workspace]
+members = ["form", "serde", "locked"]
+resolver = "3"

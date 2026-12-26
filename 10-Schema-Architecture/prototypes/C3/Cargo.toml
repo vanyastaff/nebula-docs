@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["core", "derive", "acme", "demo"]
+exclude = ["mistakes", "cost"]
+[workspace.package]
+edition = "2024"
+version = "0.0.0"
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# The law test tries tens of thousands of forms.
+[profile.test]
+opt-level = 1

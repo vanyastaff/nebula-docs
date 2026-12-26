@@ -1,0 +1,7 @@
+[package]
+name = "old"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+form = { path = "../core" }
+app = { path = "../app" }

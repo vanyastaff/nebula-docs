@@ -1,0 +1,215 @@
+{
+  "cases": [
+    {
+      "draft": {
+        "data": {}
+      },
+      "errors": [
+        [
+          "",
+          "wrong_kind"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "rows": 1
+        }
+      },
+      "errors": [
+        [
+          "",
+          "wrong_kind"
+        ]
+      ]
+    }
+  ],
+  "form": {
+    "defs": {
+      "Filter": {
+        "arms": [
+          {
+            "arm": "all",
+            "items": [
+              {
+                "absent": "empty",
+                "ask": "of",
+                "type": {
+                  "is": "list",
+                  "of": {
+                    "is": "ref",
+                    "of": "Filter"
+                  }
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "All"
+          },
+          {
+            "arm": "any",
+            "items": [
+              {
+                "absent": "empty",
+                "ask": "of",
+                "type": {
+                  "is": "list",
+                  "of": {
+                    "is": "ref",
+                    "of": "Filter"
+                  }
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "Any"
+          },
+          {
+            "arm": "not",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "of",
+                "type": {
+                  "is": "ref",
+                  "of": "Filter"
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "Not"
+          },
+          {
+            "arm": "is",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "field",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "Field"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "value",
+                "type": {
+                  "is": "json"
+                },
+                "view": {
+                  "label": "Value"
+                }
+              }
+            ],
+            "label": "Is"
+          }
+        ],
+        "is": "choice",
+        "name": "Filter",
+        "wire": "mode/value"
+      }
+    },
+    "form_version": 3,
+    "root": {
+      "arms": [
+        {
+          "arm": "all",
+          "items": [
+            {
+              "absent": "empty",
+              "ask": "of",
+              "type": {
+                "is": "list",
+                "of": {
+                  "is": "ref",
+                  "of": "Filter"
+                }
+              },
+              "view": {
+                "label": "Of"
+              }
+            }
+          ],
+          "label": "All"
+        },
+        {
+          "arm": "any",
+          "items": [
+            {
+              "absent": "empty",
+              "ask": "of",
+              "type": {
+                "is": "list",
+                "of": {
+                  "is": "ref",
+                  "of": "Filter"
+                }
+              },
+              "view": {
+                "label": "Of"
+              }
+            }
+          ],
+          "label": "Any"
+        },
+        {
+          "arm": "not",
+          "items": [
+            {
+              "absent": "refused",
+              "ask": "of",
+              "type": {
+                "is": "ref",
+                "of": "Filter"
+              },
+              "view": {
+                "label": "Of"
+              }
+            }
+          ],
+          "label": "Not"
+        },
+        {
+          "arm": "is",
+          "items": [
+            {
+              "absent": "refused",
+              "ask": "field",
+              "empty": false,
+              "type": {
+                "is": "text"
+              },
+              "view": {
+                "label": "Field"
+              }
+            },
+            {
+              "absent": "refused",
+              "ask": "value",
+              "type": {
+                "is": "json"
+              },
+              "view": {
+                "label": "Value"
+              }
+            }
+          ],
+          "label": "Is"
+        }
+      ],
+      "is": "choice",
+      "name": "Filter",
+      "wire": "mode/value"
+    }
+  }
+}

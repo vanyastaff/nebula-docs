@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "draft": {
+        "data": {
+          "from": "2026-12-01",
+          "gross": "10.00",
+          "net": "9.99",
+          "until": "2026-11-30"
+        }
+      },
+      "errors": [
+        [
+          "",
+          "ordered"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "from": "2026-02-30",
+          "gross": "1",
+          "net": "12,5",
+          "scan": "https://x/a.pdf"
+        }
+      },
+      "errors": [
+        [
+          "/from",
+          "date"
+        ],
+        [
+          "/net",
+          "decimal"
+        ]
+      ]
+    }
+  ],
+  "form": {
+    "form_version": 3,
+    "root": {
+      "is": "record",
+      "items": [
+        {
+          "absent": "refused",
+          "ask": "from",
+          "empty": false,
+          "type": {
+            "id": "date",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "From"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "until",
+          "type": {
+            "id": "date",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "Until"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "send_at",
+          "type": {
+            "id": "instant",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "Send at"
+          }
+        },
+        {
+          "absent": "refused",
+          "ask": "net",
+          "empty": false,
+          "type": {
+            "id": "decimal",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "Net"
+          }
+        },
+        {
+          "absent": "refused",
+          "ask": "gross",
+          "empty": false,
+          "limits": {
+            "range": [
+              0.01,
+              99999.99
+            ]
+          },
+          "type": {
+            "id": "decimal",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "Gross"
+          }
+        },
+        {
+          "absent": {
+            "is": 0.19
+          },
+          "ask": "tax",
+          "limits": {
+            "range": [
+              0,
+              0.5
+            ]
+          },
+          "type": {
+            "is": "float"
+          },
+          "view": {
+            "label": "Tax"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "scan",
+          "limits": {
+            "accept": [
+              "application/pdf",
+              "image/*"
+            ],
+            "size": [
+              1,
+              5000000
+            ]
+          },
+          "type": {
+            "is": "file"
+          },
+          "view": {
+            "label": "Scan"
+          }
+        }
+      ],
+      "limits": {
+        "ordered": [
+          "from",
+          "until"
+        ],
+        "ordered#2": [
+          "net",
+          "gross"
+        ]
+      },
+      "name": "Invoice"
+    }
+  }
+}

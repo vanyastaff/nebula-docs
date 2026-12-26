@@ -1,0 +1,247 @@
+{
+  "editions": [
+    {
+      "form": {
+        "record": [
+          {
+            "key": "amount",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 9223372036854775807,
+                    "min": 0
+                  },
+                  "id": "range"
+                }
+              ],
+              "is": "int"
+            },
+            "when": {
+              "any": [
+                {
+                  "is": [
+                    {
+                      "path": "/op"
+                    },
+                    [
+                      "add"
+                    ]
+                  ]
+                },
+                {
+                  "is": [
+                    {
+                      "path": "/op"
+                    },
+                    [
+                      "subtract"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "absent": "nothing",
+            "key": "data",
+            "shape": {
+              "map": {
+                "is": "open"
+              }
+            }
+          },
+          {
+            "absent": {
+              "must_when": {
+                "is": [
+                  {
+                    "path": "/op"
+                  },
+                  [
+                    "format"
+                  ]
+                ]
+              }
+            },
+            "key": "format",
+            "shape": {
+              "empty": true,
+              "is": "text"
+            },
+            "when": {
+              "any": [
+                {
+                  "is": [
+                    {
+                      "path": "/op"
+                    },
+                    [
+                      "format"
+                    ]
+                  ]
+                },
+                {
+                  "is": [
+                    {
+                      "path": "/op"
+                    },
+                    [
+                      "parse"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "key": "from",
+            "shape": {
+              "is": "text"
+            },
+            "when": {
+              "is": [
+                {
+                  "path": "/op"
+                },
+                [
+                  "diff"
+                ]
+              ]
+            }
+          },
+          {
+            "key": "input",
+            "shape": {
+              "is": "text"
+            },
+            "when": {
+              "not": {
+                "is": [
+                  {
+                    "path": "/op"
+                  },
+                  [
+                    "diff"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "key": "op",
+            "shape": {
+              "choice": [
+                "add",
+                "diff",
+                "format",
+                "parse",
+                "subtract"
+              ]
+            }
+          },
+          {
+            "key": "to",
+            "shape": {
+              "is": "text"
+            },
+            "when": {
+              "is": [
+                {
+                  "path": "/op"
+                },
+                [
+                  "diff"
+                ]
+              ]
+            }
+          },
+          {
+            "absent": {
+              "means": 0
+            },
+            "key": "tz_offset_seconds",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 2147483647,
+                    "min": -2147483648
+                  },
+                  "id": "range"
+                }
+              ],
+              "is": "int"
+            },
+            "when": {
+              "is": [
+                {
+                  "path": "/op"
+                },
+                [
+                  "format"
+                ]
+              ]
+            }
+          },
+          {
+            "absent": {
+              "means": "days"
+            },
+            "key": "unit",
+            "shape": {
+              "choice": [
+                "days",
+                "hours",
+                "minutes",
+                "seconds"
+              ]
+            },
+            "when": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "is": [
+                        {
+                          "path": "/op"
+                        },
+                        [
+                          "add"
+                        ]
+                      ]
+                    },
+                    {
+                      "is": [
+                        {
+                          "path": "/op"
+                        },
+                        [
+                          "subtract"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "is": [
+                    {
+                      "path": "/op"
+                    },
+                    [
+                      "diff"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "id": "f:07f09c1a3c5e6232",
+      "moves": {},
+      "words": []
+    }
+  ],
+  "form": "core.datetime"
+}

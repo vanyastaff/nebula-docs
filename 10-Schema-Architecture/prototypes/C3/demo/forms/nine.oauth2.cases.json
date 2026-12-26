@@ -1,0 +1,36 @@
+[
+  {
+    "document": {
+      "mode": "client_credentials",
+      "value": {
+        "auth_style": "header",
+        "client": {
+          "client_id": "a",
+          "client_secret": "S"
+        },
+        "token_url": "https://t"
+      }
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "mode": "client_credentials",
+      "value": {
+        "auth_style": "head",
+        "client": {
+          "client_id": "a",
+          "client_secret": ""
+        },
+        "token_url": "t"
+      }
+    },
+    "says": [
+      "/value/auth_style not_an_option",
+      "/value/client/client_secret required",
+      "/value/token_url pattern"
+    ]
+  }
+]

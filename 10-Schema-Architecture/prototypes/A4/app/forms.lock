@@ -1,0 +1,184 @@
+# Released forms, written by the release tool. path, kind, type, when absent, limits; between them a tab.
+[orders.payout@1 aeac861ed983790c]
+/	record	Payout	required
+/database	use	postgres.database	required
+/sql	text		required	outside="data"
+/to	list		empty
+/to/*	record	Receiver	required
+/to/*/id	text		required
+/to/*/channel	choice	Channel	required
+/to/*/channel/mail	arm		required
+/to/*/channel/bank	arm		required
+/to/*/channel/hook	arm		required
+/to/*/?target/mail	case	Eq("channel", arm("mail"))		@channel=/to/*/channel
+/to/*/?target/mail/mail	text		required
+/to/*/?target/mail/copy	list		empty
+/to/*/?target/mail/copy/*	text		required
+/to/*/?target/bank	case	Eq("channel", arm("bank"))		@channel=/to/*/channel
+/to/*/?target/bank/iban	text		required
+/to/*/?target/hook	case	nothing before it holds		@channel=/to/*/channel
+/to/*/?target/hook/url	text		required
+/to/*/?target/hook/sign	secret		required
+/auth	choice	Auth	=arm("none")
+/auth/none	arm		required
+/auth/basic	arm		required
+/auth/basic/user	text		required
+/auth/basic/password	secret		required
+/auth/bearer	arm		required
+/auth/bearer/token	secret		required
+/auth/api_key	arm		required
+/auth/api_key/place	choice	Place	=arm("header")
+/auth/api_key/place/header	arm		required
+/auth/api_key/place/query	arm		required
+/auth/api_key/name	text		required
+/auth/api_key/key	secret		required
+/auth/digest	arm		required
+/auth/digest/user	text		required
+/auth/digest/password	secret		required
+/auth/hmac	arm		required
+/auth/hmac/key	secret		required	length=[16,null]
+/auth/hmac/hash	choice	Hash	=arm("SHA256")
+/auth/hmac/hash/SHA256	arm		required
+/auth/hmac/hash/SHA512	arm		required
+/auth/client_cert	arm		required
+/auth/client_cert/cert	text		required
+/auth/client_cert/key	secret		required
+/auth/login	arm		required
+/auth/login/login	use	http.sign	required
+/when	text		null
+/labels	map		empty
+/labels/*	text		required
+/limit	int		null	int=[0,4294967295]
+
+[orders.notify@1 95921df665c9d60b]
+/	record	Notify	required
+/recipients	list		empty
+/recipients/*	record	Recipient	required
+/recipients/*/email	text		required
+/recipients/*/name	text		null
+/subject	text		required
+/verify	bool		=false
+/tries	int		=3	range=[1,100]	int=[0,4294967295]
+/speed	choice	Speed	=arm("quick")
+/speed/quick	arm		required
+/speed/slow	arm		required
+/token	secret		null
+/sender	text		null
+/colour	text		null
+/wait	int		=30	int=[0,4294967295]
+/to	text		required
+/extra	json		null
+
+[orders.notify@2 24735fad3632843c]
+/	record	Notify	required
+/recipients	list		empty
+/recipients/*	record	Recipient	required
+/recipients/*/address	text		required
+/recipients/*/name	text		null
+/mail	record	Mail	required
+/mail/subject	text		required
+/verify	bool		=false
+/attempts	int		=3	range=[1,100]	int=[0,4294967295]
+/speed	choice	Speed	=arm("fast")
+/speed/fast	arm		required
+/speed/slow	arm		required
+/token	secret		null
+/sender	text		null
+/wait	int		=30	int=[0,4294967295]
+/to	text		required
+/extra	json		null
+
+[http.request@1 1207b36ddef26529]
+/	record	RequestInput	required
+/method	choice	HttpMethod	=arm("GET")
+/method/GET	arm		required
+/method/POST	arm		required
+/method/PUT	arm		required
+/method/PATCH	arm		required
+/method/DELETE	arm		required
+/method/HEAD	arm		required
+/method/OPTIONS	arm		required
+/path	text		required
+/query	list		empty
+/query/*	record	Parameter	required
+/query/*/name	text		required
+/query/*/value	text		required
+/headers	list		empty	unique_by=["name"]
+/headers/*	record	Parameter	required
+/headers/*/name	text		required
+/headers/*/value	text		required
+/body	choice	Body	=arm("none")
+/body/none	arm		required
+/body/json	arm		required
+/body/json/json	json		required
+/body/form	arm		required
+/body/form/fields	list		empty
+/body/form/fields/*	record	Parameter	required
+/body/form/fields/*/name	text		required
+/body/form/fields/*/value	text		required
+/body/text	arm		required
+/body/text/text	text		required
+/body/text/content_type	text		="text/plain; charset=utf-8"
+/idempotency_key	text		null
+/accept_rejections	bool		=false
+/max_attempts	int		=3	range=[1,10]	int=[0,4294967295]
+
+[sheet.filter@1 568887625665d34d]
+/	choice	Filter	required
+/all	arm		required
+/all/of	list		empty
+/all/of/*	again		required
+/any	arm		required
+/any/of	list		empty
+/any/of/*	again		required
+/not	arm		required
+/not/of	again		required
+/is	arm		required
+/is/field	text		required
+/is/value	json		required
+
+[core.datetime@1 f55c1a3d1bacbc53]
+/	record	DateTimeInput	required
+/op	choice	Op	required
+/op/format	arm		required
+/op/parse	arm		required
+/op/add	arm		required
+/op/subtract	arm		required
+/op/diff	arm		required
+/?args/format	case	Eq("op", arm("format"))		@op=/op
+/?args/format/input	text		required
+/?args/format/format	text		required
+/?args/format/tz_offset_seconds	int		null	int=[-2147483648,2147483647]
+/?args/parse	case	Eq("op", arm("parse"))		@op=/op
+/?args/parse/input	text		required
+/?args/parse/format	text		null
+/?args/add	case	Eq("op", arm("add"))		@op=/op
+/?args/add/input	text		required
+/?args/add/amount	int		required	range=[0,null]	int=[-9223372036854775808,9223372036854775807]
+/?args/add/unit	choice	Unit	=arm("seconds")
+/?args/add/unit/milliseconds	arm		required
+/?args/add/unit/seconds	arm		required
+/?args/add/unit/minutes	arm		required
+/?args/add/unit/hours	arm		required
+/?args/add/unit/days	arm		required
+/?args/add/unit/weeks	arm		required
+/?args/subtract	case	Eq("op", arm("subtract"))		@op=/op
+/?args/subtract/input	text		required
+/?args/subtract/amount	int		required	range=[0,null]	int=[-9223372036854775808,9223372036854775807]
+/?args/subtract/unit	choice	Unit	=arm("seconds")
+/?args/subtract/unit/milliseconds	arm		required
+/?args/subtract/unit/seconds	arm		required
+/?args/subtract/unit/minutes	arm		required
+/?args/subtract/unit/hours	arm		required
+/?args/subtract/unit/days	arm		required
+/?args/subtract/unit/weeks	arm		required
+/?args/diff	case	nothing before it holds		@op=/op
+/?args/diff/from	text		required
+/?args/diff/to	text		required
+/?args/diff/unit	choice	Unit	=arm("seconds")
+/?args/diff/unit/milliseconds	arm		required
+/?args/diff/unit/seconds	arm		required
+/?args/diff/unit/minutes	arm		required
+/?args/diff/unit/hours	arm		required
+/?args/diff/unit/days	arm		required
+/?args/diff/unit/weeks	arm		required

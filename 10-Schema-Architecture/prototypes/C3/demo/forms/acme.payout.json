@@ -1,0 +1,302 @@
+{
+  "editions": [
+    {
+      "form": {
+        "record": [
+          {
+            "absent": {
+              "means": {
+                "mode": "none"
+              }
+            },
+            "key": "auth",
+            "shape": {
+              "one_of": [
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "password",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      },
+                      {
+                        "key": "user",
+                        "shape": {
+                          "is": "text"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "basic"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "token",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "bearer"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "cert",
+                        "shape": {
+                          "is": "text"
+                        }
+                      },
+                      {
+                        "key": "key",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "client_cert"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "password",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      },
+                      {
+                        "key": "user",
+                        "shape": {
+                          "is": "text"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "digest"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "name",
+                        "shape": {
+                          "is": "text"
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "header"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "absent": {
+                          "means": "sha256"
+                        },
+                        "key": "hash",
+                        "shape": {
+                          "choice": [
+                            "sha256",
+                            "sha512"
+                          ]
+                        }
+                      },
+                      {
+                        "key": "key",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "hmac"
+                },
+                {
+                  "tag": "none"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "name",
+                        "shape": {
+                          "is": "text"
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "shape": {
+                          "is": "secret"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "query"
+                }
+              ]
+            }
+          },
+          {
+            "key": "db",
+            "shape": {
+              "use": "postgres.database"
+            }
+          },
+          {
+            "key": "lines",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 500,
+                    "min": 1
+                  },
+                  "id": "length"
+                },
+                {
+                  "args": {
+                    "fields": [
+                      "/iban"
+                    ]
+                  },
+                  "id": "unique_by"
+                }
+              ],
+              "list": {
+                "record": [
+                  {
+                    "key": "amount",
+                    "shape": {
+                      "checks": [
+                        {
+                          "args": {
+                            "max": 1000000.0,
+                            "min": 0.01
+                          },
+                          "id": "range"
+                        }
+                      ],
+                      "is": "number"
+                    }
+                  },
+                  {
+                    "key": "iban",
+                    "shape": {
+                      "checks": [
+                        {
+                          "args": {},
+                          "id": "acme.iban"
+                        }
+                      ],
+                      "is": "text"
+                    }
+                  },
+                  {
+                    "key": "reason",
+                    "shape": {
+                      "is": "text"
+                    },
+                    "when": {
+                      "is": [
+                        {
+                          "path": "/speed"
+                        },
+                        [
+                          "instant"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "absent": {
+                      "means": "standard"
+                    },
+                    "key": "speed",
+                    "shape": {
+                      "choice": [
+                        "instant",
+                        "standard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "absent": "nothing",
+            "key": "preview",
+            "shape": {
+              "is": "text"
+            }
+          },
+          {
+            "absent": {
+              "means": 3
+            },
+            "key": "retries",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 10,
+                    "min": 1
+                  },
+                  "id": "range"
+                }
+              ],
+              "is": "int"
+            }
+          },
+          {
+            "absent": {
+              "means": false
+            },
+            "key": "rich",
+            "shape": {
+              "is": "bool"
+            }
+          },
+          {
+            "key": "subject",
+            "shape": {
+              "is": "text"
+            }
+          }
+        ]
+      },
+      "id": "f:69ecf59fd97d9acd",
+      "moves": {},
+      "words": [
+        {
+          "args": {},
+          "id": "acme.iban",
+          "no": [
+            "DE00370400440532013000",
+            "x"
+          ],
+          "rev": 1,
+          "yes": [
+            "DE89370400440532013000"
+          ]
+        }
+      ]
+    }
+  ],
+  "form": "acme.payout"
+}
