@@ -1,0 +1,3 @@
+m/news@1 /on: on http.api
+m/news@1 /label: text
+m/news@1 =: object

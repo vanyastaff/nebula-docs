@@ -1,0 +1,7 @@
+[package]
+name = "action"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+component = { path = "../component" }
+resource = { path = "../resource" }

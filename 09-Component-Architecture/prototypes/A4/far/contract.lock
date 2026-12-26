@@ -1,0 +1,86 @@
+# seal a4ef303a3af39726 (`release` writes this file)
+far/on_message@1 /on: on kafka.cluster
+far/on_message@1 /topic: text
+far/on_message@1 /group: text
+far/on_message@1 /batch: number
+far/on_message@1 /since: left
+far/on_message@1 /since: list?
+far/on_message@1 /since/*: object
+far/on_message@1 /since/*/partition: number
+far/on_message@1 /since/*/next: number
+far/on_message@1 =: object
+far/on_message@1 =/topic: text
+far/on_message@1 =/partition: number
+far/on_message@1 =/offset: number
+far/on_message@1 =/value: text
+far/upload@1 /on: on s3.bucket
+far/upload@1 /name: text
+far/upload@1 /file: file
+far/upload@1 /part_mb: number
+far/upload@1 /begin: step again
+far/upload@1 /open: hold
+far/upload@1 /open: object
+far/upload@1 /open/id: text
+far/upload@1 /part: steps again
+far/upload@1 /complete: step again
+far/upload@1 =: number
+far/download@1 /on: on s3.bucket
+far/download@1 /name: text
+far/download@1 =: object
+far/download@1 =/bytes: file
+far/session@1 /on: on browser.farm
+far/session@1 =: object
+far/fill@1 /on: on browser.farm
+far/fill@1 /url: text
+far/fill@1 /entries: list
+far/fill@1 /entries/*: object
+far/fill@1 /entries/*/selector: text
+far/fill@1 /entries/*/text: text
+far/fill@1 /go: step again
+far/fill@1 /entry: steps again
+far/fill@1 =: object
+far/press@1 /on: on browser.farm
+far/press@1 /selector: text
+far/press@1 /press: step write
+far/press@1 =: object
+far/press@1 =/text: text
+far/press@1 =/file: file?
+kafka.cluster@1 /brokers: text
+kafka.cluster@1 /(write): choice
+kafka.cluster@1 /(write)/produce: case
+kafka.cluster@1 /(write)/produce/topic: text
+kafka.cluster@1 /(write)/produce/key: text
+kafka.cluster@1 /(write)/produce/value: text
+kafka.cluster@1 /(write)/commit: case
+kafka.cluster@1 /(write)/commit/group: text
+kafka.cluster@1 /(write)/commit/generation: number
+kafka.cluster@1 /(write)/commit/at: list
+kafka.cluster@1 /(write)/commit/at/*: object
+kafka.cluster@1 /(write)/commit/at/*/partition: number
+kafka.cluster@1 /(write)/commit/at/*/next: number
+s3.bucket@1 /region: text
+s3.bucket@1 /bucket: text
+s3.bucket@1 /login: on aws.keys
+s3.bucket@1 /(write): choice
+s3.bucket@1 /(write)/create: case
+s3.bucket@1 /(write)/create/name: text
+s3.bucket@1 /(write)/part: case
+s3.bucket@1 /(write)/part/id: text
+s3.bucket@1 /(write)/part/n: number
+s3.bucket@1 /(write)/part/bytes: file
+s3.bucket@1 /(write)/complete: case
+s3.bucket@1 /(write)/complete/id: text
+s3.bucket@1 /(write)/complete/name: text
+s3.bucket@1 /(write)/complete/tags: list
+s3.bucket@1 /(write)/complete/tags/*: text
+s3.bucket@1 /(write)/abort: case
+s3.bucket@1 /(write)/abort/id: text
+s3.bucket@1 /(said): object
+s3.bucket@1 /(said)/id: text?
+s3.bucket@1 /(said)/tag: text?
+aws.access_key@1 /id: text
+aws.access_key@1 /secret: secret
+browser.farm@1 /endpoint: text
+browser.farm@1 /(write): object
+browser.farm@1 /(write)/method: text
+browser.farm@1 /(write)/params: any

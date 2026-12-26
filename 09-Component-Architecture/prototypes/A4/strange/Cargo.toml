@@ -1,0 +1,8 @@
+[package]
+name = "plug-strange"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-sdk = { path = "../sdk" }
+plug-http = { path = "../http" }
+plug-far = { path = "../far" }

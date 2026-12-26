@@ -1,0 +1,19 @@
+error[E0382]: use of moved value: `issue`
+ --> mistakes/bad/m02_write_in_a_loop.rs:7:19
+  |
+5 | async fn a(&self, repos: Vec<String>, issue: Step<Write>) -> Result<()> {
+  |                                       ----- move occurs because `issue` has type `nb_sdk::Step<nb_sdk::Write>`, which does not implement the `Copy` trait
+6 |     for repo in repos {
+  |     ----------------- inside of this loop
+7 |         self.send(issue, post(path!("/repos/{+repo}/issues"))).await?;
+  |                   ^^^^^ value moved here, in previous iteration of loop
+  |
+help: consider moving the expression out of the loop so it is only moved once
+  |
+6 ~     let mut value = self.send(issue, post(path!("/repos/{+repo}/issues")));
+7 ~     for repo in repos {
+8 ~         value.await?;
+  |
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `nb-mistakes` (bin "m02_write_in_a_loop") due to 1 previous error

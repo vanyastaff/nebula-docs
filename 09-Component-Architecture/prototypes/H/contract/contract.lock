@@ -1,0 +1,33 @@
+shop.api@1 form /auth one of
+shop.api@1 form /auth/account group
+shop.api@1 form /auth/account/account -> http.sign@2
+shop.api@1 form /auth/basic group
+shop.api@1 form /auth/basic/login -> core.basic_auth@1
+shop.api@1 form /auth/bearer group
+shop.api@1 form /auth/bearer/token -> core.bearer_token@1
+shop.api@1 form /auth/key group
+shop.api@1 form /auth/key/header maybe text
+shop.api@1 form /auth/key/key -> core.api_key@1
+shop.api@1 form /auth/nobody group
+shop.api@1 form /base_url text
+shop.api@1 gives / nothing
+shop.api@1 keeps / group
+shop.key@1 form /key secret
+shop.key@1 gives / nothing
+shop.key@1 keeps / group
+shop.on_order@1 form /signing_secret secret
+shop.on_order@1 form /sku maybe text
+shop.on_order@1 gives /id text
+shop.on_order@1 gives /sku text
+shop.on_order@1 keeps /sub group
+shop.ship_after_yes@1 asks release/id text
+shop.ship_after_yes@1 asks reserve/sku text
+shop.ship_after_yes@1 asks ship/id text
+shop.ship_after_yes@1 form /shop -> shop.api@1
+shop.ship_after_yes@1 form /sku text
+shop.ship_after_yes@1 gives / text
+shop.ship_after_yes@1 keeps /answer group
+shop.ship_after_yes@1 keeps /answer/ship yes or no
+shop.ship_after_yes@1 sends release same DELETE /reservations/{id}
+shop.ship_after_yes@1 sends reserve keyed POST /reservations
+shop.ship_after_yes@1 sends ship same PUT /reservations/{id}/ship

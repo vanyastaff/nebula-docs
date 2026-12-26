@@ -1,0 +1,18 @@
+error[E0080]: evaluation panicked: contract.lock was changed by hand, or a merge has lost a part of it. Take the file of the last release and let `Plugin::release` write the new names
+  --> mistakes/bad/m25_a_lock_that_lost_a_line.rs:6:1
+   |
+ 6 | plugin! { key: "jira", lock: "bad/lost.lock", actions: [Jira for HttpApi] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `_` failed inside this call
+   |
+note: inside `whole`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+   |
+   = note: the failure occurred here
+   |
+  ::: core/src/lock.rs:91:34
+   |
+91 | ... { assert!(!broken(lock), "contract.lock was changed by hand, or a merge has lost a part of it. Take the file of the last release and let `Plugin::release` write the new names") }
+   |       ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ in this macro invocation
+
+For more information about this error, try `rustc --explain E0080`.
+error: could not compile `nb-mistakes` (bin "m25_a_lock_that_lost_a_line") due to 1 previous error

@@ -1,0 +1,5 @@
+# seal c0638fd29d2a92cc (`release` writes this file)
+jira/move_issue@1 /on: on http.api
+jira/move_issue@1 /status: text
+jira/move_issue@1 /go: step write
+jira/move_issue@1 =: text

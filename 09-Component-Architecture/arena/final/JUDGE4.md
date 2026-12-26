@@ -1,0 +1,9 @@
+# The third judge
+Two judges disagreed (verdict-1.md for A, verdict-2.md for B). Both finalists then closed the named holes: arena/final/A4.md with proto/A4, arena/final/B4.md with proto/B4; the exam is RULES4.md. FACTS.md and TRIAL.md are the ground rules, A.md and B.md the full specifications.
+You decide by majority. You have no duty to either verdict.
+1. Run both suites. Check five of E1–E14 yourself on both crates with your own small probes, among them E1, E5 and E7. Write one component of your own on both, chosen by you.
+2. The two designs have converged. Say precisely what is still different, as a short list of decisions, and for each one: which answer is right for this owner and this codebase, with evidence. Expected at least: function with attribute or struct with trait as THE contract; a right as an argument or a list above the form; wire plus foreign request or typed operation plus gate; lock.
+3. Owner's standing decisions, to be weighed as constraints and not as taste: identity is an associated `const KEY` on the trait; nothing written twice; authors write `*Metadata`, the runtime admits `*Definition`; types over strings; no factories by hand; breaking changes welcome, tech debt not; the right long-term design.
+4. Score both on the seven criteria (one line of evidence each) and name ONE winner with your certainty.
+5. Then write the contract that should really be built: the winner with the pieces of the loser that you saw working, as Rust signatures (at most 90 lines), with one node, one trigger, one connection and one credential written in it. If a piece was never compiled together, say so.
+Write arena/final/verdict-3.md, at most 220 lines, first version early. Code in /tmp/final-three. No sub-agents, no memory, no claude.ai documents, nebula repo read-only; about 45 tool calls.

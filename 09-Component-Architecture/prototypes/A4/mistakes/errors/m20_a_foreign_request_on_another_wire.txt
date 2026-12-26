@@ -1,0 +1,52 @@
+error[E0271]: type mismatch resolving `<CopyObject as Bring>::Wire == Http`
+   --> mistakes/bad/m20_a_foreign_request_on_another_wire.rs:2:187
+    |
+  2 | ...t = Form::read(&Json::text(ask))?; self.send(copy, ask).await.map(drop) } }
+    |                                            ---- ^^^^ expected `Http`, found `S3`
+    |                                            |
+    |                                            required by a bound introduced by this call
+    |
+note: required by a bound in `nb_sdk::On::<C>::send`
+   --> core/src/line.rs:126:26
+    |
+107 | impl<C: Connection> On<C> {
+...
+126 |     pub async fn send<E: Right<C::Wire>>(&self, step: Step<E>, ask: E::Ask) -> Result<<E::Ask as Ask>::Answer> {
+    |                          ^^^^^^^^^^^^^^ required by this bound in `On::<C>::send`
+
+error[E0271]: type mismatch resolving `<CopyObject as Bring>::Wire == Http`
+   --> mistakes/bad/m20_a_foreign_request_on_another_wire.rs:2:177
+    |
+  2 | ...Object = Form::read(&Json::text(ask))?; self.send(copy, ask).await.map(drop) } }
+    |                                            ^^^^^^^^^^^^^^^^^^^^ expected `Http`, found `S3`
+    |
+note: required by a bound in `nb_sdk::On::<C>::send`
+   --> core/src/line.rs:126:26
+    |
+107 | impl<C: Connection> On<C> {
+...
+126 |     pub async fn send<E: Right<C::Wire>>(&self, step: Step<E>, ask: E::Ask) -> Result<<E::Ask as Ask>::Answer> {
+    |                          ^^^^^^^^^^^^^^ required by this bound in `On::<C>::send`
+
+error[E0271]: type mismatch resolving `<CopyObject as Bring>::Wire == Http`
+   --> mistakes/bad/m20_a_foreign_request_on_another_wire.rs:2:198
+    |
+  2 | ...:read(&Json::text(ask))?; self.send(copy, ask).await.map(drop) } }
+    |                                                   ^^^^^ expected `Http`, found `S3`
+    |
+note: required by a bound in `nb_sdk::On::<C>::send`
+   --> core/src/line.rs:126:26
+    |
+107 | impl<C: Connection> On<C> {
+...
+126 |     pub async fn send<E: Right<C::Wire>>(&self, step: Step<E>, ask: E::Ask) -> Result<<E::Ask as Ask>::Answer> {
+    |                          ^^^^^^^^^^^^^^ required by this bound in `On::<C>::send`
+
+error[E0271]: type mismatch resolving `<CopyObject as Bring>::Wire == Http`
+ --> mistakes/bad/m20_a_foreign_request_on_another_wire.rs:2:182
+  |
+2 | ...CopyObject = Form::read(&Json::text(ask))?; self.send(copy, ask).await.map(drop) } }
+  |                                                     ^^^^ expected `Http`, found `S3`
+
+For more information about this error, try `rustc --explain E0271`.
+error: could not compile `nb-mistakes` (bin "m20_a_foreign_request_on_another_wire") due to 4 previous errors

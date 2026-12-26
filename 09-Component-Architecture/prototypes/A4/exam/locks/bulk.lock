@@ -1,0 +1,7 @@
+# seal bafb36e4783fdb77 (`release` writes this file)
+bulk/load@1 /on: on http.api
+bulk/load@1 /csv: text
+bulk/load@1 /create: step write
+bulk/load@1 /upload: step again
+bulk/load@1 /remove: step again
+bulk/load@1 =: text

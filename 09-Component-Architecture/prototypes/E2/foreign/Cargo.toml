@@ -1,0 +1,11 @@
+[package]
+name = "foreign"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+sdk = { path = "../sdk" }
+plugin-http = { path = "../plugins/http" }
+plugin-postgres = { path = "../plugins/postgres" }
+[dev-dependencies]
+component = { path = "../component" }
+engine = { path = "../engine" }

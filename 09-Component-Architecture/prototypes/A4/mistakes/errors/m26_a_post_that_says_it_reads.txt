@@ -1,0 +1,16 @@
+error[E0308]: mismatched types
+   --> mistakes/bad/m26_a_post_that_says_it_reads.rs:6:18
+    |
+  6 |     Ok(self.read(post_that_only_reads("/search", Json::text("q"))).await?.body) } }
+    |             ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HttpRead`, found `PostRead`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> core/src/line.rs:109:18
+    |
+109 |     pub async fn read(&self, ask: <C::Wire as Wire>::Read) -> Result<Got1<C>> { ask.check()?; let (line, pass) = (self.cell.now(), ...
+    |                  ^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `nb-mistakes` (bin "m26_a_post_that_says_it_reads") due to 1 previous error

@@ -1,0 +1,7 @@
+The round 2 crate of entrant E. The document is arena/r2/E.md.
+
+cargo test --offline                                   # 50 tests: engine/tests/trial.rs (23, round 1), round2.rs (26), foreign/tests/s3.rs (1)
+cargo build --offline -p mistakes --features m1        # m1 … m15, each must fail
+
+foreign/    six components of the author attack plus the measured N1, N2, N15, R2; they depend on the sdk only
+kinds2028/  a kind nobody planned (S14); unchanged since round 1

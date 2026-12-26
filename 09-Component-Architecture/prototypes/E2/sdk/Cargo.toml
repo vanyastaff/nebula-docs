@@ -1,0 +1,10 @@
+[package]
+name = "sdk"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+component = { path = "../component" }
+credential = { path = "../credential" }
+resource = { path = "../resource" }
+action = { path = "../action" }
+macros = { path = "../macros" }

@@ -1,0 +1,8 @@
+error[E0616]: field `cell` of struct `nb_sdk::On` is private
+ --> mistakes/bad/m05_the_client.rs:6:10
+  |
+6 |     self.cell.now().client.clone(); todo!() } }
+  |          ^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `nb-mistakes` (bin "m05_the_client") due to 1 previous error

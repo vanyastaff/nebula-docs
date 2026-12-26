@@ -1,0 +1,7 @@
+error: cannot construct `nb_sdk::Pass` with struct literal syntax due to private fields
+ --> mistakes/bad/m06_make_a_pass.rs:7:29
+  |
+7 |     login.now("evil.test", &Pass { })?;
+  |                             ^^^^
+
+error: could not compile `nb-mistakes` (bin "m06_make_a_pass") due to 1 previous error

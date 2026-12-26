@@ -1,0 +1,12 @@
+# seal 97fb7c9f44ed449b (`release` writes this file)
+release/canary@1 /on: on http.api
+release/canary@1 /image: text
+release/canary@1 /start: step once
+release/canary@1 /open: hold
+release/canary@1 /open: object
+release/canary@1 /open/id: text
+release/canary@1 /person: answer
+release/canary@1 /person: object
+release/canary@1 /person/promote: flag
+release/canary@1 /promote: step again
+release/canary@1 =: text

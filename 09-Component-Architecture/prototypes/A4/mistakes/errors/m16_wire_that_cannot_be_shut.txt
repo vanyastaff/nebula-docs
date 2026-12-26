@@ -1,0 +1,10 @@
+error[E0046]: not all trait items implemented, missing: `shut`
+ --> mistakes/bad/m16_wire_that_cannot_be_shut.rs:7:1
+  |
+7 | impl Wire for Mem { const KEY: &'static str = "mem"; type Target = To; type Client = (); type Read = Look; type Write = Look; type Ke...
+  | ^^^^^^^^^^^^^^^^^ missing `shut` in implementation
+  |
+  = help: implement the missing item: `fn shut(_: &<Self as nb_sdk::Wire>::Client) { todo!() }`
+
+For more information about this error, try `rustc --explain E0046`.
+error: could not compile `nb-mistakes` (bin "m16_wire_that_cannot_be_shut") due to 1 previous error

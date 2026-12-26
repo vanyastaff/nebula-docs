@@ -1,0 +1,31 @@
+error[E0277]: a verb cannot hand back `Rows`
+ --> mistakes/bad/m12_wrong_result.rs:6:22
+  |
+6 | async fn a(&self) -> Result<Rows> { Ok(Rows(vec![])) } }
+  |                      ^^^^^^ not a kind of result
+  |
+help: the trait `Form` is not implemented for `Rows`
+ --> mistakes/bad/m12_wrong_result.rs:4:1
+  |
+4 | struct Rows(Vec<Json>);
+  | ^^^^^^^^^^^
+  = note: a value derives `Form`; the kinds are Page, Feed, Ticket<Job>, Question, Hook, Turn, Open, Pick, Sleep
+  = help: the following other types implement trait `Form`:
+            ()
+            Choice
+            Found
+            Got
+            HttpKeyed
+            HttpRead
+            HttpWrite
+            Issue
+          and 18 others
+  = note: required for `Rows` to implement `Reply`
+note: required by a bound in `nb_sdk::Action::Gives`
+ --> core/src/reply.rs:8:43
+  |
+8 | pub trait Action: Component { type Gives: Reply; fn run(self) -> impl Future<Output = Result<Self::Gives>> + Send; }
+  |                                           ^^^^^ required by this bound in `Action::Gives`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `nb-mistakes` (bin "m12_wrong_result") due to 1 previous error

@@ -1,0 +1,95 @@
+airtable.on_change@1 asks add/base text
+airtable.on_change@1 asks add/notificationUrl text
+airtable.on_change@1 asks add/specification any
+airtable.on_change@1 asks remove/base text
+airtable.on_change@1 asks remove/id text
+airtable.on_change@1 form /airtable -> http.api@1
+airtable.on_change@1 form /base text
+airtable.on_change@1 form /what any
+airtable.on_change@1 gives /baseTransactionNumber number
+airtable.on_change@1 gives /timestamp text
+airtable.on_change@1 keeps /sub group
+airtable.on_change@1 keeps /sub/cursor number
+airtable.on_change@1 keeps /sub/id text
+airtable.on_change@1 sends add never POST /v0/bases/{base}/webhooks
+airtable.on_change@1 sends remove same DELETE /v0/bases/{base}/webhooks/{id}
+cloudflare.dns_upsert@1 asks change/content text
+cloudflare.dns_upsert@1 asks change/id text
+cloudflare.dns_upsert@1 asks change/name text
+cloudflare.dns_upsert@1 asks change/type text
+cloudflare.dns_upsert@1 asks change/zone text
+cloudflare.dns_upsert@1 asks create/content text
+cloudflare.dns_upsert@1 asks create/name text
+cloudflare.dns_upsert@1 asks create/type text
+cloudflare.dns_upsert@1 asks create/zone text
+cloudflare.dns_upsert@1 form /content text
+cloudflare.dns_upsert@1 form /name text
+cloudflare.dns_upsert@1 form /on -> http.api@1
+cloudflare.dns_upsert@1 form /type text
+cloudflare.dns_upsert@1 form /zone text
+cloudflare.dns_upsert@1 gives /changed yes or no
+cloudflare.dns_upsert@1 gives /id text
+cloudflare.dns_upsert@1 sends change same PUT /zones/{zone}/dns_records/{id}
+cloudflare.dns_upsert@1 sends create never POST /zones/{zone}/dns_records
+deploy.canary@1 asks back/id text
+deploy.canary@1 asks promote/id text
+deploy.canary@1 asks promote/weight number
+deploy.canary@1 asks start/image text
+deploy.canary@1 asks start/weight number
+deploy.canary@1 form /image text
+deploy.canary@1 form /on -> http.api@1
+deploy.canary@1 gives / text
+deploy.canary@1 keeps /answer group
+deploy.canary@1 keeps /answer/promote yes or no
+deploy.canary@1 sends back same DELETE /deploys/{id}
+deploy.canary@1 sends promote same PUT /deploys/{id}
+deploy.canary@1 sends start keyed POST /deploys
+jira.move_issue@1 asks transit/issue text
+jira.move_issue@1 asks transit/status text
+jira.move_issue@1 asks transit/transition group
+jira.move_issue@1 asks transit/transition/id text
+jira.move_issue@1 form /issue text
+jira.move_issue@1 form /jira -> http.api@1
+jira.move_issue@1 form /status text
+jira.move_issue@1 gives / text
+jira.move_issue@1 sends transit never POST /rest/api/3/issue/{issue}/transitions
+rabbit.ack@1 request /channel number
+rabbit.ack@1 request /last number
+rabbit.on_message@1 form /batch number
+rabbit.on_message@1 form /queue text
+rabbit.on_message@1 form /rabbit -> rabbit.server@1
+rabbit.on_message@1 gives /body text
+rabbit.on_message@1 gives /id text
+rabbit.on_message@1 keeps /mark number
+rabbit.on_message@1 sends ack same rabbit.ack
+rabbit.on_message@1 sends pull claims rabbit.pull
+rabbit.pull@1 request /max number
+rabbit.pull@1 request /queue text
+rabbit.server@1 form /host text
+rabbit.server@1 form /login -> core.basic_auth@1
+rabbit.server@1 gives / nothing
+rabbit.server@1 keeps / group
+salesforce.bulk_load@1 asks close/id text
+salesforce.bulk_load@1 asks close/state text
+salesforce.bulk_load@1 asks create/object text
+salesforce.bulk_load@1 asks create/operation text
+salesforce.bulk_load@1 asks delete/id text
+salesforce.bulk_load@1 asks upload/csv text
+salesforce.bulk_load@1 asks upload/id text
+salesforce.bulk_load@1 form /csv text
+salesforce.bulk_load@1 form /object text
+salesforce.bulk_load@1 form /salesforce -> http.api@1
+salesforce.bulk_load@1 gives /failed list of text
+salesforce.bulk_load@1 gives /processed number
+salesforce.bulk_load@1 keeps /ticket text
+salesforce.bulk_load@1 sends close same PATCH /jobs/ingest/{id}
+salesforce.bulk_load@1 sends create never POST /jobs/ingest
+salesforce.bulk_load@1 sends delete same DELETE /jobs/ingest/{id}
+salesforce.bulk_load@1 sends upload same PUT /jobs/ingest/{id}/batches
+slack.on_mention@1 form /channel maybe text
+slack.on_mention@1 form /signing_secret secret
+slack.on_mention@1 gives /channel text
+slack.on_mention@1 gives /event_id text
+slack.on_mention@1 gives /text text
+slack.on_mention@1 gives /user text
+slack.on_mention@1 keeps /sub group

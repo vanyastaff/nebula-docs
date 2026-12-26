@@ -1,0 +1,9 @@
+[package]
+name = "nb-core"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-schema = { path = "../schema" }
+[features]
+# `Bench`: runs a component without an engine. For dev-dependencies only.
+testing = []

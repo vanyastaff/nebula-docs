@@ -1,0 +1,7 @@
+[package]
+name = "plug-gcal"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-sdk = { path = "../sdk" }
+plug-http = { path = "../http" }

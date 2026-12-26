@@ -1,0 +1,10 @@
+[package]
+name = "b"
+version = "0.0.0"
+edition = "2024"
+[lib]
+path = "src/lib.rs"
+[dependencies]
+b-macros = { path = "macros" }
+[workspace]
+members = ["own", "mine", "contract", "macros", "gcal", "bucket", "strange", "exam", "exam/amqp"]

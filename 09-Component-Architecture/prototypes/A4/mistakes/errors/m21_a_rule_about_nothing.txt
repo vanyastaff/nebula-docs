@@ -1,0 +1,35 @@
+error[E0080]: evaluation panicked: `#[when(..)]` or `#[must(..)]` names something that is not on this card
+  --> core/src/reply.rs:11:51
+   |
+11 | ...ry { const { lawful(id_of::<A>(), A::INPUTS); assert!(!secret(&<<A::Gives as Reply>::Gives as Form>::SHAPE), "a component cannot ...
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `nb_sdk::verb::<x>::{constant#0}` failed inside this call
+   |
+note: inside `nb_core::reply::lawful`
+  --> core/src/reply.rs:30:9
+   |
+30 |         known(args[i].rules, args);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nb_core::reply::known`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+   |
+   = note: the failure occurred here
+   |
+  ::: core/src/reply.rs:35:213
+   |
+35 | ...+= 1 } assert!(found, "`#[when(..)]` or `#[must(..)]` names something that is not on this card"); r += 1 } }
+   |           ----------------------------------------------------------------------------------------- in this macro invocation
+
+note: erroneous constant encountered
+  --> core/src/reply.rs:11:43
+   |
+11 | ... { const { lawful(id_of::<A>(), A::INPUTS); assert!(!secret(&<<A::Gives as Reply>::Gives as Form>::SHAPE), "a component cannot hand back a secret: `Sealed` in its result") };
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+ --> mistakes/bad/m21_a_rule_about_nothing.rs:3:25
+  |
+3 | pub const V: &[Entry] = &[verb::<x>()];
+  |                         ^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0080`.
+error: could not compile `nb-mistakes` (bin "m21_a_rule_about_nothing") due to 1 previous error

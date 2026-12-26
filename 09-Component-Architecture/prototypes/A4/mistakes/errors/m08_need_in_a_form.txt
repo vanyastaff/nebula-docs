@@ -1,0 +1,21 @@
+error[E0277]: `nb_sdk::On<plug_github::Github>` is not plain data
+ --> mistakes/bad/m08_need_in_a_form.rs:4:37
+  |
+4 | #[derive(Form)] struct Copy { into: On<Github>, table: String }
+  |                                     ^^^^^^^^^^ not plain data
+  |
+  = help: the trait `nb_sdk::Form` is not implemented for `nb_sdk::On<plug_github::Github>`
+  = note: derive `Form`; a connection or a login is an argument of its own, `On<_>`, and never a part of a form
+  = help: the following other types implement trait `nb_sdk::Form`:
+            ()
+            Choice
+            Copy
+            Found
+            Got
+            HttpKeyed
+            HttpRead
+            HttpWrite
+          and 19 others
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `nb-mistakes` (bin "m08_need_in_a_form") due to 3 previous errors

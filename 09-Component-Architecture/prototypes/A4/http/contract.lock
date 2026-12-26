@@ -1,0 +1,83 @@
+# seal 1a3d82d8613ad9c5 (`release` writes this file)
+http/get@1 /on: on http.api
+http/get@1 /path: text
+http/get@1 =: object
+http/get@1 =/status: number
+http/get@1 =/body: any
+http/post@1 /on: on http.api
+http/post@1 /path: text
+http/post@1 /body: any
+http/post@1 /change: step write
+http/post@1 =: object
+http/post@1 =/status: number
+http/post@1 =/body: any
+http.api@2 /base_url: text
+http.api@2 /sign_in: choice
+http.api@2 /sign_in/public: case
+http.api@2 /sign_in/signed: case
+http.api@2 /sign_in/signed/by: on http.sign
+http.api@2 /sign_in/key: case
+http.api@2 /sign_in/key/by: on core.api_key
+http.api@2 /sign_in/key/header: text?
+http.api@2 /request_timeout_ms: number?
+http.api@2 /connect_timeout_ms: number?
+http.api@2 /max_response_bytes: number?
+http.api@2 /user_agent: text?
+http.api@2 /extra_root_certificates_pem: list?
+http.api@2 /extra_root_certificates_pem/*: text
+http.api@2 /(write): object
+http.api@2 /(write)/method: text
+http.api@2 /(write)/path: text
+http.api@2 /(write)/body: any
+http.api@2 /(write)/events: text?
+http.api@2 /(write)/secrets: list?
+http.api@2 /(write)/secrets/*: text
+http.api@2 /(write)/found: object?
+http.api@2 /(write)/found/path: text
+http.api@2 /(write)/found/list: text?
+http.api@2 /(write)/found/put: text?
+http.api@2 /(write)/found/says: list
+http.api@2 /(write)/found/says/*: object
+http.api@2 /(write)/found/says/*/at: text
+http.api@2 /(write)/found/says/*/is: any
+http.api@2 /(keyed): object
+http.api@2 /(keyed)/write: object
+http.api@2 /(keyed)/write/method: text
+http.api@2 /(keyed)/write/path: text
+http.api@2 /(keyed)/write/body: any
+http.api@2 /(keyed)/write/events: text?
+http.api@2 /(keyed)/write/secrets: list?
+http.api@2 /(keyed)/write/secrets/*: text
+http.api@2 /(keyed)/write/found: object?
+http.api@2 /(keyed)/write/found/path: text
+http.api@2 /(keyed)/write/found/list: text?
+http.api@2 /(keyed)/write/found/put: text?
+http.api@2 /(keyed)/write/found/says: list
+http.api@2 /(keyed)/write/found/says/*: object
+http.api@2 /(keyed)/write/found/says/*/at: text
+http.api@2 /(keyed)/write/found/says/*/is: any
+http.api@2 /(keyed)/at: text
+http.api@2 /(keyed)/letters: flag
+http.api@2 /(keyed)/hours: number
+http.api@2 /(said): object
+http.api@2 /(said)/status: number
+http.api@2 /(said)/body: any
+core.basic@1 /user: text
+core.basic@1 /password: secret
+core.bearer@1 /token: secret
+core.api_key@1 /key: secret
+http.api@1 /base_url: text
+http.api@1 /api_key_header: text?
+http.api@1 /request_timeout_ms: number?
+http.api@1 /connect_timeout_ms: number?
+http.api@1 /max_response_bytes: number?
+http.api@1 /user_agent: text?
+http.api@1 /extra_root_certificates_pem: list?
+http.api@1 /bearer_token: on ?
+http.api@1 /api_key: on ?
+http.api@1 /basic_auth: on ?
+http.api@1 /oauth2: on ?
+http.api@1 /github: on ?
+http.api@1 /google: on ?
+http.api@1 /microsoft: on ?
+http.api@1 /slack: on ?

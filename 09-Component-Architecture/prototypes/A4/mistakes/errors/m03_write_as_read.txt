@@ -1,0 +1,16 @@
+error[E0308]: mismatched types
+   --> mistakes/bad/m03_write_as_read.rs:6:15
+    |
+  6 |     self.read(post("/repos/x/issues")).await } }
+    |          ---- ^^^^^^^^^^^^^^^^^^^^^^^ expected `HttpRead`, found `HttpWrite`
+    |          |
+    |          arguments to this method are incorrect
+    |
+note: method defined here
+   --> core/src/line.rs:109:18
+    |
+109 |     pub async fn read(&self, ask: <C::Wire as Wire>::Read) -> Result<Got1<C>> { ask.check()?; let (line, pass) = (self.cell.now(), ...
+    |                  ^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `nb-mistakes` (bin "m03_write_as_read") due to 1 previous error

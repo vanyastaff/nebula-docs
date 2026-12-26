@@ -1,0 +1,33 @@
+error[E0080]: evaluation panicked: a published name does not change by itself. In contract.lock, and not in the code: m/news@1 /label: text. Give it its old name with #[name = ".."], or write a new version with an upgrade.
+  --> mistakes/bad/m18_a_published_name_is_renamed.rs:4:1
+   |
+ 4 | plugin! { key: "m", lock: "bad/contract.lock", verbs: [<On<HttpApi> as X>::VERBS], things: [] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `_` failed inside this call
+   |
+note: inside `locked_verbs`
+  --> core/src/lock.rs:82:132
+   |
+82 | ...size { let mut i = 0; while i < l.len() { at = locked(plugin, &l[i].def, lock, at); i += 1 } at }
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nb_core::lock::locked`
+  --> core/src/lock.rs:66:5
+   |
+66 |     changed(now, all.split_at(to).0.split_at(from).1); to
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nb_core::lock::changed`
+  --> core/src/lock.rs:70:138
+   |
+70 | ...] != b'=') { say("a published name does not change by itself. In contract.lock, and not in the code: ", lock, i, e) } } i = e + 1 }
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: inside `nb_core::lock::say`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:56:8
+   |
+   = note: the failure occurred here
+   |
+  ::: core/src/lock.rs:81:289
+   |
+81 | ... write a new version with an upgrade."); panic!("{}", o.text()) }
+   |                                             ---------------------- in this macro invocation
+
+For more information about this error, try `rustc --explain E0080`.
+error: could not compile `nb-mistakes` (bin "m18_a_published_name_is_renamed") due to 1 previous error

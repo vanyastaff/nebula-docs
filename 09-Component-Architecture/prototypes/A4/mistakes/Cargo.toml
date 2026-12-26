@@ -1,0 +1,125 @@
+[package]
+name = "nb-mistakes"
+version.workspace = true
+edition.workspace = true
+[features]
+mistakes = []
+[dependencies]
+nb-sdk = { path = "../sdk" }
+plug-http = { path = "../http" }
+plug-github = { path = "../github" }
+plug-more = { path = "../more" }
+plug-far = { path = "../far" }
+nb-engine = { path = "../engine" }
+nb-core = { path = "../core" }
+plug-triage = { path = "../triage" }
+plug-gcal = { path = "../gcal" }
+plug-strange = { path = "../strange" }
+[[bin]]
+name = "m01_two_writes_one_step"
+path = "bad/m01_two_writes_one_step.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m02_write_in_a_loop"
+path = "bad/m02_write_in_a_loop.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m03_write_as_read"
+path = "bad/m03_write_as_read.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m04_once_without_a_key"
+path = "bad/m04_once_without_a_key.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m05_the_client"
+path = "bad/m05_the_client.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m06_make_a_pass"
+path = "bad/m06_make_a_pass.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m07_job_nobody_ends"
+path = "bad/m07_job_nobody_ends.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m08_need_in_a_form"
+path = "bad/m08_need_in_a_form.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m09_wrong_dropdown"
+path = "bad/m09_wrong_dropdown.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m10_question_without_address"
+path = "bad/m10_question_without_address.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m11_line_in_the_background"
+path = "bad/m11_line_in_the_background.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m12_wrong_result"
+path = "bad/m12_wrong_result.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m13_login_that_cannot_sign"
+path = "bad/m13_login_that_cannot_sign.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m14_ticket_of_another_house"
+path = "bad/m14_ticket_of_another_house.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m15_write_in_a_credential"
+path = "bad/m15_write_in_a_credential.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m16_wire_that_cannot_be_shut"
+path = "bad/m16_wire_that_cannot_be_shut.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m17_a_name_with_an_underscore"
+path = "bad/m17_a_name_with_an_underscore.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m18_a_published_name_is_renamed"
+path = "bad/m18_a_published_name_is_renamed.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m19_a_hook_without_a_proof"
+path = "bad/m19_a_hook_without_a_proof.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m20_a_foreign_request_on_another_wire"
+path = "bad/m20_a_foreign_request_on_another_wire.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m21_a_rule_about_nothing"
+path = "bad/m21_a_rule_about_nothing.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m22_a_path_glued_from_text"
+path = "bad/m22_a_path_glued_from_text.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m23_a_body_opens_a_password"
+path = "bad/m23_a_body_opens_a_password.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m24_a_field_of_a_request_is_renamed"
+path = "bad/m24_a_field_of_a_request_is_renamed.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m25_a_lock_that_lost_a_line"
+path = "bad/m25_a_lock_that_lost_a_line.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m26_a_post_that_says_it_reads"
+path = "bad/m26_a_post_that_says_it_reads.rs"
+required-features = ["mistakes"]
+[[bin]]
+name = "m27_a_secret_as_a_result"
+path = "bad/m27_a_secret_as_a_result.rs"
+required-features = ["mistakes"]

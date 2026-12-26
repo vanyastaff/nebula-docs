@@ -1,0 +1,10 @@
+error[E0046]: not all trait items implemented, missing: `PROOF`
+ --> mistakes/bad/m19_a_hook_without_a_proof.rs:4:1
+  |
+4 | impl Hears for H { type Event = E; fn hear(&self, _: &Letter) -> Result<Heard<E>> { Ok(Heard::Nothing) } }
+  | ^^^^^^^^^^^^^^^^ missing `PROOF` in implementation
+  |
+  = help: implement the missing item: `const PROOF: Proof = /* value */;`
+
+For more information about this error, try `rustc --explain E0046`.
+error: could not compile `nb-mistakes` (bin "m19_a_hook_without_a_proof") due to 1 previous error

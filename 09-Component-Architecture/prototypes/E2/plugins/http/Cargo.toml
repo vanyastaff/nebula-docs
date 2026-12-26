@@ -1,0 +1,6 @@
+[package]
+name = "plugin-http"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+sdk = { path = "../../sdk" }
