@@ -1,0 +1,9 @@
+[package]
+name = "nb-sdk"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-core = { path = "../core" }
+nb-macros = { path = "../macros" }
+[features]
+testing = ["nb-core/testing"]

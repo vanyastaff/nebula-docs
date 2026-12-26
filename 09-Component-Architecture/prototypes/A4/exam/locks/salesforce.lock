@@ -1,0 +1,16 @@
+# seal 5abb7f9a4338f477 (`release` writes this file)
+salesforce/bulk_load@1 /on: on http.api
+salesforce/bulk_load@1 /object: text
+salesforce/bulk_load@1 /csv: text
+salesforce/bulk_load@1 /create: step write
+salesforce/bulk_load@1 /open: hold
+salesforce/bulk_load@1 /open: object
+salesforce/bulk_load@1 /open/id: text
+salesforce/bulk_load@1 /upload: step again
+salesforce/bulk_load@1 /close: step again
+salesforce/bulk_load@1 /(rests): object
+salesforce/bulk_load@1 /(rests)/id: text
+salesforce/bulk_load@1 =: object
+salesforce/bulk_load@1 =/processed: number
+salesforce/bulk_load@1 =/failed: list
+salesforce/bulk_load@1 =/failed/*: text

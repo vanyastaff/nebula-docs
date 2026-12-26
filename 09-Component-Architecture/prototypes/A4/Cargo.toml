@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["schema", "core", "sdk", "macros", "engine", "http", "github", "triage", "more", "far", "six", "gcal", "strange", "mistakes", "amqp", "exam"]
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+[profile.dev]
+debug = 0

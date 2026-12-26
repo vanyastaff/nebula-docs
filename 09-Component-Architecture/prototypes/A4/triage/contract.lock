@@ -1,0 +1,27 @@
+# seal 59e3d419df1ce946 (`release` writes this file)
+triage/open_triaged@1 /on: on github.api
+triage/open_triaged@1 /repo: text
+triage/open_triaged@1 /title: text
+triage/open_triaged@1 /labels: list
+triage/open_triaged@1 /labels/*: text
+triage/open_triaged@1 /people: list
+triage/open_triaged@1 /people/*: text
+triage/open_triaged@1 /issue: step write
+triage/open_triaged@1 /label: step again
+triage/open_triaged@1 /assign: step again
+triage/open_triaged@1 =: object
+triage/open_triaged@1 =/number: number
+triage/open_triaged@1 =/title: text
+triage/open_triaged_fast@1 /on: on github.api
+triage/open_triaged_fast@1 /repo: text
+triage/open_triaged_fast@1 /title: text
+triage/open_triaged_fast@1 /labels: list
+triage/open_triaged_fast@1 /labels/*: text
+triage/open_triaged_fast@1 /people: list
+triage/open_triaged_fast@1 /people/*: text
+triage/open_triaged_fast@1 /issue: step write
+triage/open_triaged_fast@1 /label: step again
+triage/open_triaged_fast@1 /assign: step again
+triage/open_triaged_fast@1 =: object
+triage/open_triaged_fast@1 =/number: number
+triage/open_triaged_fast@1 =/title: text

@@ -16,3 +16,6 @@ The documentation of what is actually built lives in the main repository,
   canon, maturity table and quality gates;
 - each crate's `README.md` under
   [`crates/`](https://github.com/vanyastaff/nebula/tree/main/crates).
+
+A design that is under review now: [component architecture](09-Component-Architecture/README.md), how authors write
+nodes, triggers, connections and logins.

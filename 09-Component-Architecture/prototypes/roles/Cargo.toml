@@ -1,0 +1,8 @@
+[package]
+name = "k"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+k-macros = { path = "macros" }
+[workspace]
+members = ["macros"]

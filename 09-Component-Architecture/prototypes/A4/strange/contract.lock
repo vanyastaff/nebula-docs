@@ -1,0 +1,36 @@
+# seal 2bc316682bbed4ec (`release` writes this file)
+strange/copy@1 /on: on s3.bucket
+strange/copy@1 /from: text
+strange/copy@1 /to: text
+strange/copy@1 /copy: step again
+strange/copy@1 /copy: step brings strange.copy_object
+strange/copy@1 =: number
+strange/copy@1 /copy/(ask): object
+strange/copy@1 /copy/(ask)/from: text
+strange/copy@1 /copy/(ask)/to: text
+strange/copy@1 /copy/(answer): object
+strange/copy@1 /copy/(answer)/etag: text
+strange/copy@1 /head: looks strange.head_object
+strange/transfer@1 /on: on http.api
+strange/transfer@1 /cents: number
+strange/transfer@1 /to: text
+strange/transfer@1 /pay: step once
+strange/transfer@1 /pay: step brings strange.transfer
+strange/transfer@1 =: any
+strange/transfer@1 /pay/(ask): object
+strange/transfer@1 /pay/(ask)/cents: number
+strange/transfer@1 /pay/(ask)/to: text
+strange/transfer@1 /pay/(answer): any
+strange/tell@1 /on: on http.api
+strange/tell@1 /about: text
+strange/tell@1 /tell: step again
+strange/tell@1 /tell: step brings strange.tell
+strange/tell@1 =: object
+strange/tell@1 =/text: text
+strange/tell@1 =/words: number
+strange/tell@1 /tell/(ask): object
+strange/tell@1 /tell/(ask)/about: text
+strange/tell@1 /tell/(answer): object
+strange/tell@1 /tell/(answer)/text: text
+strange/tell@1 /tell/(answer)/words: number
+strange.signer@1 /key: secret

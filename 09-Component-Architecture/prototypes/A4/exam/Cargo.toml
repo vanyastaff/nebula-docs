@@ -1,0 +1,13 @@
+[package]
+name = "plug-exam"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-sdk = { path = "../sdk" }
+plug-http = { path = "../http" }
+amqp = { path = "../amqp" }
+[dev-dependencies]
+nb-sdk = { path = "../sdk", features = ["testing"] }
+nb-core = { path = "../core" }
+nb-engine = { path = "../engine" }
+plug-far = { path = "../far" }

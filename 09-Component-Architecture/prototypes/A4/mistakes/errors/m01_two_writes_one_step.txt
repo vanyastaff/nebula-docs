@@ -1,0 +1,12 @@
+error[E0382]: use of moved value: `issue`
+ --> mistakes/bad/m01_two_writes_one_step.rs:7:15
+  |
+5 | async fn a(&self, repo: String, issue: Step<Write>) -> Result<()> {
+  |                                 ----- move occurs because `issue` has type `nb_sdk::Step<nb_sdk::Write>`, which does not implement the `Copy` trait
+6 |     self.send(issue, post(path!("/repos/{+repo}/issues"))).await?;
+  |               ----- value moved here
+7 |     self.send(issue, post(path!("/repos/{+repo}/labels"))).await?;
+  |               ^^^^^ value used here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `nb-mistakes` (bin "m01_two_writes_one_step") due to 1 previous error

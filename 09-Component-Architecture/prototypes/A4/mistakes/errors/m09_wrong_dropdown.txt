@@ -1,0 +1,8 @@
+error[E0425]: cannot find type `tables` in module `plug_more::sql`
+ --> mistakes/bad/m09_wrong_dropdown.rs:5:45
+  |
+5 | async fn a(&self, #[options(plug_more::sql::tables)] table: String) -> Result<String> { Ok(table) } }
+  |                                             ^^^^^^ not found in `plug_more::sql`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `nb-mistakes` (bin "m09_wrong_dropdown") due to 1 previous error

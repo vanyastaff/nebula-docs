@@ -1,0 +1,24 @@
+error[E0277]: `String` is not a path
+  --> mistakes/bad/m22_a_path_glued_from_text.rs:6:22
+   |
+ 6 |     Ok(self.read(get(format!("/issues/{issue}"))).await?.body) } }
+   |                  --- ^^^^^^^^^^^^^^^^^^^^^^^^^^ text that was put together
+   |                  |
+   |                  required by a bound introduced by this call
+   |
+   = help: the trait `AsPath` is not implemented for `String`
+   = note: write `path!("/issues/{issue}")`: a value in braces is escaped and cannot leave its place; `{+repo}` may hold several parts
+   = note: a whole path that a person typed or a service sent is `Path::typed(text)?`
+help: the trait `AsPath` is implemented for `&str`
+  --> http/src/lib.rs:33:1
+   |
+33 | impl AsPath for &'static str { fn path(self) -> Path { Path { text: self.into(), wrong: None } } }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `plug_http::get`
+  --> http/src/lib.rs:46:23
+   |
+46 | pub fn get(path: impl AsPath) -> HttpRead { HttpRead { path: path.path() } }
+   |                       ^^^^^^ required by this bound in `get`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `nb-mistakes` (bin "m22_a_path_glued_from_text") due to 1 previous error

@@ -1,0 +1,8 @@
+[package]
+name = "kinds2028"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+component = { path = "../component" }
+resource = { path = "../resource" }
+action = { path = "../action" }

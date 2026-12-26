@@ -1,0 +1,35 @@
+== mistakes/control/ok.rs: compiles
+== mistakes/01_a_choice_sends_a_write.rs: refused
+   = note: only `Step::run` and `Webhook::attach` send; let the workflow put a Step behind this one
+error[E0277]: `Cx<k::hands::Choice>` cannot send a write
+== mistakes/02_a_poll_sends_a_write.rs: refused
+   = note: only `Step::run` and `Webhook::attach` send; let the workflow put a Step behind this one
+error[E0277]: `Cx<k::hands::Poll>` cannot send a write
+== mistakes/03_a_step_opens_a_secret.rs: refused
+   = note: only `Connection::open` does; everybody else gets the opened client through `Use<..>`
+error[E0277]: `Cx<k::hands::Step>` cannot open a secret
+== mistakes/04_a_step_picks_an_exit.rs: refused
+   = note: a Step gives plain data, a `Page`, a `Batch` of steps or a `Started` job; exits and stops belong to a Choice, events to a Poll or a Webhook
+error[E0277]: a Step may not give `k::Chosen<Side>`
+== mistakes/05_a_step_starts_runs.rs: refused
+   = note: a Step gives plain data, a `Page`, a `Batch` of steps or a `Started` job; exits and stops belong to a Choice, events to a Poll or a Webhook
+error[E0277]: a Step may not give `k::Polled<String, i64>`
+== mistakes/06_two_roles_on_one_type.rs: refused
+error[E0271]: type mismatch resolving `<X as Component>::Role == Choice`
+== mistakes/07_a_role_without_its_work.rs: refused
+    = note: write `impl Poll for X` with `async fn poll`
+error[E0277]: `X` is a Poll but does not say how it asks
+== mistakes/08_a_webhook_without_proof.rs: refused
+error[E0046]: not all trait items implemented, missing: `PROOF`
+== mistakes/09_a_client_leaves_a_step.rs: refused
+   = note: a Step gives plain data, a `Page`, a `Batch` of steps or a `Started` job; exits and stops belong to a Choice, events to a Poll or a Webhook
+error[E0277]: a Step may not give `k::Use<Http>`
+== mistakes/10_no_key.rs: refused
+   = note: put `#[component("service.name")]` on its `impl Step for ..`, `impl Poll for ..`
+error[E0277]: `X` has no key and no role
+== mistakes/11_a_job_without_a_look.rs: refused
+   = note: a Step gives plain data, a `Page`, a `Batch` of steps or a `Started` job; exits and stops belong to a Choice, events to a Poll or a Webhook
+error[E0277]: a Step may not give `k::Started<String>`
+== mistakes/12_an_accept_sends_a_write.rs: refused
+   = note: only `Step::run` and `Webhook::attach` send; let the workflow put a Step behind this one
+error[E0277]: `Cx<Accept>` cannot send a write

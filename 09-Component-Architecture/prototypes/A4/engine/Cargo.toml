@@ -1,0 +1,6 @@
+[package]
+name = "nb-engine"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-core = { path = "../core" }

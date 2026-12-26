@@ -1,0 +1,6 @@
+[package]
+name = "plug-far"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+nb-sdk = { path = "../sdk" }

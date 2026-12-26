@@ -1,0 +1,8 @@
+m/copy@1 /on: on s3.bucket
+m/copy@1 /a: text
+m/copy@1 /copy: step again
+m/copy@1 /copy/(ask): object
+m/copy@1 /copy/(ask)/from: text
+m/copy@1 /copy/(ask)/to: text
+m/copy@1 /copy/(answer): text
+m/copy@1 =: text

@@ -1,0 +1,14 @@
+# seal 09843e55ec0aa87b (`release` writes this file)
+rabbit/on_message@1 /on: on rabbit.server
+rabbit/on_message@1 /queue: text
+rabbit/on_message@1 /batch: number
+rabbit/on_message@1 /since: left
+rabbit/on_message@1 /since: number?
+rabbit/on_message@1 =: object
+rabbit/on_message@1 =/id: text
+rabbit/on_message@1 =/body: text
+rabbit.server@1 /host: text
+rabbit.server@1 /login: on core.basic
+rabbit.server@1 /(write): object
+rabbit.server@1 /(write)/channel: number
+rabbit.server@1 /(write)/last: number

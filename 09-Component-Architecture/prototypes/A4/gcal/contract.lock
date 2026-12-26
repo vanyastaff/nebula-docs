@@ -1,0 +1,161 @@
+# seal 77f39b2284ab5e45 (`release` writes this file)
+gcal/list_events@1 /on: on google.calendar
+gcal/list_events@1 /calendar: text
+gcal/list_events@1 /since: left
+gcal/list_events@1 /since: text?
+gcal/list_events@1 =: list
+gcal/list_events@1 =/*: object
+gcal/list_events@1 =/*/id: text
+gcal/list_events@1 =/*/updated: text
+gcal/list_events@1 =/*/summary: text?
+gcal/list_events@1 =/*/start: text
+gcal/list_events@1 =/*/end: text
+gcal/create_event@1 /on: on google.calendar
+gcal/create_event@1 /calendar: text
+gcal/create_event@1 /summary: text
+gcal/create_event@1 /start: text
+gcal/create_event@1 /end: text
+gcal/create_event@1 /create: step once
+gcal/create_event@1 =: object
+gcal/create_event@1 =/id: text
+gcal/create_event@1 =/updated: text
+gcal/create_event@1 =/summary: text?
+gcal/create_event@1 =/start: text
+gcal/create_event@1 =/end: text
+gcal/changed_event@1 /on: on google.calendar
+gcal/changed_event@1 /calendar: text
+gcal/changed_event@1 /since: left
+gcal/changed_event@1 /since: object?
+gcal/changed_event@1 /since/page: text?
+gcal/changed_event@1 /since/sync: text?
+gcal/changed_event@1 /since/seen: flag?
+gcal/changed_event@1 =: object
+gcal/changed_event@1 =/id: text
+gcal/changed_event@1 =/updated: text
+gcal/changed_event@1 =/summary: text?
+gcal/changed_event@1 =/start: text
+gcal/changed_event@1 =/end: text
+gcal/on_change@1 /on: on google.calendar
+gcal/on_change@1 /calendar: text
+gcal/on_change@1 /watch: step write
+gcal/on_change@1 /(rests): object
+gcal/on_change@1 /(rests)/calendar: text
+gcal/on_change@1 /(rests)/id: text
+gcal/on_change@1 /(rests)/resource: text
+gcal/on_change@1 /(rests)/ends: number
+gcal/on_change@1 =: object
+gcal/on_change@1 =/calendar: text
+gcal/on_change@1 =/number: text
+gcal/delete_series@1 /on: on google.calendar
+gcal/delete_series@1 /calendar: text
+gcal/delete_series@1 /series: text
+gcal/delete_series@1 /person: answer
+gcal/delete_series@1 /person: object
+gcal/delete_series@1 /person/yes: flag
+gcal/delete_series@1 /person/note: text?
+gcal/delete_series@1 /remove: step again
+gcal/delete_series@1 =: flag
+gcal/find_slot@1 /on: on google.calendar
+gcal/find_slot@1 /calendar: text
+gcal/find_slot@1 /from: text
+gcal/find_slot@1 /to: text
+gcal/find_slot@1 =: list
+gcal/find_slot@1 =/*: object
+gcal/find_slot@1 =/*/calendar: text
+gcal/find_slot@1 =/*/from: text
+gcal/find_slot@1 =/*/to: text
+gcal/free_busy@1 /accounts: among google.calendar
+gcal/free_busy@1 /calendars: list
+gcal/free_busy@1 /calendars/*: object
+gcal/free_busy@1 /calendars/*/account: text?
+gcal/free_busy@1 /calendars/*/calendar: text
+gcal/free_busy@1 /from: text
+gcal/free_busy@1 /to: text
+gcal/free_busy@1 =: list
+gcal/free_busy@1 =/*: object
+gcal/free_busy@1 =/*/calendar: text
+gcal/free_busy@1 =/*/from: text
+gcal/free_busy@1 =/*/to: text
+gcal/free_busy@1 /ask: looks http.post_that_only_reads
+google.calendar@1 /account: on http.sign
+google.calendar@1 /(write): object
+google.calendar@1 /(write)/method: text
+google.calendar@1 /(write)/path: text
+google.calendar@1 /(write)/body: any
+google.calendar@1 /(write)/events: text?
+google.calendar@1 /(write)/secrets: list?
+google.calendar@1 /(write)/secrets/*: text
+google.calendar@1 /(write)/found: object?
+google.calendar@1 /(write)/found/path: text
+google.calendar@1 /(write)/found/list: text?
+google.calendar@1 /(write)/found/put: text?
+google.calendar@1 /(write)/found/says: list
+google.calendar@1 /(write)/found/says/*: object
+google.calendar@1 /(write)/found/says/*/at: text
+google.calendar@1 /(write)/found/says/*/is: any
+google.calendar@1 /(keyed): object
+google.calendar@1 /(keyed)/write: object
+google.calendar@1 /(keyed)/write/method: text
+google.calendar@1 /(keyed)/write/path: text
+google.calendar@1 /(keyed)/write/body: any
+google.calendar@1 /(keyed)/write/events: text?
+google.calendar@1 /(keyed)/write/secrets: list?
+google.calendar@1 /(keyed)/write/secrets/*: text
+google.calendar@1 /(keyed)/write/found: object?
+google.calendar@1 /(keyed)/write/found/path: text
+google.calendar@1 /(keyed)/write/found/list: text?
+google.calendar@1 /(keyed)/write/found/put: text?
+google.calendar@1 /(keyed)/write/found/says: list
+google.calendar@1 /(keyed)/write/found/says/*: object
+google.calendar@1 /(keyed)/write/found/says/*/at: text
+google.calendar@1 /(keyed)/write/found/says/*/is: any
+google.calendar@1 /(keyed)/at: text
+google.calendar@1 /(keyed)/letters: flag
+google.calendar@1 /(keyed)/hours: number
+google.calendar@1 /(said): object
+google.calendar@1 /(said)/status: number
+google.calendar@1 /(said)/body: any
+google.calendar_account@1 /client_id: text
+google.calendar_account@1 /app: on google.oauth_app
+google.calendar_account@1 /since: left
+google.calendar_account@1 /since: object?
+google.calendar_account@1 /since/refresh_token: secret
+google.calendar_account@1 /swap: step again
+google.oauth_app@1 /client: on http.sign
+google.oauth_app@1 /(write): object
+google.oauth_app@1 /(write)/method: text
+google.oauth_app@1 /(write)/path: text
+google.oauth_app@1 /(write)/body: any
+google.oauth_app@1 /(write)/events: text?
+google.oauth_app@1 /(write)/secrets: list?
+google.oauth_app@1 /(write)/secrets/*: text
+google.oauth_app@1 /(write)/found: object?
+google.oauth_app@1 /(write)/found/path: text
+google.oauth_app@1 /(write)/found/list: text?
+google.oauth_app@1 /(write)/found/put: text?
+google.oauth_app@1 /(write)/found/says: list
+google.oauth_app@1 /(write)/found/says/*: object
+google.oauth_app@1 /(write)/found/says/*/at: text
+google.oauth_app@1 /(write)/found/says/*/is: any
+google.oauth_app@1 /(keyed): object
+google.oauth_app@1 /(keyed)/write: object
+google.oauth_app@1 /(keyed)/write/method: text
+google.oauth_app@1 /(keyed)/write/path: text
+google.oauth_app@1 /(keyed)/write/body: any
+google.oauth_app@1 /(keyed)/write/events: text?
+google.oauth_app@1 /(keyed)/write/secrets: list?
+google.oauth_app@1 /(keyed)/write/secrets/*: text
+google.oauth_app@1 /(keyed)/write/found: object?
+google.oauth_app@1 /(keyed)/write/found/path: text
+google.oauth_app@1 /(keyed)/write/found/list: text?
+google.oauth_app@1 /(keyed)/write/found/put: text?
+google.oauth_app@1 /(keyed)/write/found/says: list
+google.oauth_app@1 /(keyed)/write/found/says/*: object
+google.oauth_app@1 /(keyed)/write/found/says/*/at: text
+google.oauth_app@1 /(keyed)/write/found/says/*/is: any
+google.oauth_app@1 /(keyed)/at: text
+google.oauth_app@1 /(keyed)/letters: flag
+google.oauth_app@1 /(keyed)/hours: number
+google.oauth_app@1 /(said): object
+google.oauth_app@1 /(said)/status: number
+google.oauth_app@1 /(said)/body: any

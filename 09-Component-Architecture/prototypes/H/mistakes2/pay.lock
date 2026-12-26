@@ -1,0 +1,5 @@
+x.pay@1 asks charge/cents number
+x.pay@1 form /amount number
+x.pay@1 form /api -> http.api@1
+x.pay@1 gives / any
+x.pay@1 sends charge keyed POST /charges

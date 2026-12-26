@@ -1,0 +1,11 @@
+# seal e88fe27535dac6a3 (`release` writes this file)
+dns/upsert@1 /on: on http.api
+dns/upsert@1 /zone: text
+dns/upsert@1 /name: text
+dns/upsert@1 /type: text
+dns/upsert@1 /content: text
+dns/upsert@1 /create: step write
+dns/upsert@1 /change: step again
+dns/upsert@1 =: object
+dns/upsert@1 =/id: text
+dns/upsert@1 =/changed: flag

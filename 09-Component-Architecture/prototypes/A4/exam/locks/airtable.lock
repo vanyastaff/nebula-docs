@@ -1,0 +1,13 @@
+# seal 83f06c22b512094c (`release` writes this file)
+airtable/on_change@1 /on: on http.api
+airtable/on_change@1 /base: text
+airtable/on_change@1 /what: any
+airtable/on_change@1 /add: step write
+airtable/on_change@1 /(rests): object
+airtable/on_change@1 /(rests)/base: text
+airtable/on_change@1 /(rests)/id: text
+airtable/on_change@1 /(rests)/ends: number
+airtable/on_change@1 /(mark): number
+airtable/on_change@1 =: object
+airtable/on_change@1 =/baseTransactionNumber: number
+airtable/on_change@1 =/timestamp: text

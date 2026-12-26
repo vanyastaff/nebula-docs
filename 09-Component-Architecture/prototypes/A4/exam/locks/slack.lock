@@ -1,0 +1,10 @@
+# seal 9d893af1570f5dfb (`release` writes this file)
+slack/on_mention@1 /app: on core.api_key
+slack/on_mention@1 /channel: text?
+slack/on_mention@1 /(rests): object
+slack/on_mention@1 /(rests)/channel: text?
+slack/on_mention@1 =: object
+slack/on_mention@1 =/event_id: text
+slack/on_mention@1 =/channel: text
+slack/on_mention@1 =/user: text
+slack/on_mention@1 =/text: text

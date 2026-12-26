@@ -1,0 +1,16 @@
+[package]
+name = "engine"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+component = { path = "../component" }
+credential = { path = "../credential" }
+resource = { path = "../resource" }
+action = { path = "../action" }
+[dev-dependencies]
+sdk = { path = "../sdk" }
+plugin-http = { path = "../plugins/http" }
+plugin-postgres = { path = "../plugins/postgres" }
+plugin-acme = { path = "../plugins/acme" }
+plugin-demo = { path = "../plugins/demo" }
+kinds2028 = { path = "../kinds2028" }

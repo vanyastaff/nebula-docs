@@ -1,0 +1,16 @@
+stripe.refund_with_yes@1 asks refund/amount number
+stripe.refund_with_yes@1 asks refund/charge text
+stripe.refund_with_yes@1 asks tell/channel text
+stripe.refund_with_yes@1 asks tell/text text
+stripe.refund_with_yes@1 form /charge text
+stripe.refund_with_yes@1 form /limit number
+stripe.refund_with_yes@1 form /rooms rows
+stripe.refund_with_yes@1 form /rooms/* group
+stripe.refund_with_yes@1 form /rooms/*/channel text
+stripe.refund_with_yes@1 form /rooms/*/chat -> http.api@1
+stripe.refund_with_yes@1 form /stripe -> http.api@1
+stripe.refund_with_yes@1 gives / text
+stripe.refund_with_yes@1 keeps /answer group
+stripe.refund_with_yes@1 keeps /answer/ok yes or no
+stripe.refund_with_yes@1 sends refund keyed POST /v1/refunds
+stripe.refund_with_yes@1 sends tell never POST /chat.postMessage

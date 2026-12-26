@@ -1,0 +1,6 @@
+[workspace]
+resolver = "3"
+members = ["component", "credential", "resource", "action", "engine", "sdk", "macros", "plugins/http", "plugins/postgres", "plugins/acme", "plugins/demo", "kinds2028", "mistakes", "foreign"]
+[workspace.package]
+edition = "2024"
+version = "0.0.0"

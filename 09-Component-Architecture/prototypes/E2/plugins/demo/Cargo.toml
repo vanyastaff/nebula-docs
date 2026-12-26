@@ -1,0 +1,7 @@
+[package]
+name = "plugin-demo"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+sdk = { path = "../../sdk" }
+plugin-postgres = { path = "../postgres" }

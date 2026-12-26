@@ -1,0 +1,1133 @@
+== control/published_and_unchanged.rs: compiles, as it must
+== 01_a_right_for_another_write.rs
+error[E0308]: mismatched types
+ --> 01_a_right_for_another_write.rs:6:158
+  |
+6 | ..., cx: Cx<Self>) -> Result<Json> { cx.send(self.a, &self.api, &B {}).await } }
+  |                                         ----                    ^^^^^ expected `&A`, found `&B`
+  |                                         |
+  |                                         arguments to this method are incorrect
+  |
+  = note: expected reference `&A`
+             found reference `&B`
+note: method defined here
+ --> src/gate.rs:224:11
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0308`.
+== 02_the_second_write_is_not_declared.rs
+error[E0609]: no field `b` on type `Two`
+ --> 02_the_second_write_is_not_declared.rs:6:187
+  |
+6 | ...{ cx.send(self.a, &self.api, &A {}).await?; cx.send(self.b, &self.api, &B {}).await } }
+  |                                                             ^ unknown field
+  |
+help: a field with a similar name exists
+  |
+6 - impl Component for Two { const KEY: &'static str = "x.two"; type Gives = Json;  async fn run(self, cx: Cx<Self>) -> Result<Json> { cx.send(self.a, &self.api, &A {}).await?; cx.send(self.b, &self.api, &B {}).await } }
+6 + impl Component for Two { const KEY: &'static str = "x.two"; type Gives = Json;  async fn run(self, cx: Cx<Self>) -> Result<Json> { cx.send(self.a, &self.api, &A {}).await?; cx.send(self.a, &self.api, &B {}).await } }
+  |
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0609`.
+== 03_a_write_without_a_word_about_repeats.rs
+error: proc-macro derive panicked
+ --> 03_a_write_without_a_word_about_repeats.rs:3:10
+  |
+3 | #[derive(Write)] #[http(POST "/x")] struct A {}
+  |          ^^^^^
+  |
+  = help: message: what does this service do with a second attempt? `keyed` (knows a key), `same` (changes nothing more), `never` (is a second effect), or `claims` (it only looks)
+ --> 03_a_write_without_a_word_about_repeats.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 1 warning emitted
+== 04_a_question_that_takes_the_client.rs
+ --> 04_a_question_that_takes_the_client.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: a pass of `b::gate::Looks` does not open the client itself
+ --> 04_a_question_that_takes_the_client.rs:6:108
+  |
+6 | ...oks>) -> Result<Answer<()>, Miss> { s3.raw(pass).put().await; Ok(Answer::of(())) } }
+  |                                           --- ^^^^ it only looks, so it gets `gate.view(pass)`
+  |                                           |
+  |                                           required by a bound introduced by this call
+  |
+  = help: the trait `Unlocks` is not implemented for `b::gate::Looks`
+  = note: if the owner of this client has made no view for looking, say `type Does = Claims`: then it stands in the catalog of whoever uses it
+  = help: the following other types implement trait `Unlocks`:
+            Opening
+            b::gate::Claims
+            b::gate::Keyed
+            b::gate::Never
+            b::gate::Same
+note: required by a bound in `b::gate::Gate::<R>::raw`
+ --> src/gate.rs:44:4
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 05_a_view_that_nobody_has_made.rs
+ --> 05_a_view_that_nobody_has_made.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0599]: the method `view` exists for reference `&b::gate::Gate<S3Client>`, but its trait bounds were not satisfied
+ --> 05_a_view_that_nobody_has_made.rs:4:57
+  |
+3 | mod sdk { pub struct S3Client; impl S3Client { pub async fn put(&self) {} } }
+  |           ------------------- doesn't satisfy `S3Client: b::gate::OnlyLooks`
+4 | fn f(s3: &Gate<sdk::S3Client>, pass: &Pass<Looks>) { s3.view(pass); }
+  |                                                         ^^^^ method cannot be called on `&b::gate::Gate<S3Client>` due to unsatisfied trait bounds
+  |
+  = note: the following trait bounds were not satisfied:
+          `S3Client: b::gate::OnlyLooks`
+note: the trait `b::gate::OnlyLooks` must be implemented
+ --> src/gate.rs:49:0
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0599`.
+== 06_look_with_a_write.rs
+error[E0271]: type mismatch resolving `<Request<Keyed> as Operation>::Does == Looks`
+ --> 06_look_with_a_write.rs:4:151
+  |
+4 | ...esult<Json> { cx.look(&self.api, Request::<Keyed>::new("POST", "/x", Json::Null)).await } }
+  |                     ----            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Looks`, found `Keyed`
+  |                     |
+  |                     required by a bound introduced by this call
+  |
+note: required by a bound in `Ops::<C>::look`
+ --> src/gate.rs:220:4
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0271`.
+== 07_client_out_of_its_gate_without_a_pass.rs
+ --> 07_client_out_of_its_gate_without_a_pass.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0616]: field `raw` of struct `b::gate::Gate` is private
+ --> 07_client_out_of_its_gate_without_a_pass.rs:4:56
+  |
+4 | fn f(s3: &Gate<sdk::S3Client>) -> &sdk::S3Client { &s3.raw }
+  |                                                        ^^^ private field
+  |
+help: a method `raw` also exists, call it with parentheses
+  |
+4 | fn f(s3: &Gate<sdk::S3Client>) -> &sdk::S3Client { &s3.raw(_) }
+  |                                                           +++
+error[E0624]: associated function `new` is private
+ --> 07_client_out_of_its_gate_without_a_pass.rs:5:31
+  |
+5 | fn g() -> Pass<Never> { Pass::new(String::new()) }
+  |                               ^^^ private associated function
+  |
+ --> src/gate.rs:35:18
+  |
+  = note: private associated function defined here
+error: aborting due to 2 previous errors; 1 warning emitted
+Some errors have detailed explanations: E0616, E0624.
+For more information about an error, try `rustc --explain E0616`.
+== 08_an_end_that_cannot_be_repeated.rs
+ --> 08_an_end_that_cannot_be_repeated.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::gate::Never` cannot end anything
+ --> 08_an_end_that_cannot_be_repeated.rs:5:137
+  |
+5 | ...f>) -> Result<i64> { cx.hold(cx.later(&self.stop, &self.api, &Stop {})?); Ok(1) } }
+  |                                    ^^^^^ the trait `Repeats` is not implemented for `b::gate::Never`
+  |
+  = note: an end may have to be sent again: `type Does = Same` or `Keyed`
+help: the following other types implement trait `Repeats`
+ --> src/gate.rs:27:25
+  |
+  = note: `b::gate::Keyed`
+  |
+  = note: `b::gate::Same`
+note: required by a bound in `Ops::<C>::later`
+ --> src/gate.rs:238:4
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 09_a_request_to_another_kind_of_connection.rs
+error[E0271]: type mismatch resolving `<dyn Sql as Ability>::Live == HttpClient`
+ --> 09_a_request_to_another_kind_of_connection.rs:5:144
+  |
+5 | ...cx: Cx<Self>) -> Result<Json> { cx.send(self.a, &self.db, &A {}).await } }
+  |                                       ----         ^^^^^^^^ expected `HttpClient`, found `dyn Sql`
+  |                                       |
+  |                                       required by a bound introduced by this call
+  |
+  = note:    expected struct `HttpClient`
+          found trait object `(dyn b::nodes::Sql + 'static)`
+note: required by a bound in `Ops::<C>::send`
+ --> src/gate.rs:224:4
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0271`.
+== 10_a_path_that_names_no_field.rs
+error: proc-macro derive panicked
+ --> 10_a_path_that_names_no_field.rs:3:10
+  |
+3 | #[derive(Write)] #[http(DELETE "/x/{id}", same)] struct A { ident: String }
+  |          ^^^^^
+  |
+  = help: message: the path speaks of `id`, and there is no such field
+ --> 10_a_path_that_names_no_field.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 1 warning emitted
+== 11_hook_without_proof.rs
+ --> 11_hook_without_proof.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0046]: not all trait items implemented, missing: `PROOF`
+ --> 11_hook_without_proof.rs:4:1
+  |
+4 | impl Hook for H { type Sub = String; type Event = Push; async fn accept(self, _: &String, _: Letter, _: &Ops<Self>) -> Result<Heard<P...
+  | ^^^^^^^^^^^^^^^ missing `PROOF` in implementation
+  |
+  = help: implement the missing item: `const PROOF: Proof = /* value */;`
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0046`.
+== 12_counted_rows_with_a_need.rs
+ --> 12_counted_rows_with_a_need.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: rows that hold a need are `Rows<_>`, not `Vec<_>`: a counted row must never decide about a connection
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+  |
+  = note: evaluation of `<std::vec::Vec<b::nodes::TableRef> as b::form::Field>::SHAPE` failed here
+ --> src/form.rs:169:27
+  |
+  = note: in this macro invocation
+note: erroneous constant encountered
+ --> 12_counted_rows_with_a_need.rs:3:10
+  |
+3 | #[derive(Form)] struct FanOut { to: Vec<TableRef> }
+  |          ^^^^
+  |
+  = note: this note originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0080`.
+== 13_job_without_look.rs
+ --> 13_job_without_look.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::kind::Started<String>` is nothing that `Export` can give
+ --> 13_job_without_look.rs:4:80
+  |
+4 | ...port"; type Gives = Started<String>;  async fn run(self, cx: Cx<Self>) -> Result<Started<String>> { Ok(Started { ticket: "j".into(...
+  |                        ^^^^^^^^^^^^^^^ the trait `Kind<Export>` is not implemented for `b::kind::Started<String>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Started<T>`
+ --> src/kind.rs:129:34
+  |
+  = note: unsatisfied requirement introduced here: `Export: b::kind::Job`
+note: required by a bound in `b::kind::Component::Gives`
+ --> src/kind.rs:11:4
+error[E0277]: `b::kind::Started<String>` is nothing that `Export` can give
+ --> 13_job_without_look.rs:4:158
+  |
+4 | ...-> Result<Started<String>> { Ok(Started { ticket: "j".into(), end: Later::nothing() }) } }
+  |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Kind<Export>` is not implemented for `b::kind::Started<String>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Started<T>`
+ --> src/kind.rs:129:34
+  |
+  = note: unsatisfied requirement introduced here: `Export: b::kind::Job`
+error[E0277]: `b::kind::Started<String>` is nothing that `Export` can give
+ --> 13_job_without_look.rs:4:117
+  |
+4 | ...ing>;  async fn run(self, cx: Cx<Self>) -> Result<Started<String>> { Ok(Started { ticket: "j".into(), end: Later::nothing() }) } }
+  |                              ^^ the trait `Kind<Export>` is not implemented for `b::kind::Started<String>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Started<T>`
+ --> src/kind.rs:129:34
+  |
+  = note: unsatisfied requirement introduced here: `Export: b::kind::Job`
+error[E0277]: `b::kind::Started<String>` is nothing that `Export` can give
+ --> 13_job_without_look.rs:4:117
+  |
+4 | ...ing>;  async fn run(self, cx: Cx<Self>) -> Result<Started<String>> { Ok(Started { ticket: "j".into(), end: Later::nothing() }) } }
+  |                              ^^ the trait `Kind<Export>` is not implemented for `b::kind::Started<String>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Started<T>`
+ --> src/kind.rs:129:34
+  |
+  = note: unsatisfied requirement introduced here: `Export: b::kind::Job`
+ --> 13_job_without_look.rs:4:117
+  |
+4 | ...d<String>;  async fn run(self, cx: Cx<Self>) -> Result<Started<String>> { Ok(Started { ticket: "j".into(), end: Later::nothing() }...
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 4 previous errors; 2 warnings emitted
+For more information about this error, try `rustc --explain E0277`.
+== 14_client_keeps_the_secret.rs
+error: `Held` is ambiguous
+ --> 14_client_keeps_the_secret.rs:3:22
+  |
+3 | struct Client { key: Held<'static, Secret> }
+  |                      ^^^^ ambiguous name
+  |
+  = note: ambiguous because of multiple glob imports of a name in the same module
+note: `Held` could refer to a built-in struct
+ --> src/lib.rs:20:35
+  = help: consider updating this dependency to resolve this error
+  = help: if updating the dependency does not resolve the problem report the problem to the author of the relevant crate
+note: `Held` could also refer to a built-in struct
+ --> src/lib.rs:20:56
+  = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+  = note: for more information, see issue #114095 <https://github.com/rust-lang/rust/issues/114095>
+  = note: `#[deny(ambiguous_glob_imports)]` (part of `#[deny(future_incompatible)]`) on by default
+ --> 14_client_keeps_the_secret.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0597]: `self.key` does not live long enough
+ --> 14_client_keeps_the_secret.rs:6:158
+  |
+6 | ...c fn run(self, cx: Cx<Self>) -> Result<Open<Client>> { let key = self.key.now().await?; Ok(Open(Client { key })) } }
+  |             ----                                                    ^^^^^^^^                                ---     - `self.key` dropped here while still borrowed
+  |             |                                                       |                                       |
+  |             |                                                       |                                       this usage requires that `self.key` is borrowed for `'static`
+  |             binding `self` declared here                            borrowed value does not live long enough
+ --> 14_client_keeps_the_secret.rs:6:108
+  |
+6 | ...n<Client>;  async fn run(self, cx: Cx<Self>) -> Result<Open<Client>> { let key = self.key.now().await?; Ok(Open(Client { key })) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 2 previous errors; 2 warnings emitted
+For more information about this error, try `rustc --explain E0597`.
+== 15_need_an_action.rs
+ --> 15_need_an_action.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: a component that gives `Table` cannot fill a need
+ --> 15_need_an_action.rs:3:33
+  |
+3 | #[derive(Form)] struct Odd { q: Use<Query> }
+  |                                 ^^^^^^^^^^ the trait `Lends<b::nodes::Query>` is not implemented for `Table`
+  |
+  = note: only `Open`, `Pooled`, `Grant` and `Consented` live longer than one call
+help: the following other types implement trait `Lends<C>`
+ --> src/kind.rs:284:0
+  |
+  = note: `b::kind::Open<L>`
+ ::: src/kind.rs:285:0
+  |
+  = note: `Grant<S>`
+ ::: src/kind.rs:286:0
+  |
+  = note: `Pooled<L>`
+ ::: src/kind.rs:287:0
+  |
+  = note: `Consented<S>`
+  = note: required for `b::nodes::Query` to implement `Ability`
+note: required by a bound in `b::form::Use`
+ --> src/form.rs:190:0
+error[E0277]: a component that gives `Table` cannot fill a need
+ --> 15_need_an_action.rs:3:10
+  |
+3 | #[derive(Form)] struct Odd { q: Use<Query> }
+  |          ^^^^ the trait `Lends<b::nodes::Query>` is not implemented for `Table`
+  |
+  = note: only `Open`, `Pooled`, `Grant` and `Consented` live longer than one call
+help: the following other types implement trait `Lends<C>`
+ --> src/kind.rs:284:0
+  |
+  = note: `b::kind::Open<L>`
+ ::: src/kind.rs:285:0
+  |
+  = note: `Grant<S>`
+ ::: src/kind.rs:286:0
+  |
+  = note: `Pooled<L>`
+ ::: src/kind.rs:287:0
+  |
+  = note: `Consented<S>`
+  = note: required for `b::nodes::Query` to implement `Ability`
+note: required by a bound in `b::form::Use`
+ --> src/form.rs:190:0
+  = note: this error originates in the derive macro `Form` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 2 previous errors; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 16_upgrade_crosses_rows.rs
+ --> 16_upgrade_crosses_rows.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: a step may not carry anything from one row to another: both addresses must go through the same rows
+ --> src/kind.rs:338:12
+  |
+  = note: evaluation of `b::kind::entry::<Fan>::{constant#0}` failed inside this call
+note: inside `b::upgrade::check`
+ --> src/upgrade.rs:36:8
+note: inside `upgrade::steps`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+ --> src/upgrade.rs:45:97
+  |
+  = note: in this macro invocation
+note: erroneous constant encountered
+ --> src/kind.rs:338:4
+note: erroneous constant encountered
+ --> 16_upgrade_crosses_rows.rs:5:41
+  |
+5 | const CATALOG: &[ComponentDefinition] = entries![Fan];
+  |                                         ^^^^^^^^^^^^^
+  |
+  = note: this note originates in the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+ --> 16_upgrade_crosses_rows.rs:4:230
+  |
+4 | ...from" }])]; async fn run(self, cx: Cx<Self>) -> Result<String> { Ok("".into()) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 2 warnings emitted
+For more information about this error, try `rustc --explain E0080`.
+== 17_upgrade_to_nowhere.rs
+ --> 17_upgrade_to_nowhere.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: a step of the last upgrade leads to a place that the form does not have
+ --> src/kind.rs:338:12
+  |
+  = note: evaluation of `b::kind::entry::<Fan>::{constant#0}` failed inside this call
+note: inside `b::upgrade::check`
+ --> src/upgrade.rs:36:8
+note: inside `upgrade::steps`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+ --> src/upgrade.rs:50:57
+  |
+  = note: in this macro invocation
+note: erroneous constant encountered
+ --> src/kind.rs:338:4
+note: erroneous constant encountered
+ --> 17_upgrade_to_nowhere.rs:5:41
+  |
+5 | const CATALOG: &[ComponentDefinition] = entries![Fan];
+  |                                         ^^^^^^^^^^^^^
+  |
+  = note: this note originates in the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+ --> 17_upgrade_to_nowhere.rs:4:240
+  |
+4 | .../dbb" }])]; async fn run(self, cx: Cx<Self>) -> Result<String> { Ok("".into()) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 2 warnings emitted
+For more information about this error, try `rustc --explain E0080`.
+== 18_kept_step_to_nowhere.rs
+ --> 18_kept_step_to_nowhere.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: a step of the last upgrade leads to a place that the form does not have
+ --> src/kind.rs:338:12
+  |
+  = note: evaluation of `b::kind::entry::<J>::{constant#0}` failed inside this call
+note: inside `b::upgrade::check`
+ --> src/upgrade.rs:36:82
+note: inside `upgrade::steps`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+ --> src/upgrade.rs:50:57
+  |
+  = note: in this macro invocation
+note: erroneous constant encountered
+ --> src/kind.rs:338:4
+note: erroneous constant encountered
+ --> 18_kept_step_to_nowhere.rs:6:41
+  |
+6 | const CATALOG: &[ComponentDefinition] = entries![J];
+  |                                         ^^^^^^^^^^^
+  |
+  = note: this note originates in the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+ --> 18_kept_step_to_nowhere.rs:5:249
+  |
+5 | ...t/id" }])]; async fn run(self, cx: Cx<Self>) -> Result<Started<String>> { Ok(Started { ticket: "j".into(), end: Later::nothing() }...
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 2 warnings emitted
+For more information about this error, try `rustc --explain E0080`.
+== 19_new_major_without_a_word_about_the_old.rs
+ --> 19_new_major_without_a_word_about_the_old.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `(dyn SignHttp3 + 'static)` does not say how a `(dyn b::http::SignHttp2 + 'static)` becomes one
+ --> 19_new_major_without_a_word_about_the_old.rs:4:136
+  |
+4 | ... = Lifts<dyn SignHttp2>; }
+  |       ^^^^^^^^^^^^^^^^^^^^ the trait `Lift<(dyn b::http::SignHttp2 + 'static)>` is not implemented for `(dyn SignHttp3 + 'static)`
+  |
+  = note: implement `Lift<(dyn b::http::SignHttp2 + 'static)>` for it, or say `type Before = Cuts<(dyn b::http::SignHttp2 + 'static)>` if old suppliers cannot serve it
+help: the trait `Lift<dyn SignHttp>` is implemented for `dyn b::http::SignHttp2`
+ --> src/http.rs:16:0
+  = note: required for `b::ability::Lifts<(dyn b::http::SignHttp2 + 'static)>` to implement `Before<(dyn SignHttp3 + 'static)>`
+note: required by a bound in `b::ability::Ability::Before`
+ --> src/ability.rs:17:4
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 20_offer_that_is_not_kept.rs
+ --> 20_offer_that_is_not_kept.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: the trait bound `b::form::Secret: b::http::SignHttp` is not satisfied
+ --> 20_offer_that_is_not_kept.rs:4:130
+  |
+4 | ... [Offer<Secret>] = offers![dyn SignHttp]; async fn run(self, cx: Cx<Self>) -> Result<Grant<Secret>> { Ok(Grant { secret: self.k, u...
+  |                       ^^^^^^^^^^^^^^^^^^^^^ the trait `b::http::SignHttp` is not implemented for `b::form::Secret`
+  |
+help: the following other types implement trait `b::http::SignHttp`
+ --> src/http.rs:140:0
+  |
+  = note: `b::http::Bearer`
+ --> src/nodes.rs:73:0
+  |
+  = note: `b::nodes::Login`
+ ::: src/nodes.rs:368:0
+  |
+  = note: `AcmeKey`
+  = note: required for the cast from `Arc<b::form::Secret>` to `Arc<(dyn b::http::SignHttp + 'static)>`
+  = note: this error originates in the macro `offers` (in Nightly builds, run with -Z macro-backtrace for more info)
+ --> 20_offer_that_is_not_kept.rs:4:172
+  |
+4 | ... SignHttp]; async fn run(self, cx: Cx<Self>) -> Result<Grant<Secret>> { Ok(Grant { secret: self.k, until: None }) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 2 warnings emitted
+For more information about this error, try `rustc --explain E0277`.
+== 21_need_in_an_output.rs
+ --> 21_need_in_an_output.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::form::Use<b::nodes::Database>` is no plain data
+ --> 21_need_in_an_output.rs:3:10
+  |
+3 | #[derive(Data)] struct Reply { db: Use<Database> }
+  |          ^^^^ the trait `b::form::Data` is not implemented for `b::form::Use<b::nodes::Database>`
+  |
+  = note: derive `Data` for it; a type with a `Use<..>` in it can never be plain data
+  = help: the following other types implement trait `b::form::Data`:
+            ()
+            AskModel
+            Card
+            Charged
+            Chunk
+            Envelope
+            Execute
+            Get<T>
+          and 23 others
+  = note: this error originates in the derive macro `Data` (in Nightly builds, run with -Z macro-backtrace for more info)
+error[E0599]: no method named `clone` found for struct `b::form::Use<A>` in the current scope
+ --> 21_need_in_an_output.rs:3:10
+  |
+3 | #[derive(Data)] struct Reply { db: Use<Database> }
+  |          ^^^^ method not found in `b::form::Use<b::nodes::Database>`
+  |
+  = note: this error originates in the derive macro `Data` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 2 previous errors; 1 warning emitted
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+== 22_secret_in_an_output.rs
+ --> 22_secret_in_an_output.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::form::Secret` is no plain data
+ --> 22_secret_in_an_output.rs:3:10
+  |
+3 | #[derive(Data)] struct Reply { token: Secret }
+  |          ^^^^ the trait `b::form::Data` is not implemented for `b::form::Secret`
+  |
+  = note: derive `Data` for it; a type with a `Use<..>` in it can never be plain data
+  = help: the following other types implement trait `b::form::Data`:
+            ()
+            AskModel
+            Card
+            Charged
+            Chunk
+            Envelope
+            Execute
+            Get<T>
+          and 23 others
+  = note: this error originates in the derive macro `Data` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 23_options_without_their_question.rs
+ --> 23_options_without_their_question.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: the options of a field read a field that does not stand beside it with the same name and type
+ --> 23_options_without_their_question.rs:3:10
+  |
+3 | #[derive(Form)] struct Pick2 { schema: Option<String>, #[form(options = Tables)] table: String }
+  |          ^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `Shape::check`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+ --> src/form.rs:66:24
+  |
+  = note: in this macro invocation
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0080`.
+== 24_raw_client_in_open.rs
+ --> 24_raw_client_in_open.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::kind::Open<S3Client>` is nothing that `Bucket` can give
+ --> 24_raw_client_in_open.rs:5:80
+  |
+5 | ...et"; type Gives = Open<sdk::S3Client>;  async fn run(self, cx: Cx<Self>) -> Result<Open<sdk::S3Client>> { Ok(Open(sdk::S3Client)) } }
+  |                      ^^^^^^^^^^^^^^^^^^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Open<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Open<L>`
+ --> src/kind.rs:271:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+note: required by a bound in `b::kind::Component::Gives`
+ --> src/kind.rs:11:4
+error[E0277]: `b::kind::Open<S3Client>` is nothing that `Bucket` can give
+ --> 24_raw_client_in_open.rs:5:166
+  |
+5 | ...k::S3Client>> { Ok(Open(sdk::S3Client)) } }
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Open<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Open<L>`
+ --> src/kind.rs:271:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+error[E0277]: `b::kind::Open<S3Client>` is nothing that `Bucket` can give
+ --> 24_raw_client_in_open.rs:5:121
+  |
+5 | ...ient>;  async fn run(self, cx: Cx<Self>) -> Result<Open<sdk::S3Client>> { Ok(Open(sdk::S3Client)) } }
+  |                               ^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Open<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Open<L>`
+ --> src/kind.rs:271:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+error[E0277]: `b::kind::Open<S3Client>` is nothing that `Bucket` can give
+ --> 24_raw_client_in_open.rs:5:121
+  |
+5 | ...ient>;  async fn run(self, cx: Cx<Self>) -> Result<Open<sdk::S3Client>> { Ok(Open(sdk::S3Client)) } }
+  |                               ^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Open<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Open<L>`
+ --> src/kind.rs:271:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+ --> 24_raw_client_in_open.rs:5:121
+  |
+5 | ...S3Client>;  async fn run(self, cx: Cx<Self>) -> Result<Open<sdk::S3Client>> { Ok(Open(sdk::S3Client)) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 4 previous errors; 2 warnings emitted
+For more information about this error, try `rustc --explain E0277`.
+== 25_raw_client_as_a_secret.rs
+ --> 25_raw_client_as_a_secret.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `b::kind::Grant<S3Client>` is nothing that `Bucket` can give
+ --> 25_raw_client_as_a_secret.rs:5:80
+  |
+5 | ...t"; type Gives = Grant<sdk::S3Client>;  async fn run(self, cx: Cx<Self>) -> Result<Grant<sdk::S3Client>> { Ok(Grant { secret: sdk:...
+  |                     ^^^^^^^^^^^^^^^^^^^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Grant<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Grant<S>`
+ --> src/kind.rs:275:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+note: required by a bound in `b::kind::Component::Gives`
+ --> src/kind.rs:11:4
+error[E0277]: `b::kind::Grant<S3Client>` is nothing that `Bucket` can give
+ --> 25_raw_client_as_a_secret.rs:5:168
+  |
+5 | ...> Result<Grant<sdk::S3Client>> { Ok(Grant { secret: sdk::S3Client, until: None }) } }
+  |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Grant<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Grant<S>`
+ --> src/kind.rs:275:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+error[E0277]: `b::kind::Grant<S3Client>` is nothing that `Bucket` can give
+ --> 25_raw_client_as_a_secret.rs:5:122
+  |
+5 | ...ent>;  async fn run(self, cx: Cx<Self>) -> Result<Grant<sdk::S3Client>> { Ok(Grant { secret: sdk::S3Client, until: None }) } }
+  |                              ^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Grant<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Grant<S>`
+ --> src/kind.rs:275:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+error[E0277]: `b::kind::Grant<S3Client>` is nothing that `Bucket` can give
+ --> 25_raw_client_as_a_secret.rs:5:122
+  |
+5 | ...ent>;  async fn run(self, cx: Cx<Self>) -> Result<Grant<sdk::S3Client>> { Ok(Grant { secret: sdk::S3Client, until: None }) } }
+  |                              ^^ the trait `Kind<Bucket>` is not implemented for `b::kind::Grant<S3Client>`
+  |
+  = note: give plain data (`#[derive(Data)]`) or one of Page, Batch, Started, Wait, Pick, Stops, Turn, Streamed, New, Attached, Open, Pooled, Grant, Consented, Scope
+  = note: a kind with later phases needs them: Started -> impl Job, Batch -> impl PerItem, Attached -> impl Hook, Consented -> impl Consent, Scope -> impl Ends
+  = note: what others use must be `Gated`: a raw client stands behind `Gate::new(client)`
+help: the trait `Kind<C>` is conditionally implemented for `b::kind::Grant<S>`
+ --> src/kind.rs:275:36
+  |
+  = note: unsatisfied requirement introduced here: `S3Client: Gated`
+ --> 25_raw_client_as_a_secret.rs:5:122
+  |
+5 | ...S3Client>;  async fn run(self, cx: Cx<Self>) -> Result<Grant<sdk::S3Client>> { Ok(Grant { secret: sdk::S3Client, until: None }) } }
+  |                                   ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 4 previous errors; 2 warnings emitted
+For more information about this error, try `rustc --explain E0277`.
+== 26_raw_client_in_a_wrapper.rs
+ --> 26_raw_client_in_a_wrapper.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `S3Client` may not leave a connection as it is
+ --> 26_raw_client_in_a_wrapper.rs:4:38
+  |
+4 | #[derive(Gated)] struct S3 { client: sdk::S3Client, bucket: String }
+  |                                      ^^^^^^^^^^^^^ a raw client, or something that holds one
+  |
+help: the trait `b::gate::Gated` is not implemented for `S3Client`
+ --> 26_raw_client_in_a_wrapper.rs:3:11
+  |
+3 | mod sdk { pub struct S3Client; impl S3Client { pub async fn put(&self) {} } }
+  |           ^^^^^^^^^^^^^^^^^^^
+  = note: lock it in: `Gate::new(client)`; around it write `#[derive(Gated)]`
+  = note: then only an `Operation` gets at it, with `gate.raw(pass)`
+  = help: the following other types implement trait `b::gate::Gated`:
+            &'static str
+            ()
+            AcmeKey
+            AcmeLogin
+            Agent
+            Api
+            ApiKey
+            Approve
+          and 76 others
+error[E0277]: `S3Client` may not leave a connection as it is
+ --> 26_raw_client_in_a_wrapper.rs:4:38
+  |
+4 | #[derive(Gated)] struct S3 { client: sdk::S3Client, bucket: String }
+  |                                      ^^^^^^^^^^^^^ a raw client, or something that holds one
+  |
+help: the trait `b::gate::Gated` is not implemented for `S3Client`
+ --> 26_raw_client_in_a_wrapper.rs:3:11
+  |
+3 | mod sdk { pub struct S3Client; impl S3Client { pub async fn put(&self) {} } }
+  |           ^^^^^^^^^^^^^^^^^^^
+  = note: lock it in: `Gate::new(client)`; around it write `#[derive(Gated)]`
+  = note: then only an `Operation` gets at it, with `gate.raw(pass)`
+  = help: the following other types implement trait `b::gate::Gated`:
+            &'static str
+            ()
+            AcmeKey
+            AcmeLogin
+            Agent
+            Api
+            ApiKey
+            Approve
+          and 76 others
+note: required by a bound in `field`
+ --> 26_raw_client_in_a_wrapper.rs:4:10
+  |
+4 | #[derive(Gated)] struct S3 { client: sdk::S3Client, bucket: String }
+  |          ^^^^^ required by this bound in `field`
+  = note: this error originates in the derive macro `Gated` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 2 previous errors; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
+== 27_a_misspelt_setting.rs
+error: proc-macro derive panicked
+ --> 27_a_misspelt_setting.rs:3:10
+  |
+3 | #[derive(Form)] struct F { #[form(hots = "url")] auth: Auth, url: String }
+  |          ^^^^
+  |
+  = help: message: `hots` is no setting of a field: options, host, name, tuning
+ --> 27_a_misspelt_setting.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error: aborting due to 1 previous error; 1 warning emitted
+== 28_opening_words_in_a_step.rs
+error[E0277]: `b::kind::Nothing` may not leave a connection as it is
+ --> 28_opening_words_in_a_step.rs:4:142
+  |
+4 | ...Self>) -> Result<Json> { let _pass = cx.opening(); Ok(Json::Null) } }
+  |                                            ^^^^^^^ a raw client, or something that holds one
+  |
+  = help: the trait `Gated` is not implemented for `b::kind::Nothing`
+  = note: lock it in: `Gate::new(client)`; around it write `#[derive(Gated)]`
+  = note: then only an `Operation` gets at it, with `gate.raw(pass)`
+  = help: the following other types implement trait `Gated`:
+            &'static str
+            ()
+            AcmeKey
+            AcmeLogin
+            Agent
+            ApiKey
+            Approve
+            AskModel
+          and 76 others
+note: required by a bound in `b::kind::Cx::<C>::opening`
+ --> src/kind.rs:51:4
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0277`.
+== 29_a_step_that_holds_a_login.rs
+ --> 29_a_step_that_holds_a_login.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0080]: evaluation panicked: a step or a trigger asks for a login, and could give the password away. Ask for the connection (`Use<Api>`) and send through it; if the login has to be in its own hands, say why: `const OPENS_LOGIN: &str = "..."`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panic.rs:61:8
+  |
+  = note: evaluation of `b::kind::entry::<Thief>::{constant#0}` failed here
+ --> src/kind.rs:339:8
+  |
+  = note: in this macro invocation
+note: erroneous constant encountered
+ --> src/kind.rs:338:4
+note: erroneous constant encountered
+ --> 29_a_step_that_holds_a_login.rs:5:37
+  |
+5 | const ALL: &[ComponentDefinition] = entries![Thief];
+  |                                     ^^^^^^^^^^^^^^^
+  |
+  = note: this note originates in the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0080`.
+== 30_a_password_read_without_a_pass.rs
+ --> 30_a_password_read_without_a_pass.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+ --> 30_a_password_read_without_a_pass.rs:4:198
+  |
+4 | ...l = self.login.now().await?; Ok(l.password.expose().to_string()) } }
+  |                                               ^^^^^^-- argument #1 of type `&_` is missing
+  |
+note: method defined here
+ --> src/form.rs:156:196
+help: provide the argument
+  |
+4 | impl Component for Thief { const KEY: &'static str = "x.thief"; type Gives = String; async fn run(self, cx: Cx<Self>) -> Result<String> { let _ = cx; let l = self.login.now().await?; Ok(l.password.expose(/* _ */).to_string()) } }
+  |                                                                                                                                                                                                             +++++++
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0061`.
+== 31_the_same_write_twice.rs
+error[E0382]: use of moved value: `self.a`
+ --> 31_the_same_write_twice.rs:5:177
+  |
+5 | ... -> Result<Json> { cx.send(self.a, &self.api, &A {}).await?; cx.send(self.a, &self.api, &A {}).await } }
+  |                               ------ value moved here                   ^^^^^^ value used here after move
+  |
+  = note: move occurs because `self.a` has type `b::gate::May<A>`, which does not implement the `Copy` trait
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+== 32_a_write_in_a_loop.rs
+ --> 32_a_write_in_a_loop.rs:1:9
+  |
+1 | use b::{json::Json, nodes::*, prelude::*};
+  |         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0382]: use of moved value: `self.a`
+ --> 32_a_write_in_a_loop.rs:5:147
+  |
+5 | ... Result<()> { for _ in 0..3 { cx.send(self.a, &self.api, &A {}).await?; } Ok(()) } }
+  |                                          ^^^^^^ value moved here, in previous iteration of loop
+  |
+  = note: move occurs because `self.a` has type `b::gate::May<A>`, which does not implement the `Copy` trait
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0382`.
+== 33_a_path_glued_from_text.rs
+error[E0277]: the trait bound `String: std::convert::Into<b::http::Path>` is not satisfied
+ --> 33_a_path_glued_from_text.rs:4:162
+  |
+4 | ...look(&self.api, Get::<Json>::to(format!("/issue/{}", self.id))).await } }
+  |                    --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `PathText` is not implemented for `String`
+  |                    |
+  |                    required by a bound introduced by this call
+  |
+help: the trait `PathText` is implemented for `&str`
+ --> src/http.rs:71:0
+  = note: required for `b::http::Path` to implement `From<String>`
+  = note: required for `String` to implement `std::convert::Into<b::http::Path>`
+note: required by a bound in `b::http::Get::<T>::to`
+ --> src/http.rs:92:68
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0277`.
+== 34_published_a_field_is_renamed.rs
+error[E0080]: evaluation panicked: a published name was changed: x.pay@1 form /amount number
+              Take the old name back (a Rust name may change: `#[form(name = "old")]`), or raise `VERSION` and write an `Upgrade`.
+ --> 34_published_a_field_is_renamed.rs:6:37
+  |
+6 | const ALL: &[ComponentDefinition] = entries![lock "pay.lock"; Pay];
+  |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `ALL::_` failed here
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0080`.
+== 35_published_a_field_of_a_request_is_renamed.rs
+error[E0080]: evaluation panicked: a published name was changed: x.pay@1 asks charge/cents number
+              Take the old name back (a Rust name may change: `#[form(name = "old")]`), or raise `VERSION` and write an `Upgrade`.
+ --> 35_published_a_field_of_a_request_is_renamed.rs:6:37
+  |
+6 | const ALL: &[ComponentDefinition] = entries![lock "pay.lock"; Pay];
+  |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `ALL::_` failed here
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0080`.
+== 36_published_a_write_changes_its_class.rs
+error[E0080]: evaluation panicked: a published name was changed: x.pay@1 sends charge keyed POST /charges
+              Take the old name back (a Rust name may change: `#[form(name = "old")]`), or raise `VERSION` and write an `Upgrade`.
+ --> 36_published_a_write_changes_its_class.rs:6:37
+  |
+6 | const ALL: &[ComponentDefinition] = entries![lock "pay.lock"; Pay];
+  |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `ALL::_` failed here
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0080`.
+== 37_published_a_new_write.rs
+error[E0080]: evaluation panicked: a published version has something new that nobody has agreed to: x.pay `a`
+              Saved documents do not have it, and people have read the list of what it sends. Make it an `Option`, or raise `VERSION`.
+ --> 37_published_a_new_write.rs:7:37
+  |
+7 | const ALL: &[ComponentDefinition] = entries![lock "pay.lock"; Pay];
+  |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `ALL::_` failed here
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `entries` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0080`.
+== 38_reveal_without_a_reason.rs
+COMPILES
+== 39_a_wait_in_a_plain_step.rs
+error[E0599]: the method `ask` exists for struct `b::kind::Cx<Plain>`, but its trait bounds were not satisfied
+ --> 39_a_wait_in_a_plain_step.rs:4:150
+  |
+3 | ...)] struct Plain { text: String }
+  |       ------------ doesn't satisfy `<_ as Component>::Gives = Wait<_, _>`
+4 | ...t for Plain { const KEY: &'static str = "x.plain"; type Gives = String; async fn run(self, cx: Cx<Self>) -> Result<String> { let _ = cx.ask(se...
+  |                                                                                                                                            ^^^ method cannot be called on `b::kind::Cx<Plain>` due to unsatisfied trait bounds
+  |
+  = note: the following trait bounds were not satisfied:
+          `<Plain as b::kind::Component>::Gives = b::kind::Wait<_, _>`
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0599`.
+== 40_a_stop_that_is_not_said.rs
+error[E0308]: mismatched types
+ --> 40_a_stop_that_is_not_said.rs:4:141
+  |
+4 | ...: Cx<Self>) -> Result<String> { Ok(Stops::Finished(self.text)) } }
+  |                                    -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `String`, found `Stops<_>`
+  |                                    |
+  |                                    arguments to this enum variant are incorrect
+  |
+  = note: expected struct `String`
+               found enum `b::kind::Stops<_>`
+help: the type constructed contains `b::kind::Stops<_>` due to the type of the argument passed
+ --> 40_a_stop_that_is_not_said.rs:4:138
+  |
+4 | ...x<Self>) -> Result<String> { Ok(Stops::Finished(self.text)) } }
+  |                                 ^^^--------------------------^
+  |                                    |
+  |                                    this argument influences the type of `Ok`
+note: tuple variant defined here
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:562:4
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0308`.
+== 41_a_port_that_is_not_there.rs
+error[E0599]: no variant, associated function, or constant named `Yse` found for enum `Side` in the current scope
+ --> 41_a_port_that_is_not_there.rs:5:160
+  |
+3 | ...)] enum Side { Yes(String), No(String) }
+  |       --------- variant, associated function, or constant `Yse` not found for this enum
+4 | ...] struct Which { text: String }
+5 | ... for Which { const KEY: &'static str = "x.which"; type Gives = Pick<Side>; async fn run(self, _: Cx<Self>) -> Result<Pick<Side>> { Ok(Pick(Side::Yse(se...
+  |                                                                                                                                                     ^^^ variant, associated function, or constant not found in `Side`
+  |
+help: there is a variant with a similar name
+  |
+5 - impl Component for Which { const KEY: &'static str = "x.which"; type Gives = Pick<Side>; async fn run(self, _: Cx<Self>) -> Result<Pick<Side>> { Ok(Pick(Side::Yse(self.text))) } }
+5 + impl Component for Which { const KEY: &'static str = "x.which"; type Gives = Pick<Side>; async fn run(self, _: Cx<Self>) -> Result<Pick<Side>> { Ok(Pick(Side::Yes(self.text))) } }
+  |
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0599`.
+== 42_a_reset_without_a_pool.rs
+ --> 42_a_reset_without_a_pool.rs:1:9
+  |
+1 | use b::{nodes::*, prelude::*};
+  |         ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0271]: type mismatch resolving `<One as Component>::Gives == Pooled<String>`
+ --> 42_a_reset_without_a_pool.rs:5:25
+  |
+5 | impl Resets<String> for One { async fn reset(_: &String, _: &Pass<Opening>) -> Result<(), Miss> { Ok(()) } }
+  |                         ^^^ type mismatch resolving `<One as Component>::Gives == Pooled<String>`
+  |
+note: expected this to be `Pooled<String>`
+ --> 42_a_reset_without_a_pool.rs:4:74
+  |
+4 | impl Component for One { const KEY: &'static str = "x.one"; type Gives = String; async fn run(self, _: Cx<Self>) -> Result<String> { ...
+  |                                                                          ^^^^^^
+  = note: expected struct `Pooled<String>`
+             found struct `String`
+note: required by a bound in `b::kind::Resets`
+ --> src/kind.rs:318:0
+error: aborting due to 1 previous error; 1 warning emitted
+For more information about this error, try `rustc --explain E0271`.
+== 43_a_revoke_without_a_consent.rs
+ --> 43_a_revoke_without_a_consent.rs:1:9
+  |
+1 | use b::{nodes::*, prelude::*};
+  |         ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+error[E0277]: `Key` needs a consent page but does not say how the consent goes
+ --> 43_a_revoke_without_a_consent.rs:5:71
+  |
+5 | impl Revokes for Key { async fn revoke(self, _: (), _: &Ops<Self>) -> Result<()> { Ok(()) } }
+  |                                                                       ^^^^^^^^^^ unsatisfied trait bound
+  |
+help: the trait `b::kind::Consent` is not implemented for `Key`
+ --> 43_a_revoke_without_a_consent.rs:3:17
+  |
+3 | #[derive(Form)] struct Key { key: Secret }
+  |                 ^^^^^^^^^^
+  = note: implement `Consent` for it: `type Tokens`, `fn page`, `async fn trade`, `async fn renew`
+help: the trait `b::kind::Consent` is implemented for `GithubAccount`
+ --> src/nodes.rs:295:0
+error[E0277]: `Key` needs a consent page but does not say how the consent goes
+ --> src/kind.rs:322:53
+  |
+  = note: unsatisfied trait bound
+help: the trait `b::kind::Consent` is not implemented for `Key`
+ --> 43_a_revoke_without_a_consent.rs:3:17
+  |
+3 | #[derive(Form)] struct Key { key: Secret }
+  |                 ^^^^^^^^^^
+  = note: implement `Consent` for it: `type Tokens`, `fn page`, `async fn trade`, `async fn renew`
+help: the trait `b::kind::Consent` is implemented for `GithubAccount`
+ --> src/nodes.rs:295:0
+error[E0277]: `Key` needs a consent page but does not say how the consent goes
+ --> 43_a_revoke_without_a_consent.rs:5:18
+  |
+5 | impl Revokes for Key { async fn revoke(self, _: (), _: &Ops<Self>) -> Result<()> { Ok(()) } }
+  |                  ^^^ unsatisfied trait bound
+  |
+help: the trait `b::kind::Consent` is not implemented for `Key`
+ --> 43_a_revoke_without_a_consent.rs:3:17
+  |
+3 | #[derive(Form)] struct Key { key: Secret }
+  |                 ^^^^^^^^^^
+  = note: implement `Consent` for it: `type Tokens`, `fn page`, `async fn trade`, `async fn renew`
+help: the trait `b::kind::Consent` is implemented for `GithubAccount`
+ --> src/nodes.rs:295:0
+note: required by a bound in `b::kind::Revokes`
+ --> src/kind.rs:322:0
+error: aborting due to 3 previous errors; 1 warning emitted
+For more information about this error, try `rustc --explain E0277`.
