@@ -439,7 +439,7 @@ error: `default` means nothing on a field with `#[cases]`: its own fields are as
 error: aborting due to 1 previous error
 
 == r_edited_lock
-error: /home/user/nebula-docs/10-Schema-Architecture/prototypes/A4/mistakes/r_edited_lock/forms.lock:1: `tiny@1` is not what was released: somebody has edited its rows. Take the section from the history, or let the release tool write a new one
+error: prototypes/A4/mistakes/r_edited_lock/forms.lock:1: `tiny@1` is not what was released: somebody has edited its rows. Take the section from the history, or let the release tool write a new one
  --> mistakes/r_edited_lock.rs:2:24
   |
 2 | #[form("tiny")] struct Tiny { a: String }
