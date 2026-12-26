@@ -1,0 +1,7 @@
+[package]
+name = "acme"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+nebula-form = { path = "../core" }
+serde_json.workspace = true

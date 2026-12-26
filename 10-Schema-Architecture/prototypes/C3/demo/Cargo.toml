@@ -1,0 +1,10 @@
+[package]
+name = "demo"
+edition.workspace = true
+version.workspace = true
+[dependencies]
+nebula-form = { path = "../core" }
+nebula-form-derive = { path = "../derive" }
+acme = { path = "../acme" }
+serde_json.workspace = true
+chrono.workspace = true

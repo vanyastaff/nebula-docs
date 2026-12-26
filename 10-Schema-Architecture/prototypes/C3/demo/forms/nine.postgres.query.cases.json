@@ -1,0 +1,57 @@
+[
+  {
+    "document": {
+      "parameters": [
+        1,
+        null,
+        {
+          "a": 1
+        }
+      ],
+      "sql": "select 1"
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "sql": ""
+    },
+    "says": [
+      "/sql required"
+    ]
+  },
+  {
+    "document": {
+      "sql": null
+    },
+    "says": {
+      "aside": [],
+      "waits": 1
+    },
+    "sources": [
+      {
+        "kind": "reference",
+        "node": "a",
+        "output": "/x",
+        "path": "/sql"
+      }
+    ]
+  },
+  {
+    "document": {
+      "sql": null
+    },
+    "says": [
+      "/sql no_expression"
+    ],
+    "sources": [
+      {
+        "kind": "expression",
+        "path": "/sql",
+        "text": "$x"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+use nebula_schema::*; use serde_json::Value; use serde::de::DeserializeOwned;
+use nebula_plugin_core::actions::{delay::DelayInput, array::ArrayInput, sort::SortInput};
+use nebula_credential::credentials::basic_auth::BasicAuthProperties as Basic;
+fn say<T: HasSchema + DeserializeOwned>(d: &Value) -> String { let s = T::schema().unwrap();
+    let v = match s.values_from_wire(d.clone()) { Ok(v) => v, Err(e) => return format!("no wire {e:?}") };
+    let form = match s.validate(v) { Ok(_) => "ok".to_string(), Err(e) => format!("no {:?}", e.errors().map(|e| format!("{} {}", e.path(), e.code())).collect::<Vec<_>>()) };
+    if form == "ok" { if let Err(e) = serde_json::from_value::<T>(d.clone()) { return format!("ok by the form, REFUSED by serde: {e}") } } form }
+fn main() { let c: Vec<(String, Value)> = serde_json::from_str(&std::fs::read_to_string("/tmp/own/cases.json").unwrap()).unwrap();
+    for (f, d) in &c { println!("ROW {f} {d} => {}", match f.as_str() { "delay" => say::<DelayInput>(d), "array" => say::<ArrayInput>(d), "sort" => say::<SortInput>(d), _ => say::<Basic>(d) }); } }

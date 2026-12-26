@@ -1,0 +1,8 @@
+[package]
+name = "mistakes"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+nebula-form = { path = "../core" }
+nebula-form-derive = { path = "../derive" }

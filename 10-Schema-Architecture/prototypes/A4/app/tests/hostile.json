@@ -1,0 +1,1267 @@
+{
+ "form": {
+  "form_version": 3,
+  "root": {
+   "is": "record",
+   "name": "R1",
+   "items": [
+    {
+     "ask": "name",
+     "type": {
+      "is": "text"
+     },
+     "absent": "refused"
+    },
+    {
+     "ask": "rows",
+     "type": {
+      "is": "list",
+      "of": {
+       "is": "record",
+       "name": "R2",
+       "items": [
+        {
+         "ask": "a",
+         "type": {
+          "is": "text"
+         },
+         "absent": "refused"
+        },
+        {
+         "ask": "n",
+         "type": {
+          "is": "int",
+          "bounds": [
+           "-9223372036854775808",
+           "9223372036854775807"
+          ]
+         },
+         "absent": {
+          "is": 3
+         },
+         "limits": {
+          "range": [
+           0,
+           10
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "absent": "empty"
+    },
+    {
+     "ask": "any",
+     "type": {
+      "is": "json"
+     },
+     "absent": "null"
+    },
+    {
+     "ask": "g",
+     "type": {
+      "is": "record",
+      "name": "R3",
+      "items": [
+       {
+        "ask": "x",
+        "type": {
+         "is": "text"
+        },
+        "absent": "refused"
+       },
+       {
+        "ask": "s",
+        "type": {
+         "is": "secret"
+        },
+        "absent": "null"
+       }
+      ]
+     },
+     "absent": "refused"
+    },
+    {
+     "ask": "m",
+     "type": {
+      "is": "map",
+      "of": {
+       "is": "text"
+      }
+     },
+     "absent": "empty"
+    },
+    {
+     "ask": "db",
+     "type": {
+      "is": "use",
+      "of": "x.db"
+     },
+     "absent": "null"
+    }
+   ]
+  }
+ },
+ "docs": [
+  {
+   "name": "none",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [],
+   "results": {},
+   "check": [],
+   "run": null
+  },
+  {
+   "name": "same path twice",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/name",
+     "text": "$x"
+    },
+    {
+     "kind": "expression",
+     "path": "/name",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/name": "v"
+   },
+   "check": [
+    "/name two_sources"
+   ],
+   "run": null
+  },
+  {
+   "name": "source above a source (g, g/x), both null",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": null
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/g",
+     "text": "$x"
+    },
+    {
+     "kind": "expression",
+     "path": "/g/x",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/g": {
+     "x": "R"
+    },
+    "/g/x": "R2"
+   },
+   "check": [
+    "/g/x source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "source above a source, g is there",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": null
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/g",
+     "text": "$x"
+    },
+    {
+     "kind": "expression",
+     "path": "/g/x",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/g": {
+     "x": "R"
+    },
+    "/g/x": "R2"
+   },
+   "check": [
+    "/g both_value_and_source",
+    "/g/x source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "source above inside open",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": null
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/any/k",
+     "text": "$x"
+    },
+    {
+     "kind": "expression",
+     "path": "/any/k/0",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/any/k": [
+     1
+    ],
+    "/any/k/0": 2
+   },
+   "check": [
+    "/any/k/0 source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "source on root",
+   "data": null,
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "": {
+     "name": "n",
+     "rows": [
+      {
+       "a": "r0"
+      },
+      {
+       "a": "r1"
+      }
+     ],
+     "any": {
+      "k": [
+       1,
+       {
+        "z": 1
+       }
+      ]
+     },
+     "g": {
+      "x": "x"
+     }
+    }
+   },
+   "check": [],
+   "run": []
+  },
+  {
+   "name": "source on root over data",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "": {
+     "name": "n",
+     "rows": [
+      {
+       "a": "r0"
+      },
+      {
+       "a": "r1"
+      }
+     ],
+     "any": {
+      "k": [
+       1,
+       {
+        "z": 1
+       }
+      ]
+     },
+     "g": {
+      "x": "x"
+     }
+    }
+   },
+   "check": [
+    " both_value_and_source"
+   ],
+   "run": null
+  },
+  {
+   "name": "source where a value stands",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/name",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/name": "other"
+   },
+   "check": [
+    "/name both_value_and_source"
+   ],
+   "run": null
+  },
+  {
+   "name": "row 7 of 2",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/7/a",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/7/a": "v"
+   },
+   "check": [
+    "/rows/7/a source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "row 2 of 2 (append)",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/2",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/2": {
+     "a": "v"
+    }
+   },
+   "check": [
+    "/rows/2 source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "row 00",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": null
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/00/a",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/00/a": "v"
+   },
+   "check": [
+    "/rows/0/a required",
+    "/rows/00/a source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "row +0",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": null
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/+0/a",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/+0/a": "v"
+   },
+   "check": [
+    "/rows/+0/a source_without_place",
+    "/rows/0/a required"
+   ],
+   "run": null
+  },
+  {
+   "name": "row 0 and 00",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": null
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/0/a",
+     "text": "$x"
+    },
+    {
+     "kind": "expression",
+     "path": "/rows/00/a",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/0/a": "v",
+    "/rows/00/a": "w"
+   },
+   "check": [
+    "/rows/00/a source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "row -",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/rows/-",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/rows/-": {
+     "a": "v"
+    }
+   },
+   "check": [
+    "/rows/- source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "no leading slash",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "name",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "name": "v"
+   },
+   "check": [
+    "/name required",
+    "name source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "bad escape ~2",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    },
+    "m": {
+     "~2": null
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/m/~2",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/m/~2": "v"
+   },
+   "check": [
+    "/m/~02 wrong_kind",
+    "/m/~2 source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "key with slash",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    },
+    "m": {
+     "a/b": null
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/m/a~1b",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/m/a~1b": "v"
+   },
+   "check": [],
+   "run": []
+  },
+  {
+   "name": "empty key",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    },
+    "m": {
+     "": null
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/m/",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/m/": "v"
+   },
+   "check": [],
+   "run": []
+  },
+  {
+   "name": "unknown place",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/nope",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/nope": "v"
+   },
+   "check": [
+    "/nope source_without_place"
+   ],
+   "run": null
+  },
+  {
+   "name": "unknown source kind",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "wormhole",
+     "path": "/name",
+     "text": "$x"
+    }
+   ],
+   "results": {},
+   "check": null,
+   "run": null
+  },
+  {
+   "name": "source with a foreign key",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/name",
+     "text": "$x",
+     "evil": 1
+    }
+   ],
+   "results": {
+    "/name": "v"
+   },
+   "check": null,
+   "run": null
+  },
+  {
+   "name": "expression at a secret",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x",
+     "s": null
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/g/s",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/g/s": "SEC"
+   },
+   "check": [
+    "/g/s takes_no_expression"
+   ],
+   "run": null
+  },
+  {
+   "name": "result: marker held",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": null
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/g",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/g": {
+     "x": "x",
+     "s": {
+      "held": "s1"
+     }
+    }
+   },
+   "check": [],
+   "run": [
+    "/g/s takes_no_expression"
+   ]
+  },
+  {
+   "name": "result: secret text",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": null
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/g",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/g": {
+     "x": "x",
+     "s": "SEC-1"
+    }
+   },
+   "check": [],
+   "run": [
+    "/g/s takes_no_expression"
+   ]
+  },
+  {
+   "name": "result: $expr in open",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": null,
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/any",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/any": {
+     "$expr": "$y",
+     "kind": "expression"
+    }
+   },
+   "check": [],
+   "run": []
+  },
+  {
+   "name": "result for a place nobody asked",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/name",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/name": "v",
+    "/rows/0/a": "HACK"
+   },
+   "check": [],
+   "run": []
+  },
+  {
+   "name": "result: a use",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    },
+    "db": null
+   },
+   "sources": [
+    {
+     "kind": "expression",
+     "path": "/db",
+     "text": "$x"
+    }
+   ],
+   "results": {
+    "/db": "other-db"
+   },
+   "check": [
+    "/db takes_no_expression"
+   ],
+   "run": null
+  },
+  {
+   "name": "use at a text",
+   "data": {
+    "name": null,
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    }
+   },
+   "sources": [
+    {
+     "kind": "use",
+     "path": "/name",
+     "id": "d",
+     "of": "x.db"
+    }
+   ],
+   "results": {},
+   "check": [
+    "/name takes_no_component"
+   ],
+   "run": null
+  },
+  {
+   "name": "secret text at unknown key",
+   "data": {
+    "name": "n",
+    "rows": [
+     {
+      "a": "r0"
+     },
+     {
+      "a": "r1"
+     }
+    ],
+    "any": {
+     "k": [
+      1,
+      {
+       "z": 1
+      }
+     ]
+    },
+    "g": {
+     "x": "x"
+    },
+    "tokn": "SEC-lost"
+   },
+   "sources": [],
+   "results": {},
+   "check": [
+    "/tokn unknown_field"
+   ],
+   "run": null
+  }
+ ]
+}

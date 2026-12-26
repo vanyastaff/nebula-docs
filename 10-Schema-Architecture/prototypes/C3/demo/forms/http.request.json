@@ -1,0 +1,209 @@
+{
+  "editions": [
+    {
+      "form": {
+        "record": [
+          {
+            "absent": {
+              "means": false
+            },
+            "key": "accept_rejections",
+            "shape": {
+              "is": "bool"
+            }
+          },
+          {
+            "absent": {
+              "means": {
+                "mode": "none"
+              }
+            },
+            "key": "body",
+            "shape": {
+              "one_of": [
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "absent": {
+                          "means": []
+                        },
+                        "key": "fields",
+                        "shape": {
+                          "list": {
+                            "record": [
+                              {
+                                "key": "name",
+                                "shape": {
+                                  "is": "text"
+                                }
+                              },
+                              {
+                                "key": "value",
+                                "shape": {
+                                  "is": "text"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "form"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "key": "json",
+                        "shape": {
+                          "is": "open"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "json"
+                },
+                {
+                  "tag": "none"
+                },
+                {
+                  "of": {
+                    "record": [
+                      {
+                        "absent": {
+                          "means": "text/plain; charset=utf-8"
+                        },
+                        "key": "content_type",
+                        "shape": {
+                          "is": "text"
+                        }
+                      },
+                      {
+                        "key": "text",
+                        "shape": {
+                          "is": "text"
+                        }
+                      }
+                    ]
+                  },
+                  "tag": "text"
+                }
+              ]
+            }
+          },
+          {
+            "absent": {
+              "means": []
+            },
+            "key": "headers",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "fields": [
+                      "/name"
+                    ]
+                  },
+                  "id": "unique_by"
+                }
+              ],
+              "list": {
+                "record": [
+                  {
+                    "key": "name",
+                    "shape": {
+                      "is": "text"
+                    }
+                  },
+                  {
+                    "key": "value",
+                    "shape": {
+                      "is": "text"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "absent": "nothing",
+            "key": "idempotency_key",
+            "shape": {
+              "is": "text"
+            }
+          },
+          {
+            "absent": {
+              "means": 3
+            },
+            "key": "max_attempts",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 10,
+                    "min": 1
+                  },
+                  "id": "range"
+                }
+              ],
+              "is": "int"
+            }
+          },
+          {
+            "absent": {
+              "means": "GET"
+            },
+            "key": "method",
+            "shape": {
+              "choice": [
+                "DELETE",
+                "GET",
+                "HEAD",
+                "OPTIONS",
+                "PATCH",
+                "POST",
+                "PUT"
+              ]
+            }
+          },
+          {
+            "key": "path",
+            "shape": {
+              "is": "text"
+            }
+          },
+          {
+            "absent": {
+              "means": []
+            },
+            "key": "query",
+            "shape": {
+              "list": {
+                "record": [
+                  {
+                    "key": "name",
+                    "shape": {
+                      "is": "text"
+                    }
+                  },
+                  {
+                    "key": "value",
+                    "shape": {
+                      "is": "text"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "id": "f:03c28488b9455ee0",
+      "moves": {}
+    }
+  ],
+  "form": "http.request"
+}

@@ -1,0 +1,3 @@
+# Round 2, rules of the attack
+Entrants A, B, C: arena/r2/{A,B,C}.md, crates proto/{A2,B2,C2}. The rules of arena/ATTACK1.md stay (evidence, FATAL / SERIOUS / MINOR with the price of the repair, same tests for all, copies in /tmp/<your-name>, originals untouched, no sub-agents, no user messages, no memory tools, nebula repo read-only). Judge's text of round 1: arena/r1/verdict.md.
+Do not repeat hits the entrant admits, but count the admitted SERIOUS ones. One table at the end (rows = attacks, columns = A, B, C), then: which one you would build nebula on, which you would throw out, one reason each. At most 220 lines, about 55 tool calls, builds -j2, no command over two minutes.

@@ -1,0 +1,12 @@
+[package]
+name = "nebula-form-derive"
+edition.workspace = true
+version.workspace = true
+[lib]
+proc-macro = true
+[dependencies]
+nebula-form = { path = "../core" }
+syn = { version = "2", features = ["full", "extra-traits"] }
+quote = "1"
+proc-macro2 = "1"
+regex.workspace = true

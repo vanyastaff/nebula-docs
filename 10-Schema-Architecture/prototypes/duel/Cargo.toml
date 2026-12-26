@@ -1,0 +1,13 @@
+[package]
+name = "duel"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+form = { path = "../A4/core" }
+app = { path = "../A4/app" }
+nebula-form = { path = "../C3/core" }
+serde_json = "1"
+[profile.dev]
+opt-level = 1
+debug = 0

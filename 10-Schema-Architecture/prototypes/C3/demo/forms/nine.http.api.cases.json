@@ -1,0 +1,27 @@
+[
+  {
+    "document": {
+      "base_url": "https://x"
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "base_url": ""
+    },
+    "says": [
+      "/base_url required"
+    ]
+  },
+  {
+    "document": {
+      "base_url": "https://x",
+      "port": 1
+    },
+    "says": [
+      "/port unknown_field"
+    ]
+  }
+]

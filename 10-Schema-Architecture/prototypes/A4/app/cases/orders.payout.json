@@ -1,0 +1,631 @@
+{
+  "cases": [
+    {
+      "draft": {
+        "data": {
+          "db": null,
+          "sql": null
+        },
+        "sources": [
+          {
+            "id": "d",
+            "kind": "use",
+            "of": "postgres",
+            "path": "/db"
+          },
+          {
+            "kind": "expression",
+            "path": "/sql",
+            "text": "$x"
+          }
+        ]
+      },
+      "errors": [
+        [
+          "/db",
+          "other_component"
+        ],
+        [
+          "/receivers",
+          "items"
+        ],
+        [
+          "/sql",
+          "takes_no_expression"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "sql": "select 1",
+          "when": "* *"
+        }
+      },
+      "errors": [
+        [
+          "/db",
+          "required"
+        ],
+        [
+          "/receivers",
+          "items"
+        ],
+        [
+          "/when",
+          "acme.cron@1"
+        ]
+      ]
+    }
+  ],
+  "form": {
+    "form_version": 3,
+    "root": {
+      "is": "record",
+      "items": [
+        {
+          "absent": "refused",
+          "ask": "db",
+          "type": {
+            "is": "use",
+            "of": "postgres.database"
+          },
+          "view": {
+            "label": "Db"
+          },
+          "was": [
+            {
+              "at": "database"
+            }
+          ]
+        },
+        {
+          "absent": "refused",
+          "ask": "sql",
+          "empty": false,
+          "outside": "data",
+          "type": {
+            "is": "text"
+          },
+          "view": {
+            "code": "sql",
+            "label": "Sql",
+            "widget": "code"
+          }
+        },
+        {
+          "absent": {
+            "is": false
+          },
+          "ask": "strict",
+          "type": {
+            "is": "bool"
+          },
+          "view": {
+            "label": "Strict"
+          }
+        },
+        {
+          "absent": "empty",
+          "ask": "receivers",
+          "by": {
+            "strict": "strict"
+          },
+          "limits": {
+            "items": [
+              1,
+              50
+            ],
+            "unique_by": [
+              "id"
+            ]
+          },
+          "type": {
+            "is": "list",
+            "of": {
+              "is": "record",
+              "items": [
+                {
+                  "absent": "refused",
+                  "ask": "id",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Id"
+                  }
+                },
+                {
+                  "absent": "refused",
+                  "ask": "channel",
+                  "type": {
+                    "arms": [
+                      {
+                        "arm": "mail",
+                        "label": "Mail"
+                      },
+                      {
+                        "arm": "bank",
+                        "label": "Bank"
+                      },
+                      {
+                        "arm": "webhook",
+                        "label": "Webhook",
+                        "was": [
+                          "hook"
+                        ]
+                      }
+                    ],
+                    "is": "choice",
+                    "name": "Channel",
+                    "wire": "name"
+                  },
+                  "view": {
+                    "label": "Channel"
+                  }
+                },
+                {
+                  "arms": [
+                    {
+                      "arm": "mail",
+                      "items": [
+                        {
+                          "absent": "refused",
+                          "ask": "address",
+                          "empty": false,
+                          "type": {
+                            "is": "text"
+                          },
+                          "view": {
+                            "label": "Address"
+                          },
+                          "was": [
+                            {
+                              "at": "mail"
+                            }
+                          ]
+                        },
+                        {
+                          "absent": "empty",
+                          "ask": "copy",
+                          "type": {
+                            "is": "list",
+                            "of": {
+                              "is": "text"
+                            }
+                          },
+                          "view": {
+                            "label": "Copy"
+                          }
+                        }
+                      ],
+                      "label": "Mail",
+                      "when": {
+                        "eq": [
+                          "channel",
+                          {
+                            "arm": "mail"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "arm": "checked",
+                      "items": [
+                        {
+                          "absent": "refused",
+                          "ask": "iban",
+                          "empty": false,
+                          "limits": {
+                            "acme.iban@1": "DE"
+                          },
+                          "type": {
+                            "is": "text"
+                          },
+                          "view": {
+                            "label": "Iban"
+                          },
+                          "was": [
+                            "beyond"
+                          ]
+                        }
+                      ],
+                      "label": "Checked",
+                      "was_when": [
+                        {
+                          "is": false
+                        }
+                      ],
+                      "when": {
+                        "all": [
+                          {
+                            "eq": [
+                              "channel",
+                              {
+                                "arm": "bank"
+                              }
+                            ]
+                          },
+                          {
+                            "eq": [
+                              "strict",
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "arm": "bank",
+                      "items": [
+                        {
+                          "absent": "refused",
+                          "ask": "iban",
+                          "empty": false,
+                          "limits": {
+                            "acme.iban@1": null
+                          },
+                          "type": {
+                            "is": "text"
+                          },
+                          "view": {
+                            "label": "Iban"
+                          },
+                          "was": [
+                            "beyond"
+                          ]
+                        }
+                      ],
+                      "label": "Bank",
+                      "when": {
+                        "eq": [
+                          "channel",
+                          {
+                            "arm": "bank"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "arm": "hook",
+                      "items": [
+                        {
+                          "absent": "refused",
+                          "ask": "url",
+                          "empty": false,
+                          "type": {
+                            "is": "text"
+                          },
+                          "view": {
+                            "label": "Url"
+                          }
+                        },
+                        {
+                          "absent": "refused",
+                          "ask": "sign",
+                          "empty": false,
+                          "type": {
+                            "is": "secret"
+                          },
+                          "view": {
+                            "label": "Signing key"
+                          }
+                        }
+                      ],
+                      "label": "Hook"
+                    }
+                  ],
+                  "cases": "target",
+                  "name": "Target",
+                  "reads": {
+                    "channel": "choice",
+                    "strict": "bool"
+                  }
+                }
+              ],
+              "name": "Receiver",
+              "reads": {
+                "strict": "bool"
+              }
+            }
+          },
+          "view": {
+            "label": "Receivers"
+          },
+          "was": [
+            {
+              "at": "to"
+            },
+            "beyond"
+          ]
+        },
+        {
+          "absent": {
+            "arm": "none"
+          },
+          "ask": "auth",
+          "type": {
+            "arms": [
+              {
+                "arm": "none",
+                "label": "None"
+              },
+              {
+                "arm": "basic",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "user",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "User"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "password",
+                    "empty": false,
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Password"
+                    }
+                  }
+                ],
+                "label": "Basic"
+              },
+              {
+                "arm": "bearer",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "token",
+                    "empty": false,
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Token"
+                    }
+                  }
+                ],
+                "label": "Bearer"
+              },
+              {
+                "arm": "api_key",
+                "items": [
+                  {
+                    "absent": {
+                      "arm": "header"
+                    },
+                    "ask": "place",
+                    "type": {
+                      "arms": [
+                        {
+                          "arm": "header",
+                          "label": "Header"
+                        },
+                        {
+                          "arm": "query",
+                          "label": "Query"
+                        }
+                      ],
+                      "is": "choice",
+                      "name": "Place",
+                      "wire": "name"
+                    },
+                    "view": {
+                      "label": "Place"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "name",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Name"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "key",
+                    "empty": false,
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Key"
+                    }
+                  }
+                ],
+                "label": "Api key"
+              },
+              {
+                "arm": "digest",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "user",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "User"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "password",
+                    "empty": false,
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Password"
+                    }
+                  }
+                ],
+                "label": "Digest"
+              },
+              {
+                "arm": "hmac",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "key",
+                    "empty": false,
+                    "limits": {
+                      "length": [
+                        16,
+                        null
+                      ]
+                    },
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Key"
+                    }
+                  },
+                  {
+                    "absent": {
+                      "arm": "SHA256"
+                    },
+                    "ask": "hash",
+                    "type": {
+                      "arms": [
+                        {
+                          "arm": "SHA256",
+                          "label": "Sha256"
+                        },
+                        {
+                          "arm": "SHA512",
+                          "label": "Sha512"
+                        }
+                      ],
+                      "is": "choice",
+                      "name": "Hash",
+                      "wire": "name"
+                    },
+                    "view": {
+                      "label": "Hash"
+                    }
+                  }
+                ],
+                "label": "Hmac"
+              },
+              {
+                "arm": "client_cert",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "cert",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Cert",
+                      "widget": "textarea"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "key",
+                    "empty": false,
+                    "type": {
+                      "is": "secret"
+                    },
+                    "view": {
+                      "label": "Key",
+                      "widget": "textarea"
+                    }
+                  }
+                ],
+                "label": "Client cert"
+              },
+              {
+                "arm": "login",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "login",
+                    "type": {
+                      "is": "use",
+                      "of": "http.sign"
+                    },
+                    "view": {
+                      "label": "Login"
+                    }
+                  }
+                ],
+                "label": "Login"
+              }
+            ],
+            "is": "choice",
+            "name": "Auth",
+            "wire": "mode/value"
+          },
+          "view": {
+            "label": "Auth"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "when",
+          "type": {
+            "id": "acme.cron@1",
+            "is": "named",
+            "over": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "When"
+          },
+          "was": [
+            "beyond"
+          ]
+        },
+        {
+          "absent": "empty",
+          "ask": "labels",
+          "type": {
+            "is": "map",
+            "of": {
+              "is": "text"
+            }
+          },
+          "view": {
+            "label": "Labels"
+          }
+        },
+        {
+          "absent": "null",
+          "ask": "limit",
+          "type": {
+            "bounds": [
+              "0",
+              "4294967295"
+            ],
+            "is": "int"
+          },
+          "view": {
+            "label": "Limit",
+            "start": 100
+          }
+        }
+      ],
+      "name": "Payout"
+    }
+  }
+}

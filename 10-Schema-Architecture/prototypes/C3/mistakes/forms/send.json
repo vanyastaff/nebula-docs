@@ -1,0 +1,55 @@
+{
+  "editions": [
+    {
+      "form": {
+        "record": [
+          {
+            "absent": {
+              "means": 3
+            },
+            "key": "max_attempts",
+            "shape": {
+              "checks": [
+                {
+                  "args": {
+                    "max": 10,
+                    "min": 1
+                  },
+                  "id": "range"
+                }
+              ],
+              "is": "int"
+            }
+          },
+          {
+            "key": "path",
+            "shape": {
+              "is": "text"
+            }
+          },
+          {
+            "absent": {
+              "means": "slow"
+            },
+            "key": "speed",
+            "shape": {
+              "choice": [
+                "fast",
+                "slow"
+              ]
+            }
+          },
+          {
+            "key": "token",
+            "shape": {
+              "is": "secret"
+            }
+          }
+        ]
+      },
+      "id": "f:b36b6ed4c5eabce5",
+      "moves": {}
+    }
+  ],
+  "form": "send"
+}

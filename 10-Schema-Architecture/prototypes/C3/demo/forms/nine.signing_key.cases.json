@@ -1,0 +1,11 @@
+[
+  {
+    "document": {
+      "algorithm": "sigv4",
+      "key": "S"
+    },
+    "says": {
+      "aside": []
+    }
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "draft": {
+        "data": {
+          "number": 1
+        }
+      },
+      "errors": [
+        [
+          "",
+          "at_least_one"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "number": 1,
+          "title": null
+        }
+      },
+      "errors": [
+        [
+          "",
+          "at_least_one"
+        ],
+        [
+          "/title",
+          "wrong_kind"
+        ]
+      ]
+    },
+    {
+      "draft": {
+        "data": {
+          "number": 1,
+          "title": {
+            "mode": "clear"
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "draft": {
+        "data": {
+          "number": 1,
+          "title": {
+            "mode": "set",
+            "value": ""
+          }
+        }
+      },
+      "errors": [
+        [
+          "/title/value",
+          "required"
+        ]
+      ]
+    }
+  ],
+  "form": {
+    "form_version": 3,
+    "root": {
+      "is": "record",
+      "items": [
+        {
+          "absent": "refused",
+          "ask": "number",
+          "type": {
+            "bounds": [
+              "0",
+              "4294967295"
+            ],
+            "is": "int"
+          },
+          "view": {
+            "label": "Number"
+          }
+        },
+        {
+          "absent": "keep",
+          "ask": "title",
+          "type": {
+            "arms": [
+              {
+                "arm": "clear",
+                "label": "Clear"
+              },
+              {
+                "arm": "set",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "value",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    }
+                  }
+                ],
+                "label": "Set"
+              }
+            ],
+            "is": "choice",
+            "name": "patch",
+            "wire": "beside"
+          },
+          "view": {
+            "label": "Title"
+          }
+        },
+        {
+          "absent": "keep",
+          "ask": "body",
+          "type": {
+            "arms": [
+              {
+                "arm": "clear",
+                "label": "Clear"
+              },
+              {
+                "arm": "set",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "value",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    }
+                  }
+                ],
+                "label": "Set"
+              }
+            ],
+            "is": "choice",
+            "name": "patch",
+            "wire": "beside"
+          },
+          "view": {
+            "label": "Body"
+          }
+        },
+        {
+          "absent": "keep",
+          "ask": "labels",
+          "type": {
+            "arms": [
+              {
+                "arm": "clear",
+                "label": "Clear"
+              },
+              {
+                "arm": "set",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "value",
+                    "type": {
+                      "is": "list",
+                      "of": {
+                        "is": "text"
+                      }
+                    }
+                  }
+                ],
+                "label": "Set"
+              }
+            ],
+            "is": "choice",
+            "name": "patch-2",
+            "wire": "beside"
+          },
+          "view": {
+            "label": "Labels"
+          }
+        }
+      ],
+      "limits": {
+        "at_least_one": [
+          "title",
+          "body",
+          "labels"
+        ]
+      },
+      "name": "UpdateIssue"
+    }
+  }
+}

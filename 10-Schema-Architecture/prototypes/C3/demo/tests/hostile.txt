@@ -1,0 +1,29 @@
+none: runs with {"any":{"k":[1,{"z":1}]},"g":{"x":"x"},"m":{},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+same path twice: unreadable: the source at `/name` has no empty place
+a source above a source, both null: unreadable: the source at `/g/x` has no empty place
+a source above a source, g is there: unreadable: the source at `/g` has no empty place
+above inside open: unreadable: the source at `/any/k/0` has no empty place
+source on the root: runs with {"any":{"k":[1,{"z":1}]},"g":{"x":"x"},"m":{},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+source on the root over data: unreadable: the source at `` has no empty place
+source where a value stands: unreadable: the source at `/name` has no empty place
+row 7 of 2: unreadable: the source at `/rows/7/a` has no empty place
+row 2 of 2: unreadable: the source at `/rows/2` has no empty place
+row 00: unreadable: the source at `/rows/00/a` has no empty place
+row +0: unreadable: the source at `/rows/+0/a` has no empty place
+row 0 and 00: unreadable: the source at `/rows/00/a` has no empty place
+row -: unreadable: the source at `/rows/-` has no empty place
+no leading slash: unreadable: the source at `name` has no empty place
+bad escape ~2: unreadable: `/m/~2` is not written as an address
+key with a slash: runs with {"any":{"k":[1,{"z":1}]},"g":{"x":"x"},"m":{"a/b":"v"},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+empty key: runs with {"any":{"k":[1,{"z":1}]},"g":{"x":"x"},"m":{"":"v"},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+unknown place: unreadable: the source at `/nope` has no empty place
+unknown kind of source: unreadable: unknown variant `wormhole`, expected one of `expression`, `template`, `reference`, `use`, `held`
+a source with a foreign key: unreadable: nobody reads `evil` in a source
+expression at a secret: refused /g/s no_expression
+result: a held marker: in the run refused /g/s wrong_kind
+result: a secret text: runs with {"any":{"k":[1,{"z":1}]},"g":{"s":null,"x":"x"},"m":{},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+result: $expr in open: runs with {"any":{"$expr":"$y","kind":"expression"},"g":{"x":"x"},"m":{},"name":"n","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+result for a place that nobody asked: runs with {"any":{"k":[1,{"z":1}]},"g":{"x":"x"},"m":{},"name":"v","rows":[{"a":"r0","n":3},{"a":"r1","n":3}]}
+result: a use: refused /db no_expression
+use at a text: refused /name wrong_kind
+secret text at an unknown key: refused /tokn unknown_field

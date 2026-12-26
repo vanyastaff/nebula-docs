@@ -1,0 +1,736 @@
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/audit.rs b/C3/core/src/audit.rs
+--- a/C3/core/src/audit.rs
++++ b/C3/core/src/audit.rs
+@@ -570,6 +570,16 @@
+             }
+             false
+         }
++        Ty::Cases(a) => {
++            let mut i = 0;
++            while i < a.arms.len() {
++                if let Some(of) = &a.arms[i].of && known(name, of) {
++                    return true;
++                }
++                i += 1
++            }
++            false
++        }
+         _ => false,
+     }
+ }
+@@ -608,6 +618,15 @@
+ }
+ /// Each key of `b` is new in `a`.
+ const fn apart(own: &str, a: &Ty, b: &Ty) {
++    if let Ty::Cases(arms) = b {
++        let mut i = 0;
++        while i < arms.arms.len() {
++            if let Some(of) = &arms.arms[i].of {
++                apart(own, a, of)
++            }
++            i += 1
++        }
++    }
+     if let Ty::Record(t) = b {
+         let mut i = 0;
+         while i < t.rows.len() {
+@@ -634,8 +653,8 @@
+     while i < t.rows.len() {
+         let r = &t.rows[i];
+         if r.flat {
+-            if !matches!(r.ty, Ty::Record(_)) {
+-                stop(&["`", r.rust, "`: `flat` is for a struct"])
++            if !matches!(r.ty, Ty::Record(_) | Ty::Cases(_)) {
++                stop(&["`", r.rust, "`: `flat` is for a struct or a computed enum"])
+             }
+             let mut j = 0;
+             while j < t.rows.len() {
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/check.rs b/C3/core/src/check.rs
+--- a/C3/core/src/check.rs
++++ b/C3/core/src/check.rs
+@@ -676,7 +676,9 @@
+                 }
+                 (Some(false), None) => {}
+                 (Some(true), Some(t)) => {
+-                    clean.insert(a.key.clone(), self.node(a.shape, t, &p, scopes, r));
++                    let value = self.node(a.shape, t, &p, scopes, r);
++                    self.under(a, &value, &p, scopes, r);
++                    clean.insert(a.key.clone(), value);
+                     if blank && must.is_none() {
+                         r.waiting.insert(p, "presence".into());
+                     }
+@@ -692,13 +694,17 @@
+                     },
+                     Absent::Nothing | Absent::Unasked => {}
+                     Absent::Means(d) => {
+-                        clean.insert(a.key.clone(), d.clone().into());
++                        let value = d.clone().into();
++                        self.under(a, &value, &p, scopes, r);
++                        clean.insert(a.key.clone(), value);
+                         r.filled.push(p)
+                     }
+                 },
+                 (None, Some(t)) => {
+                     let mut sub = Report::default();
+-                    clean.insert(a.key.clone(), self.node(a.shape, t, &p, scopes, &mut sub));
++                    let value = self.node(a.shape, t, &p, scopes, &mut sub);
++                    self.under(a, &value, &p, scopes, &mut sub);
++                    clean.insert(a.key.clone(), value);
+                     let given = "its condition holds".to_owned();
+                     if blank && must != Some(false) {
+                         sub.wrong(&p, "required", json!(null))
+@@ -911,8 +917,29 @@
+ 
+     /// The scope record's rules get the values of their fields; other checks get the value.
+     fn checks(&self, at: At, clean: &Tree, path: &str, r: &mut Report) {
++        self.each(&self.form.node(at).checks, at, clean, path, r)
++    }
++    /// The limits that stand under a condition.
++    fn under(&self, a: &Slot, clean: &Tree, path: &str, scopes: &Scopes<'_>, r: &mut Report) {
++        for u in &a.under {
++            match self.eval(&u.when, scopes) {
++                Some(false) => {}
++                Some(true) => self.each(&u.checks, a.shape, clean, path, r),
++                None => {
++                    let mut sub = Report::default();
++                    self.each(&u.checks, a.shape, clean, path, &mut sub);
++                    let given = Some("the condition of the limit holds".to_owned());
++                    let wrong = std::mem::take(&mut sub.wrong);
++                    r.maybe.extend(wrong.into_iter().map(|f| Finding { only_if: given.clone(), ..f }));
++                    r.join(sub);
++                    r.waiting.insert(path.into(), "limit".into());
++                }
++            }
++        }
++    }
++    fn each(&self, checks: &[Check], at: At, clean: &Tree, path: &str, r: &mut Report) {
+         let n = self.form.node(at);
+-        for c in &n.checks {
++        for c in checks {
+             let Some(kind) = self.kinds.of(c) else {
+                 r.wrong(path, "cannot_check", json!({"id": c.id, "rev": c.rev}));
+                 continue;
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/form.rs b/C3/core/src/form.rs
+--- a/C3/core/src/form.rs
++++ b/C3/core/src/form.rs
+@@ -71,6 +71,14 @@
+     pub shape: At,
+     pub absent: Absent,
+     pub when: Option<Cond>,
++    /// Limits that the value has to keep only while a condition holds: one key in two alternatives.
++    pub under: Vec<Under>,
++}
++#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Under {
++    pub when: Cond,
++    pub checks: Vec<Check>,
+ }
+ #[derive(Clone, Debug, PartialEq)]
+ pub enum Absent {
+@@ -187,7 +195,7 @@
+             Absent::MustWhen(c) => Some(c),
+             _ => None,
+         };
+-        self.when.iter().chain(must)
++        self.when.iter().chain(must).chain(self.under.iter().map(|u| &u.when))
+     }
+ }
+ impl Cond {
+@@ -225,6 +233,13 @@
+         }
+     }
+ }
++impl Node {
++    /// Its own checks and those that its fields keep under a condition.
++    pub fn all_checks(&self) -> impl Iterator<Item = &Check> {
++        let slots = if let Shape::Record(a) = &self.shape { a.as_slice() } else { &[] };
++        self.checks.iter().chain(slots.iter().flat_map(|a| &a.under).flat_map(|u| &u.checks))
++    }
++}
+ impl Check {
+     pub fn new(id: &str, args: Value) -> Check {
+         Check {
+@@ -243,6 +258,7 @@
+         ask.absent == Absent::Must
+             && !self.nodes[ask.shape].rest
+             && ask.when.is_none()
++            && ask.under.is_empty()
+             && self.nodes[ask.shape].checks.is_empty()
+             && matches!(self.nodes[ask.shape].shape, Shape::Record(_))
+     }
+@@ -306,6 +322,9 @@
+                     if let Some(c) = &a.when {
+                         o.insert("when".into(), json!(c));
+                     }
++                    if !a.under.is_empty() {
++                        o.insert("under".into(), json!(a.under));
++                    }
+                     Value::Object(o)
+                 });
+                 put("record", asks.collect())
+@@ -429,7 +448,7 @@
+                     only(
+                         a.as_object()
+                             .ok_or_else(|| bad("a question is an object"))?,
+-                        &["key", "shape", "absent", "when"],
++                        &["key", "shape", "absent", "when", "under"],
+                     )?;
+                     let absent = match &a["absent"] {
+                         Value::Null => Absent::Must,
+@@ -446,8 +465,11 @@
+                         ),
+                         None => None,
+                     };
++                    let under = a.get("under").cloned().unwrap_or(json!([]));
++                    let under = serde_json::from_value(under).map_err(|e| bad(&e.to_string()))?;
+                     let shape = self.parse(&a["shape"], stack)?;
+                     asks.push(Slot {
++                        under,
+                         key: text(&a["key"])?,
+                         shape,
+                         absent,
+@@ -509,7 +531,7 @@
+     pub fn needs(&self) -> BTreeSet<&str> {
+         self.nodes
+             .iter()
+-            .flat_map(|n| &n.checks)
++            .flat_map(Node::all_checks)
+             .map(|c| c.id.as_str())
+             .collect()
+     }
+@@ -565,7 +587,10 @@
+             n.checks
+                 .sort_by(|a, b| (&a.id, a.args.to_string()).cmp(&(&b.id, b.args.to_string())));
+             match &mut n.shape {
+-                Shape::Record(a) => a.sort_by(|a, b| a.key.cmp(&b.key)),
++                Shape::Record(a) => {
++                    a.sort_by(|a, b| a.key.cmp(&b.key));
++                    a.iter_mut().for_each(|a| a.under.sort_by_key(|u| json!(u).to_string()))
++                }
+                 Shape::OneOf(a) => a.sort_by(|a, b| a.tag.cmp(&b.tag)),
+                 Shape::Choice(c) => c.sort(),
+                 _ => {}
+@@ -626,6 +651,7 @@
+             ..Node::new(shape)
+         });
+         self.asks.push(Slot {
++            under: vec![],
+             key: key.into(),
+             shape: at,
+             absent,
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/kinds.rs b/C3/core/src/kinds.rs
+--- a/C3/core/src/kinds.rs
++++ b/C3/core/src/kinds.rs
+@@ -393,7 +393,7 @@
+ impl Kinds {
+     pub fn witnesses(&self, form: &Form) -> Vec<Witness> {
+         let mut out: Vec<Witness> = vec![];
+-        for c in form.nodes.iter().flat_map(|n| &n.checks) {
++        for c in form.nodes.iter().flat_map(Node::all_checks) {
+             let Some(k) = self.of(c).filter(|_| c.id.contains('.')) else {
+                 continue;
+             };
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/law.rs b/C3/core/src/law.rs
+--- a/C3/core/src/law.rs
++++ b/C3/core/src/law.rs
+@@ -47,6 +47,8 @@
+     pub(crate) table: Vec<(Value, Value)>,
+     pub(crate) follow: bool,
+     pub(crate) option: Option<(String, String)>,
++    /// A lower maximum while the first yes/no field above says this.
++    pub(crate) under: Vec<(bool, i64)>,
+     /// Not below this field (`ordered`).
+     pub(crate) above: Option<u32>,
+ }
+@@ -153,6 +155,7 @@
+         let above = ints
+             .filter(|_| when.is_none() && matches!(g, G::Int(..)) && self.r.one_in(2))
+             .map(|f| f.uid);
++        let under = if matches!(g, G::Int(..)) { self.under() } else { vec![] };
+         F {
+             above,
+             uid: self.id(),
+@@ -163,8 +166,12 @@
+             table: vec![],
+             follow: false,
+             option: None,
++            under,
+         }
+     }
++    fn under(&mut self) -> Vec<(bool, i64)> {
++        [false, true].into_iter().filter_map(|b| self.r.one_in(3).then(|| (b, 3 + self.r.below(6) as i64))).collect()
++    }
+     fn default(&mut self, g: &G) -> Option<Value> {
+         Some(match g {
+             G::Text => json!(["", "dflt"][self.r.below(2)]),
+@@ -239,6 +246,7 @@
+                     table: vec![],
+                     follow: false,
+                     option: None,
++ under: vec![],
+                 })
+             }
+             6 => {
+@@ -258,6 +266,15 @@
+                     fields[i].follow = self.r.one_in(4)
+                 }
+             }
++            9 if matches!(fields[i].g, G::Int(..)) && self.r.one_in(2) => {
++                let was = fields[i].under.clone();
++                fields[i].under = match self.r.below(4) {
++                    // what each alternative said is now said for both, or the other way round
++                    0 => vec![(false, 6), (true, 6)],
++                    1 => was.into_iter().rev().map(|(b, m)| (b, m + 1)).collect(),
++                    _ => self.under(),
++                }
++            }
+             9 => {
+                 if let G::Int(a, b) = &mut fields[i].g {
+                     if self.r.one_in(2) {
+@@ -481,7 +498,23 @@
+             if matches!(f.g, G::Text) {
+                 self.form.nodes[shape].empty |= f.uid % 5 == 1
+             }
++            let mut under = vec![];
++            if let Some(d) = decider
++                && let Some(path) = home.iter().find(|(u, _)| *u == d.uid).map(|(_, p)| p.clone())
++            {
++                for (b, max) in f.under.iter().filter(|u| !matches!(&f.absent, Absent::Means(v) if v.as_i64() > Some(u.1))) {
++                    let when = Cond::Is(Read { up: 0, path: path.clone() }, vec![json!(b)]);
++                    under.push(Under { when, checks: vec![Check::new("range", json!({"max": max}))] })
++                }
++            }
++            if under.len() == 2 && under[0].checks == under[1].checks && f.uid % 2 == 0 {
++                // The same in both, said once: the place is not always asked, so it is a base limit only here.
++                let c = under.swap_remove(0).checks.swap_remove(0);
++                under.clear();
++                self.form.nodes[shape].checks[0].args["max"] = json!(c.args["max"].as_i64().min(self.form.nodes[shape].checks[0].args["max"].as_i64()))
++            }
+             out.push(Slot {
++                under,
+                 key: f.key.clone(),
+                 shape,
+                 absent,
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/law_check.rs b/C3/core/src/law_check.rs
+--- a/C3/core/src/law_check.rs
++++ b/C3/core/src/law_check.rs
+@@ -161,7 +161,14 @@
+                     {
+                         Some(format!("{} is owed and empty", a.key))
+                     }
+-                    (_, Some(v)) => forbids(f, a.shape, v, scopes, f.is_group(a)),
++                    (_, Some(v)) => a
++                        .under
++                        .iter()
++                        .filter(|u| holds(&u.when, scopes))
++                        .flat_map(|u| &u.checks)
++                        .find(|c| c.args["max"].as_i64() < v.as_i64())
++                        .map(|c| format!("{} = {v} breaks {} under a condition", a.key, c.args))
++                        .or_else(|| forbids(f, a.shape, v, scopes, f.is_group(a))),
+                     _ => None,
+                 };
+                 if out.is_some() {
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/lint.rs b/C3/core/src/lint.rs
+--- a/C3/core/src/lint.rs
++++ b/C3/core/src/lint.rs
+@@ -57,20 +57,9 @@
+             .push(Fault::new(code, json!({"at": at, "what": what})))
+     }
+     /// `open`: nodes on the way here, with the number of scopes above them.
+-    fn node(
+-        &mut self,
+-        at: At,
+-        path: &str,
+-        scopes: &mut Vec<At>,
+-        open: &mut Vec<(At, usize)>,
+-        group: bool,
+-    ) {
+-        if !self.seen.insert(at) {
+-            return;
+-        }
++    fn stand(&mut self, at: At, checks: &[Check], path: &str) {
+         let n = self.form.node(at);
+-        open.push((at, scopes.len()));
+-        for c in &n.checks {
++        for c in checks {
+             let Some(kind) = self.kinds.of(c) else {
+                 self.say("unknown_check", path, json!(c.id));
+                 continue;
+@@ -90,6 +79,21 @@
+                 }
+             }
+         }
++    }
++    fn node(
++        &mut self,
++        at: At,
++        path: &str,
++        scopes: &mut Vec<At>,
++        open: &mut Vec<(At, usize)>,
++        group: bool,
++    ) {
++        if !self.seen.insert(at) {
++            return;
++        }
++        let n = self.form.node(at);
++        open.push((at, scopes.len()));
++        self.stand(at, &n.checks, path);
+         match &n.shape {
+             Shape::List(i) | Shape::Map(i) => {
+                 self.node(*i, &format!("{path}/*"), scopes, open, false)
+@@ -134,6 +138,14 @@
+                     if a.key.is_empty() || a.key.contains(['/', '~', '*']) || !keys.insert(&a.key) {
+                         self.say("bad_or_same_key", path, json!(a.key))
+                     }
++                    if let Absent::Means(v) = &a.absent
++                        && let Some(c) = a.under.iter().flat_map(|u| &u.checks).find(|c| self.kinds.of(c).is_some_and(|k| !crate::kinds::says_yes(k, &c.args, v)))
++                    {
++                        self.say("the_default_is_wrong", path, json!({"key": a.key, "breaks": c.args}))
++                    }
++                    for u in &a.under {
++                        self.stand(a.shape, &u.checks, &format!("{path}/{}", a.key))
++                    }
+                     let group = self.form.is_group(a);
+                     self.node(a.shape, &format!("{path}/{}", a.key), scopes, open, group)
+                 }
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/patch.rs b/C3/core/src/patch.rs
+--- a/C3/core/src/patch.rs
++++ b/C3/core/src/patch.rs
+@@ -53,6 +53,13 @@
+             .iter()
+             .filter(|r| !r.rest)
+             .for_each(|r| if r.flat { for_rows(&r.ty, f) } else { f(r) }),
++        // One key in two alternatives is one place.
++        Ty::Cases(a) => {
++            let mut seen = BTreeSet::new();
++            for of in a.arms.iter().filter_map(|a| a.of.as_ref()) {
++                for_rows(of, &mut |r| if seen.insert(r.key) { f(r) })
++            }
++        }
+         Ty::Named { over, .. } | Ty::Changed(over) | Ty::Shown(over) => for_rows(over, f),
+         _ => {}
+     }
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/plan.rs b/C3/core/src/plan.rs
+--- a/C3/core/src/plan.rs
++++ b/C3/core/src/plan.rs
+@@ -190,6 +190,7 @@
+             goal,
+             seen: BTreeSet::new(),
+             steady: BTreeSet::new(),
++            helped: vec![],
+             gaps,
+         };
+         fit.node(0, 0, "", &mut vec![]);
+@@ -933,6 +934,7 @@
+                     shape,
+                     absent: Absent::Must,
+                     when: None,
++                    under: vec![],
+                 }
+             } else if let Some(s) = scope.steps.iter().find(|s| s.to == *p) {
+                 let Some(was) = old(&s.from) else { continue };
+@@ -985,7 +987,11 @@
+                 if when.as_ref().is_some_and(is_lost) {
+                     self.c.lost.insert((f, s.from.clone()));
+                 }
++                // Through a table nobody knows what a limit means; without it the image promises less.
++                let under = was.ask.under.iter().filter(|_| s.table.is_empty());
++                let under = under.map(|u| Under { when: self.condition(&u.when, scopes), checks: u.checks.clone() });
+                 Slot {
++                    under: under.collect(),
+                     key: key.into(),
+                     shape,
+                     absent,
+@@ -1001,6 +1007,7 @@
+                     shape,
+                     absent: Absent::Unasked,
+                     when: None,
++                    under: vec![],
+                 }
+             };
+             asks.entry(parent.into()).or_default().push(ask)
+@@ -1517,6 +1524,8 @@
+     goal: Goal,
+     seen: BTreeSet<(At, At)>,
+     steady: BTreeSet<(At, String)>,
++    /// Limits of a new place that the old one kept under conditions which cover it.
++    helped: Vec<(At, Check)>,
+     gaps: Vec<Gap>,
+ }
+ impl Fitting<'_> {
+@@ -1635,7 +1644,9 @@
+             };
+             // `None` also for the same name with another revision: that is another check.
+             let old = same.or_else(fits).or_else(|| of_this_name().next());
+-            if old == Some(c) && self.reads_steady(i, t, &b.shape, c) {
++            if self.helped.iter().any(|(at, h)| *at == t && h == c) && c.args.get("fields").is_none()
++                || old == Some(c) && self.reads_steady(i, t, &b.shape, c)
++            {
+                 continue;
+             }
+             let Some(kind) = self.kinds.of(c) else {
+@@ -1815,6 +1826,7 @@
+                 }
+                 _ => {}
+             }
++            self.under(o.ask, n.ask, &here, scopes);
+             self.node(o.ask.shape, n.ask.shape, &here, scopes)
+         }
+         if self.i.node(i).rest && !self.t.node(t).rest && self.goal == Goal::Upgrade {
+@@ -1826,6 +1838,33 @@
+             }
+         }
+     }
++    /// Limits under a condition, on one side or on both. A value kept `c` if, whenever `c` is asked
++    /// for now, one of the old limits that are as tight was asked for too.
++    fn under(&mut self, o: &Slot, n: &Slot, at: &str, scopes: &Pairs) {
++        let asked = asked_when(n);
++        let fits = |a: &Check, b: &Check| {
++            (&a.id, a.rev) == (&b.id, b.rev)
++                && (a == b || self.kinds.of(b).is_some_and(|k| k.compare(&a.args, &b.args) == Fit::Fits))
++        };
++        let kept = |c: &Check, when: Cond| {
++            let old = o.under.iter().filter(|u| u.checks.iter().any(|a| fits(a, c)));
++            let old: Vec<_> = old.map(|u| u.when.clone()).collect();
++            self.i.node(o.shape).checks.iter().any(|a| fits(a, c))
++                || !old.is_empty()
++                    && self.steady_condition(&when, scopes)
++                    && self.way(&Cond::Any(old), &when, scopes) != Way::Other
++        };
++        let base = &self.t.node(n.shape).checks;
++        let helped: Vec<_> = base.iter().filter(|c| kept(c, asked.clone())).map(|c| (n.shape, c.clone())).collect();
++        let mut gaps = vec![];
++        for u in &n.under {
++            for c in u.checks.iter().filter(|c| !kept(c, Cond::All(vec![asked.clone(), u.when.clone()]))) {
++                gaps.push(json!({"limit": c.id, "is": c.args, "while": u.when}))
++            }
++        }
++        self.helped.extend(helped);
++        gaps.into_iter().for_each(|g| self.gap(at, "tighter", Harm::Breaks, g))
++    }
+     /// `""` was an answer and is none now. `owed`: the old place had to be answered too.
+     fn blank(&mut self, i: At, t: At, owed: bool, at: &str) {
+         let (a, b) = (self.i.node(i), self.t.node(t));
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/table.rs b/C3/core/src/table.rs
+--- a/C3/core/src/table.rs
++++ b/C3/core/src/table.rs
+@@ -501,6 +501,7 @@
+                     shape,
+                     absent: Absent::Must,
+                     when: None,
++                    under: vec![],
+                 });
+                 continue;
+             }
+@@ -529,6 +530,7 @@
+                 shape,
+                 absent: Absent::Means(json!({"mode": "keep"})),
+                 when: None,
++                under: vec![],
+             })
+         }
+         self.nodes[at].shape = Shape::Record(asks);
+@@ -609,6 +611,16 @@
+                 }
+                 continue;
+             }
++            if let (true, Ty::Cases(arms)) = (r.flat, r.ty) {
++                // The fields of all alternatives stand beside mine.
++                let part = self.nodes.len();
++                self.nodes.push(Node::new(Shape::Record(vec![])));
++                self.cases(arms, r, t, part, scope, pre, pre, now, old, old_scope);
++                if let Shape::Record(more) = std::mem::replace(&mut self.nodes[part].shape, Shape::Open) {
++                    asks.extend(more)
++                }
++                continue;
++            }
+             let n = format!("{now}/{}", r.key);
+             let mut o = format!("{old}/{}", r.key);
+             if !r.was.is_empty() {
+@@ -704,6 +716,7 @@
+                 shape,
+                 absent,
+                 when,
++                under: vec![],
+             })
+         }
+         for d in t.dropped {
+@@ -804,7 +817,9 @@
+                     all.push(a);
+                     continue;
+                 };
+-                // The same question in two alternatives is one place, asked in both.
++                // The same question in two alternatives is one place, asked in both. A limit that only
++                // one of them has goes along under its condition.
++                self.part_limits(&mut all[i], &mut a);
+                 let one = self.alike(all[i].shape, a.shape, &mut vec![]);
+                 match one.then(|| either(&all[i], &a)).flatten() {
+                     Some(slot) => all[i] = slot,
+@@ -817,6 +832,18 @@
+         }
+         self.nodes[group].shape = Shape::Record(all)
+     }
++    fn part_limits(&mut self, a: &mut Slot, b: &mut Slot) {
++        let (x, y) = (self.nodes[a.shape].checks.clone(), self.nodes[b.shape].checks.clone());
++        let plain = |c: &Check| c.args.get("fields").is_none();
++        for (slot, own, other) in [(&mut *a, &x, &y), (&mut *b, &y, &x)] {
++            let (mine, both): (Vec<_>, Vec<_>) = own.iter().cloned().partition(|c| plain(c) && !other.contains(c));
++            if let (false, Some(when)) = (mine.is_empty(), slot.when.clone()) {
++                self.nodes[slot.shape].checks = both;
++                slot.under.push(Under { when, checks: mine })
++            }
++        }
++        a.under.append(&mut b.under)
++    }
+     fn alike(&self, a: At, b: At, seen: &mut Vec<(At, At)>) -> bool {
+         if a == b || seen.contains(&(a, b)) {
+             return true;
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/take.rs b/C3/core/src/take.rs
+--- a/C3/core/src/take.rs
++++ b/C3/core/src/take.rs
+@@ -314,6 +314,14 @@
+     });
+     T::take(Some(Tree::Object(mine)))
+ }
++/// The same for a computed enum whose fields stand beside mine.
++pub fn pick_flat_case<T: Ask>(o: &mut BTreeMap<String, Tree>, tag: &str) -> Result<T, Broken> {
++    let mut mine = BTreeMap::new();
++    crate::patch::for_rows(&T::TY, &mut |r| {
++        mine.extend(o.remove(r.key).map(|t| (r.key.to_owned(), t)))
++    });
++    T::take(Some(tagged(tag, Some(Tree::Object(mine)))))
++}
+ pub fn record(v: Option<Tree>) -> Result<BTreeMap<String, Tree>, Broken> {
+     match v {
+         Some(Tree::Object(o)) => Ok(o),
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/core/src/view.rs b/C3/core/src/view.rs
+--- a/C3/core/src/view.rs
++++ b/C3/core/src/view.rs
+@@ -125,6 +125,9 @@
+                         self.lost
+                             .push((p.clone(), format!("owed only when {}", json!(c))))
+                     }
++                    for u in &a.under {
++                        self.lost.push((p.clone(), format!("{} only when {}", json!(u.checks), json!(u.when))))
++                    }
+                     if let Some(f) = self.look.get(&p) {
+                         let text = [f.label.as_str(), f.help.as_str()].join(". ");
+                         s["description"] = json!(text.trim_matches([' ', '.']))
+@@ -216,20 +219,29 @@
+                     Absent::Nothing | Absent::MustWhen(_) | Absent::Unasked => "Nothing",
+                     Absent::Means(_) => "Means",
+                 };
+-                asks.insert(format!("{path}/{}", a.key), (absent, form.is_group(a)));
++                // rustc compares one range: the lowest promise. What stands under a condition is left to `preflight`.
++                let under = a.under.iter().flat_map(|u| &u.checks).find(|c| c.id == "range").map(|c| c.args.clone());
++                asks.insert(format!("{path}/{}", a.key), (absent, form.is_group(a), under));
+             }
+         }
+     }
+     let mut out = vec![];
+     for (path, at) in &all {
+         let n = form.node(*at);
+-        let (absent, group) = asks.get(path).copied().unwrap_or(("Must", false));
++        let (absent, group, under) = asks.get(path).cloned().unwrap_or(("Must", false, None));
+         let kind = if group { "group" } else { plain_name(&n.shape) };
+         let range = n
+             .checks
+             .iter()
+             .find(|c| c.id == "range")
+             .map(|c| c.args.clone());
++        let range = match (range, under) {
++            (Some(mut all), Some(Value::Object(u))) => {
++                u.into_iter().for_each(|(k, v)| all[k] = v);
++                Some(all)
++            }
++            (a, b) => a.or(b),
++        };
+         let options = if let Shape::Choice(c) = &n.shape {
+             c.clone()
+         } else {
+diff -ru -x target -x vectors -x .cargo -x cost a/C3/derive/src/lib.rs b/C3/derive/src/lib.rs
+--- a/C3/derive/src/lib.rs
++++ b/C3/derive/src/lib.rs
+@@ -480,6 +480,32 @@
+         let (ty, span) = (&fd.ty, fd.ty.span());
+         let w = Words::read(&fd.attrs, "ask", FIELD)?;
+         let rust = id.to_string();
++        let mut cases = vec![];
++        if let Some(i) = w.get("case") {
++            for one in syn::parse::Parser::parse2(
++                Punctuated::<Case, Token![,]>::parse_terminated,
++                i.call.clone().unwrap_or_default(),
++            )? {
++                let (tag, key) = (&one.tag, format_ident!("KEY_{}", one.tag));
++                let Type::Path(p) = ty else {
++                    return Err(Error::new_spanned(ty, "expected a computed enum"));
++                };
++                let mut arm = p.path.clone();
++                arm.segments.push(tag.clone().into());
++                proofs_.push(
++                    quote_spanned!(tag.span()=> let _ = |s: &#me| matches!(s.#id, #arm { .. });),
++                );
++                let c = match &one.when {
++                    Some(e) => {
++                        proofs(e, me, &mut proofs_);
++                        let c = cond(e, me)?;
++                        quote!(::core::option::Option::Some(#c))
++                    }
++                    None => quote!(::core::option::Option::None),
++                };
++                cases.push(quote!((<#ty>::#key, #c)))
++            }
++        }
+         let (flat, rest) = (w.get("flat").is_some(), w.get("rest").is_some());
+         if flat || rest {
+             // It has no place of its own, so nothing can be said about its place.
+@@ -497,9 +523,13 @@
+             )?;
+             rows.push(quote!(f::Row {
+                 rust: #rust, key: "", ty: <#ty as f::Ask>::TY, absent: f::Absence::Must, limits: &[], each: &[], when: ::core::option::Option::None,
+-                must_when: ::core::option::Option::None, outside: f::Outside::Anything, empty: false, was: "", table: &[], follow: false, breaks: "", flat: #flat, rest: #rest, cases: &[], face: #face,
++                must_when: ::core::option::Option::None, outside: f::Outside::Anything, empty: false, was: "", table: &[], follow: false, breaks: "", flat: #flat, rest: #rest, cases: &[#(#cases),*], face: #face,
+             }));
+-            if flat {
++            if flat && !cases.is_empty() {
++                let tag = format_ident!("which_{}", id);
++                first.push(quote!(let #tag = f::which(f::table_of(<Self as f::Ask>::TY, #alternative), #rust, &o)?;));
++                takes.push(quote!(#id: f::pick_flat_case(&mut o, #tag)?));
++            } else if flat {
+                 takes.push(quote!(#id: f::pick_flat(&mut o)?));
+             } else {
+                 after.push(
+@@ -674,32 +704,6 @@
+                 }
+             }
+         }
+-        let mut cases = vec![];
+-        if let Some(i) = w.get("case") {
+-            for one in syn::parse::Parser::parse2(
+-                Punctuated::<Case, Token![,]>::parse_terminated,
+-                i.call.clone().unwrap_or_default(),
+-            )? {
+-                let (tag, key) = (&one.tag, format_ident!("KEY_{}", one.tag));
+-                let Type::Path(p) = ty else {
+-                    return Err(Error::new_spanned(ty, "expected a computed enum"));
+-                };
+-                let mut arm = p.path.clone();
+-                arm.segments.push(tag.clone().into());
+-                proofs_.push(
+-                    quote_spanned!(tag.span()=> let _ = |s: &#me| matches!(s.#id, #arm { .. });),
+-                );
+-                let c = match &one.when {
+-                    Some(e) => {
+-                        proofs(e, me, &mut proofs_);
+-                        let c = cond(e, me)?;
+-                        quote!(::core::option::Option::Some(#c))
+-                    }
+-                    None => quote!(::core::option::Option::None),
+-                };
+-                cases.push(quote!((<#ty>::#key, #c)))
+-            }
+-        }
+         let outside = match (w.get("by_hand"), w.get("fixed")) {
+             (Some(i), Some(_)) => {
+                 return Err(Error::new(

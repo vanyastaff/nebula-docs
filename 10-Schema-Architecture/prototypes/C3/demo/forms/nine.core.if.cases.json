@@ -1,0 +1,29 @@
+[
+  {
+    "document": {
+      "condition": {
+        "mode": "leaf",
+        "value": {
+          "field": "a",
+          "op": "eq"
+        }
+      }
+    },
+    "says": {
+      "aside": []
+    }
+  },
+  {
+    "document": {
+      "condition": {
+        "field": "a",
+        "op": "eq"
+      }
+    },
+    "says": [
+      "/condition/field unknown_field",
+      "/condition/op unknown_field",
+      "/condition/mode required"
+    ]
+  }
+]

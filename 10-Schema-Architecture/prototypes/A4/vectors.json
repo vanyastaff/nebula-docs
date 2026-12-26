@@ -1,0 +1,3561 @@
+{
+  "cases": [
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {},
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/path",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "path": 1
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/path",
+          "wrong_kind",
+          {
+            "expected": "text",
+            "got": "a number"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "method": "GOT",
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/method",
+          "unknown_choice",
+          [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "method": null,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "max_attempts": 0,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/max_attempts",
+          "range",
+          [
+            1,
+            10
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "max_attempts": 10,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "max_attempts": 3.0,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "max_attempts": 3.5,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/max_attempts",
+          "wrong_kind",
+          {
+            "expected": "a whole number",
+            "got": "a number"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "headers": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          }
+        ],
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/headers",
+          "unique_by",
+          [
+            "name"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "json"
+        ]
+      },
+      "data": {
+        "body": {
+          "mode": "json",
+          "value": {
+            "json": null
+          }
+        },
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "json"
+        ]
+      },
+      "data": {
+        "body": {
+          "mode": "json"
+        },
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/body/value/json",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "body": "json",
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/body",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "text"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/body/value/json"
+      ],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "body": {
+          "mode": "none",
+          "value": {
+            "json": 1
+          }
+        },
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "body": {
+          "mode": "xml"
+        },
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/body/mode",
+          "unknown_choice",
+          [
+            "none",
+            "json",
+            "form",
+            "text"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/body": [
+          "none"
+        ]
+      },
+      "data": {
+        "colour": 1,
+        "path": "/"
+      },
+      "form": "RequestInput",
+      "notes": [
+        [
+          "/colour",
+          "unknown_field",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": [],
+      "form": "RequestInput",
+      "notes": [
+        [
+          "",
+          "wrong_kind",
+          {
+            "expected": "a record",
+            "got": "a list"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": null,
+      "form": "RequestInput",
+      "notes": [
+        [
+          "",
+          "wrong_kind",
+          {
+            "expected": "a record",
+            "got": "nothing"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "none"
+        ]
+      },
+      "data": {
+        "mode": "none"
+      },
+      "form": "Auth",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": "none",
+      "form": "Auth",
+      "notes": [
+        [
+          "",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "text"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": [
+        ""
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "basic"
+        ]
+      },
+      "data": {
+        "mode": "basic",
+        "value": {
+          "user": "u"
+        }
+      },
+      "form": "Auth",
+      "notes": [
+        [
+          "/value/password",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "hmac"
+        ]
+      },
+      "data": {
+        "mode": "hmac",
+        "value": {
+          "key": "0123456789abcdef"
+        }
+      },
+      "form": "Auth",
+      "notes": [],
+      "ok": true,
+      "secrets": [
+        "/value/key"
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "hmac"
+        ]
+      },
+      "data": {
+        "mode": "hmac",
+        "value": {
+          "hash": "SHA512",
+          "key": "0123456789abcdef"
+        }
+      },
+      "form": "Auth",
+      "notes": [],
+      "ok": true,
+      "secrets": [
+        "/value/key"
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "hmac"
+        ]
+      },
+      "data": {
+        "mode": "hmac",
+        "value": {
+          "hash": "sha512",
+          "key": "0123456789abcdef"
+        }
+      },
+      "form": "Auth",
+      "notes": [
+        [
+          "/value/hash",
+          "unknown_choice",
+          [
+            "SHA256",
+            "SHA512"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": [
+        "/value/key"
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {},
+      "form": "Auth",
+      "notes": [
+        [
+          "",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "a record"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": [
+        ""
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "none"
+        ]
+      },
+      "data": {
+        "mode": "none",
+        "x": 1
+      },
+      "form": "Auth",
+      "notes": [
+        [
+          "/x",
+          "unknown_field",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": [
+        "/x"
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "bearer"
+        ]
+      },
+      "data": {
+        "mode": "bearer",
+        "value": {
+          "token": ""
+        }
+      },
+      "form": "Auth",
+      "notes": [
+        [
+          "/value/token",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {},
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/effort"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/budget",
+        "/options/effort"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {
+          "budget": 5,
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {
+          "temperature": 3
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/temperature",
+          "range",
+          [
+            0,
+            2
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/tools"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {
+          "tools": [
+            {
+              "input": {},
+              "name": "a"
+            },
+            {
+              "input": {},
+              "name": "a"
+            }
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "no"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "o1",
+        "options": {
+          "stop": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/stop",
+          "items",
+          [
+            null,
+            4
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {},
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {
+          "budget": 5,
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/budget",
+          "range",
+          [
+            1024,
+            null
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/temperature"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {
+          "temperature": 3
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {
+          "tools": [
+            {
+              "input": {},
+              "name": "a"
+            },
+            {
+              "input": {},
+              "name": "a"
+            }
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ],
+        [
+          "/options/tools",
+          "unique_by",
+          [
+            "name"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o3",
+        "options": {
+          "stop": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ],
+        [
+          "/options/stop",
+          "items",
+          [
+            null,
+            4
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {},
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {
+          "budget": 5,
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/budget",
+          "range",
+          [
+            1024,
+            null
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/temperature"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {
+          "temperature": 3
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {
+          "tools": [
+            {
+              "input": {},
+              "name": "a"
+            },
+            {
+              "input": {},
+              "name": "a"
+            }
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ],
+        [
+          "/options/tools",
+          "unique_by",
+          [
+            "name"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "thinking"
+        ]
+      },
+      "data": {
+        "model": "o4-mini",
+        "options": {
+          "stop": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          true,
+          null
+        ],
+        [
+          "/options/stop",
+          "items",
+          [
+            null,
+            4
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {},
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/effort"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [
+        "/options/budget",
+        "/options/effort"
+      ],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "budget": 5,
+          "effort": "low"
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "temperature": 3
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/temperature",
+          "range",
+          [
+            0,
+            2
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "tools": [
+            {
+              "input": {},
+              "name": "a"
+            },
+            {
+              "input": {},
+              "name": "a"
+            }
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/tools",
+          "unique_by",
+          [
+            "name"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "stop": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ]
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/stop",
+          "items",
+          [
+            null,
+            4
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {},
+      "form": "Pool",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "min": 11
+      },
+      "form": "Pool",
+      "notes": [
+        [
+          "",
+          "ordered",
+          [
+            "min",
+            "max"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "min": 10
+      },
+      "form": "Pool",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "max": 0
+      },
+      "form": "Pool",
+      "notes": [
+        [
+          "/max",
+          "range",
+          [
+            1,
+            1000
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "max": 1001
+      },
+      "form": "Pool",
+      "notes": [
+        [
+          "/max",
+          "range",
+          [
+            1,
+            1000
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "off"
+        ]
+      },
+      "data": {
+        "tls": {
+          "mode": "off"
+        }
+      },
+      "form": "Pool",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "tls": {
+          "mode": "verify"
+        }
+      },
+      "form": "Pool",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "tls": {
+          "mode": "verify",
+          "value": {
+            "extra_roots": [
+              1
+            ]
+          }
+        }
+      },
+      "form": "Pool",
+      "notes": [
+        [
+          "/tls/value/extra_roots/0",
+          "wrong_kind",
+          {
+            "expected": "text",
+            "got": "a number"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "wait_ms": -1
+      },
+      "form": "Pool",
+      "notes": [
+        [
+          "/wait_ms",
+          "range",
+          [
+            0,
+            18446744073709551615
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/tls": [
+          "verify"
+        ]
+      },
+      "data": {
+        "max": null,
+        "min": 1
+      },
+      "form": "Pool",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "all"
+        ]
+      },
+      "data": {
+        "mode": "all"
+      },
+      "form": "Filter",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "not"
+        ],
+        "/value/of": [
+          "any"
+        ]
+      },
+      "data": {
+        "mode": "not",
+        "value": {
+          "of": {
+            "mode": "any",
+            "value": {
+              "of": []
+            }
+          }
+        }
+      },
+      "form": "Filter",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "not"
+        ]
+      },
+      "data": {
+        "mode": "not"
+      },
+      "form": "Filter",
+      "notes": [
+        [
+          "/value/of",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "all"
+        ],
+        "/value/of/0": [
+          "is"
+        ],
+        "/value/of/1": [
+          "is"
+        ]
+      },
+      "data": {
+        "mode": "all",
+        "value": {
+          "of": [
+            {
+              "mode": "is",
+              "value": {
+                "field": "a",
+                "value": 1
+              }
+            },
+            {
+              "mode": "is"
+            }
+          ]
+        }
+      },
+      "form": "Filter",
+      "notes": [
+        [
+          "/value/of/1/value/field",
+          "required",
+          null,
+          true,
+          null
+        ],
+        [
+          "/value/of/1/value/value",
+          "required",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "": [
+          "all"
+        ]
+      },
+      "data": {
+        "mode": "all",
+        "value": {
+          "of": {}
+        }
+      },
+      "form": "Filter",
+      "notes": [
+        [
+          "/value/of",
+          "wrong_kind",
+          {
+            "expected": "a list",
+            "got": "a record"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1"
+      },
+      "form": "Invoice",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-13-01",
+        "gross": "2",
+        "net": "1"
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "/from",
+          "date",
+          "2026-02-28",
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-02-28",
+        "gross": "2",
+        "net": "1",
+        "until": "2026-02-27"
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "",
+          "ordered",
+          [
+            "from",
+            "until"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1e3"
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "",
+          "ordered",
+          [
+            "net",
+            "gross"
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "3.1",
+        "net": "3.10"
+      },
+      "form": "Invoice",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1",
+        "tax": 0.5
+      },
+      "form": "Invoice",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1",
+        "tax": 0.51
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "/tax",
+          "range",
+          [
+            0,
+            0.5
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1",
+        "scan": {
+          "file": "x"
+        }
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "/scan",
+          "wrong_file",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "2",
+        "net": "1",
+        "send_at": "2026-12-24T18:00:00Z"
+      },
+      "form": "Invoice",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "from": "2026-12-01",
+        "gross": "0.009",
+        "net": "1"
+      },
+      "form": "Invoice",
+      "notes": [
+        [
+          "",
+          "ordered",
+          [
+            "net",
+            "gross"
+          ],
+          true,
+          null
+        ],
+        [
+          "/gross",
+          "range",
+          [
+            0.01,
+            99999.99
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "text": "a"
+      },
+      "form": "Search",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "size": 101,
+        "text": "a"
+      },
+      "form": "Search",
+      "notes": [
+        [
+          "/size",
+          "range",
+          [
+            1,
+            100
+          ],
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "paging": {},
+        "text": "a"
+      },
+      "form": "Search",
+      "notes": [
+        [
+          "/paging",
+          "unknown_field",
+          null,
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {},
+      "form": "UpdateEdit",
+      "notes": [],
+      "ok": true,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "a": null
+      },
+      "form": "UpdateEdit",
+      "notes": [
+        [
+          "/a",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "nothing"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "a": "x"
+      },
+      "form": "UpdateEdit",
+      "notes": [
+        [
+          "/a",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "text"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {},
+      "data": {
+        "a": 1
+      },
+      "form": "UpdateEdit",
+      "notes": [
+        [
+          "/a",
+          "wrong_kind",
+          {
+            "expected": "a choice",
+            "got": "a number"
+          },
+          true,
+          null
+        ]
+      ],
+      "ok": false,
+      "secrets": []
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes",
+          "no"
+        ],
+        "/options/tuning": [
+          "thinking",
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": null,
+        "options": {
+          "stop": [],
+          "temperature": 1
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [
+        [
+          "/options/effort",
+          "required",
+          null,
+          false,
+          "thinking"
+        ]
+      ],
+      "ok": true,
+      "sources": [
+        {
+          "kind": "expression",
+          "path": "/model",
+          "text": "$m"
+        }
+      ],
+      "waits": [
+        [
+          "/model",
+          true
+        ]
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "stop": null,
+          "temperature": 1
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "sources": [
+        {
+          "kind": "expression",
+          "path": "/options/stop",
+          "text": "$s"
+        }
+      ],
+      "waits": [
+        [
+          "/options/stop",
+          true
+        ]
+      ]
+    },
+    {
+      "aside": [],
+      "cases": {
+        "/options/tools?": [
+          "yes"
+        ],
+        "/options/tuning": [
+          "sampling"
+        ]
+      },
+      "data": {
+        "model": "gpt",
+        "options": {
+          "stop": [],
+          "temperature": null
+        },
+        "prompt": "p"
+      },
+      "form": "Chat",
+      "notes": [],
+      "ok": true,
+      "sources": [
+        {
+          "kind": "expression",
+          "path": "/options/temperature",
+          "text": "$t"
+        }
+      ],
+      "waits": [
+        [
+          "/options/temperature",
+          true
+        ]
+      ]
+    }
+  ],
+  "forms": {
+    "Auth": {
+      "form_version": 3,
+      "root": {
+        "arms": [
+          {
+            "arm": "none",
+            "label": "None"
+          },
+          {
+            "arm": "basic",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "user",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "User"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "password",
+                "empty": false,
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Password"
+                }
+              }
+            ],
+            "label": "Basic"
+          },
+          {
+            "arm": "bearer",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "token",
+                "empty": false,
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Token"
+                }
+              }
+            ],
+            "label": "Bearer"
+          },
+          {
+            "arm": "api_key",
+            "items": [
+              {
+                "absent": {
+                  "arm": "header"
+                },
+                "ask": "place",
+                "type": {
+                  "arms": [
+                    {
+                      "arm": "header",
+                      "label": "Header"
+                    },
+                    {
+                      "arm": "query",
+                      "label": "Query"
+                    }
+                  ],
+                  "is": "choice",
+                  "name": "Place",
+                  "wire": "name"
+                },
+                "view": {
+                  "label": "Place"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "name",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "Name"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "key",
+                "empty": false,
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Key"
+                }
+              }
+            ],
+            "label": "Api key"
+          },
+          {
+            "arm": "digest",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "user",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "User"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "password",
+                "empty": false,
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Password"
+                }
+              }
+            ],
+            "label": "Digest"
+          },
+          {
+            "arm": "hmac",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "key",
+                "empty": false,
+                "limits": {
+                  "length": [
+                    16,
+                    null
+                  ]
+                },
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Key"
+                }
+              },
+              {
+                "absent": {
+                  "arm": "SHA256"
+                },
+                "ask": "hash",
+                "type": {
+                  "arms": [
+                    {
+                      "arm": "SHA256",
+                      "label": "Sha256"
+                    },
+                    {
+                      "arm": "SHA512",
+                      "label": "Sha512"
+                    }
+                  ],
+                  "is": "choice",
+                  "name": "Hash",
+                  "wire": "name"
+                },
+                "view": {
+                  "label": "Hash"
+                }
+              }
+            ],
+            "label": "Hmac"
+          },
+          {
+            "arm": "client_cert",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "cert",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "Cert",
+                  "widget": "textarea"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "key",
+                "empty": false,
+                "type": {
+                  "is": "secret"
+                },
+                "view": {
+                  "label": "Key",
+                  "widget": "textarea"
+                }
+              }
+            ],
+            "label": "Client cert"
+          },
+          {
+            "arm": "login",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "login",
+                "type": {
+                  "is": "use",
+                  "of": "http.sign"
+                },
+                "view": {
+                  "label": "Login"
+                }
+              }
+            ],
+            "label": "Login"
+          }
+        ],
+        "is": "choice",
+        "name": "Auth",
+        "wire": "mode/value"
+      }
+    },
+    "Chat": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": "refused",
+            "ask": "model",
+            "empty": false,
+            "type": {
+              "is": "text"
+            },
+            "view": {
+              "label": "Model"
+            }
+          },
+          {
+            "absent": "refused",
+            "ask": "prompt",
+            "empty": false,
+            "type": {
+              "is": "text"
+            },
+            "view": {
+              "label": "Prompt",
+              "widget": "textarea"
+            }
+          },
+          {
+            "absent": "refused",
+            "ask": "options",
+            "by": {
+              "model": "model"
+            },
+            "type": {
+              "is": "record",
+              "items": [
+                {
+                  "absent": "empty",
+                  "ask": "stop",
+                  "limits": {
+                    "items": [
+                      null,
+                      4
+                    ]
+                  },
+                  "type": {
+                    "is": "list",
+                    "of": {
+                      "is": "text"
+                    }
+                  },
+                  "view": {
+                    "label": "Stop"
+                  }
+                },
+                {
+                  "arms": [
+                    {
+                      "arm": "thinking",
+                      "items": [
+                        {
+                          "absent": "refused",
+                          "ask": "effort",
+                          "type": {
+                            "arms": [
+                              {
+                                "arm": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "arm": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "arm": "high",
+                                "label": "High"
+                              }
+                            ],
+                            "is": "choice",
+                            "name": "Effort",
+                            "wire": "name"
+                          },
+                          "view": {
+                            "label": "Effort"
+                          }
+                        },
+                        {
+                          "absent": {
+                            "is": 4096
+                          },
+                          "ask": "budget",
+                          "limits": {
+                            "range": [
+                              1024,
+                              null
+                            ]
+                          },
+                          "type": {
+                            "bounds": [
+                              "0",
+                              "4294967295"
+                            ],
+                            "is": "int"
+                          },
+                          "view": {
+                            "label": "Budget"
+                          }
+                        }
+                      ],
+                      "label": "Thinking",
+                      "when": {
+                        "in": [
+                          "model",
+                          [
+                            "o3",
+                            "o4-mini"
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "arm": "sampling",
+                      "items": [
+                        {
+                          "absent": {
+                            "is": 1
+                          },
+                          "ask": "temperature",
+                          "limits": {
+                            "range": [
+                              0,
+                              2
+                            ]
+                          },
+                          "type": {
+                            "bounds": [
+                              "0",
+                              "4294967295"
+                            ],
+                            "is": "int"
+                          },
+                          "view": {
+                            "label": "Temperature"
+                          }
+                        }
+                      ],
+                      "label": "Sampling"
+                    }
+                  ],
+                  "cases": "tuning",
+                  "name": "Tuning",
+                  "reads": {
+                    "model": "text"
+                  }
+                },
+                {
+                  "arms": [
+                    {
+                      "arm": "yes",
+                      "items": [
+                        {
+                          "absent": "empty",
+                          "ask": "tools",
+                          "limits": {
+                            "unique_by": [
+                              "name"
+                            ]
+                          },
+                          "type": {
+                            "is": "list",
+                            "of": {
+                              "is": "record",
+                              "items": [
+                                {
+                                  "absent": "refused",
+                                  "ask": "name",
+                                  "empty": false,
+                                  "type": {
+                                    "is": "text"
+                                  },
+                                  "view": {
+                                    "label": "Name"
+                                  }
+                                },
+                                {
+                                  "absent": "refused",
+                                  "ask": "input",
+                                  "type": {
+                                    "is": "json"
+                                  },
+                                  "view": {
+                                    "help": "The JSON Schema of its input.",
+                                    "label": "Input"
+                                  }
+                                }
+                              ],
+                              "name": "Tool"
+                            }
+                          },
+                          "view": {
+                            "label": "Tools"
+                          }
+                        }
+                      ],
+                      "when": {
+                        "not": {
+                          "matches": [
+                            "model",
+                            "^o1"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "arm": "no"
+                    }
+                  ],
+                  "cases": "tools?",
+                  "name": "tools",
+                  "reads": {
+                    "model": "text"
+                  }
+                },
+                {
+                  "absent": "null",
+                  "ask": "answer",
+                  "type": {
+                    "is": "json"
+                  },
+                  "view": {
+                    "help": "The JSON Schema of the answer.",
+                    "label": "Answer"
+                  }
+                }
+              ],
+              "name": "Options",
+              "reads": {
+                "model": "text"
+              }
+            },
+            "view": {
+              "label": "Options"
+            }
+          }
+        ],
+        "name": "Chat"
+      }
+    },
+    "Filter": {
+      "defs": {
+        "Filter": {
+          "arms": [
+            {
+              "arm": "all",
+              "items": [
+                {
+                  "absent": "empty",
+                  "ask": "of",
+                  "type": {
+                    "is": "list",
+                    "of": {
+                      "is": "ref",
+                      "of": "Filter"
+                    }
+                  },
+                  "view": {
+                    "label": "Of"
+                  }
+                }
+              ],
+              "label": "All"
+            },
+            {
+              "arm": "any",
+              "items": [
+                {
+                  "absent": "empty",
+                  "ask": "of",
+                  "type": {
+                    "is": "list",
+                    "of": {
+                      "is": "ref",
+                      "of": "Filter"
+                    }
+                  },
+                  "view": {
+                    "label": "Of"
+                  }
+                }
+              ],
+              "label": "Any"
+            },
+            {
+              "arm": "not",
+              "items": [
+                {
+                  "absent": "refused",
+                  "ask": "of",
+                  "type": {
+                    "is": "ref",
+                    "of": "Filter"
+                  },
+                  "view": {
+                    "label": "Of"
+                  }
+                }
+              ],
+              "label": "Not"
+            },
+            {
+              "arm": "is",
+              "items": [
+                {
+                  "absent": "refused",
+                  "ask": "field",
+                  "empty": false,
+                  "type": {
+                    "is": "text"
+                  },
+                  "view": {
+                    "label": "Field"
+                  }
+                },
+                {
+                  "absent": "refused",
+                  "ask": "value",
+                  "type": {
+                    "is": "json"
+                  },
+                  "view": {
+                    "label": "Value"
+                  }
+                }
+              ],
+              "label": "Is"
+            }
+          ],
+          "is": "choice",
+          "name": "Filter",
+          "wire": "mode/value"
+        }
+      },
+      "form_version": 3,
+      "root": {
+        "arms": [
+          {
+            "arm": "all",
+            "items": [
+              {
+                "absent": "empty",
+                "ask": "of",
+                "type": {
+                  "is": "list",
+                  "of": {
+                    "is": "ref",
+                    "of": "Filter"
+                  }
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "All"
+          },
+          {
+            "arm": "any",
+            "items": [
+              {
+                "absent": "empty",
+                "ask": "of",
+                "type": {
+                  "is": "list",
+                  "of": {
+                    "is": "ref",
+                    "of": "Filter"
+                  }
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "Any"
+          },
+          {
+            "arm": "not",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "of",
+                "type": {
+                  "is": "ref",
+                  "of": "Filter"
+                },
+                "view": {
+                  "label": "Of"
+                }
+              }
+            ],
+            "label": "Not"
+          },
+          {
+            "arm": "is",
+            "items": [
+              {
+                "absent": "refused",
+                "ask": "field",
+                "empty": false,
+                "type": {
+                  "is": "text"
+                },
+                "view": {
+                  "label": "Field"
+                }
+              },
+              {
+                "absent": "refused",
+                "ask": "value",
+                "type": {
+                  "is": "json"
+                },
+                "view": {
+                  "label": "Value"
+                }
+              }
+            ],
+            "label": "Is"
+          }
+        ],
+        "is": "choice",
+        "name": "Filter",
+        "wire": "mode/value"
+      }
+    },
+    "Invoice": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": "refused",
+            "ask": "from",
+            "empty": false,
+            "type": {
+              "id": "date",
+              "is": "named",
+              "over": {
+                "is": "text"
+              }
+            },
+            "view": {
+              "label": "From"
+            }
+          },
+          {
+            "absent": "null",
+            "ask": "until",
+            "type": {
+              "id": "date",
+              "is": "named",
+              "over": {
+                "is": "text"
+              }
+            },
+            "view": {
+              "label": "Until"
+            }
+          },
+          {
+            "absent": "null",
+            "ask": "send_at",
+            "type": {
+              "id": "instant",
+              "is": "named",
+              "over": {
+                "is": "text"
+              }
+            },
+            "view": {
+              "label": "Send at"
+            }
+          },
+          {
+            "absent": "refused",
+            "ask": "net",
+            "empty": false,
+            "type": {
+              "id": "decimal",
+              "is": "named",
+              "over": {
+                "is": "text"
+              }
+            },
+            "view": {
+              "label": "Net"
+            }
+          },
+          {
+            "absent": "refused",
+            "ask": "gross",
+            "empty": false,
+            "limits": {
+              "range": [
+                0.01,
+                99999.99
+              ]
+            },
+            "type": {
+              "id": "decimal",
+              "is": "named",
+              "over": {
+                "is": "text"
+              }
+            },
+            "view": {
+              "label": "Gross"
+            }
+          },
+          {
+            "absent": {
+              "is": 0.19
+            },
+            "ask": "tax",
+            "limits": {
+              "range": [
+                0,
+                0.5
+              ]
+            },
+            "type": {
+              "is": "float"
+            },
+            "view": {
+              "label": "Tax"
+            }
+          },
+          {
+            "absent": "null",
+            "ask": "scan",
+            "limits": {
+              "accept": [
+                "application/pdf",
+                "image/*"
+              ],
+              "size": [
+                1,
+                5000000
+              ]
+            },
+            "type": {
+              "is": "file"
+            },
+            "view": {
+              "label": "Scan"
+            }
+          }
+        ],
+        "limits": {
+          "ordered": [
+            "from",
+            "until"
+          ],
+          "ordered#2": [
+            "net",
+            "gross"
+          ]
+        },
+        "name": "Invoice"
+      }
+    },
+    "Pool": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": {
+              "is": 0
+            },
+            "ask": "min",
+            "type": {
+              "bounds": [
+                "0",
+                "4294967295"
+              ],
+              "is": "int"
+            },
+            "view": {
+              "label": "Min"
+            }
+          },
+          {
+            "absent": {
+              "is": 10
+            },
+            "ask": "max",
+            "limits": {
+              "range": [
+                1,
+                1000
+              ]
+            },
+            "type": {
+              "bounds": [
+                "0",
+                "4294967295"
+              ],
+              "is": "int"
+            },
+            "view": {
+              "label": "Max"
+            }
+          },
+          {
+            "absent": {
+              "is": 30000
+            },
+            "ask": "wait_ms",
+            "limits": {
+              "range": [
+                1,
+                240000
+              ]
+            },
+            "type": {
+              "bounds": [
+                "0",
+                "18446744073709551615"
+              ],
+              "is": "int"
+            },
+            "view": {
+              "label": "Wait (ms)"
+            }
+          },
+          {
+            "absent": {
+              "arm": "verify"
+            },
+            "ask": "tls",
+            "type": {
+              "arms": [
+                {
+                  "arm": "verify",
+                  "items": [
+                    {
+                      "absent": "empty",
+                      "ask": "extra_roots",
+                      "type": {
+                        "is": "list",
+                        "of": {
+                          "is": "text"
+                        }
+                      },
+                      "view": {
+                        "label": "Extra root certificates (PEM)",
+                        "widget": "textarea"
+                      }
+                    }
+                  ],
+                  "label": "Verify the certificate"
+                },
+                {
+                  "arm": "encrypt",
+                  "label": "Encrypt only, any certificate"
+                },
+                {
+                  "arm": "off",
+                  "label": "Off, for a trusted network"
+                }
+              ],
+              "is": "choice",
+              "name": "Tls",
+              "wire": "mode/value"
+            },
+            "view": {
+              "label": "Tls"
+            }
+          }
+        ],
+        "limits": {
+          "ordered": [
+            "min",
+            "max"
+          ]
+        },
+        "name": "Pool"
+      }
+    },
+    "RequestInput": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": {
+              "arm": "GET"
+            },
+            "ask": "method",
+            "type": {
+              "arms": [
+                {
+                  "arm": "GET",
+                  "label": "Get"
+                },
+                {
+                  "arm": "POST",
+                  "label": "Post"
+                },
+                {
+                  "arm": "PUT",
+                  "label": "Put"
+                },
+                {
+                  "arm": "PATCH",
+                  "label": "Patch"
+                },
+                {
+                  "arm": "DELETE",
+                  "label": "Delete"
+                },
+                {
+                  "arm": "HEAD",
+                  "label": "Head"
+                },
+                {
+                  "arm": "OPTIONS",
+                  "label": "Options"
+                }
+              ],
+              "is": "choice",
+              "name": "HttpMethod",
+              "wire": "name"
+            },
+            "view": {
+              "label": "Method"
+            }
+          },
+          {
+            "absent": "refused",
+            "ask": "path",
+            "empty": false,
+            "type": {
+              "is": "text"
+            },
+            "view": {
+              "example": "/orders/42",
+              "help": "Starts with / and is added to the base URL of the resource.",
+              "label": "Path"
+            }
+          },
+          {
+            "absent": "empty",
+            "ask": "query",
+            "type": {
+              "is": "list",
+              "of": {
+                "is": "record",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "name",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Name"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "value",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Value"
+                    }
+                  }
+                ],
+                "name": "Parameter"
+              }
+            },
+            "view": {
+              "label": "Query",
+              "widget": "key_value"
+            }
+          },
+          {
+            "absent": "empty",
+            "ask": "headers",
+            "limits": {
+              "unique_by": [
+                "name"
+              ]
+            },
+            "type": {
+              "is": "list",
+              "of": {
+                "is": "record",
+                "items": [
+                  {
+                    "absent": "refused",
+                    "ask": "name",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Name"
+                    }
+                  },
+                  {
+                    "absent": "refused",
+                    "ask": "value",
+                    "empty": false,
+                    "type": {
+                      "is": "text"
+                    },
+                    "view": {
+                      "label": "Value"
+                    }
+                  }
+                ],
+                "name": "Parameter"
+              }
+            },
+            "view": {
+              "help": "The credential comes from the resource and cannot be set here.",
+              "label": "Headers",
+              "widget": "key_value"
+            }
+          },
+          {
+            "absent": {
+              "arm": "none"
+            },
+            "ask": "body",
+            "type": {
+              "arms": [
+                {
+                  "arm": "none",
+                  "label": "None"
+                },
+                {
+                  "arm": "json",
+                  "items": [
+                    {
+                      "absent": "refused",
+                      "ask": "json",
+                      "type": {
+                        "is": "json"
+                      },
+                      "view": {
+                        "label": "JSON"
+                      }
+                    }
+                  ],
+                  "label": "JSON"
+                },
+                {
+                  "arm": "form",
+                  "items": [
+                    {
+                      "absent": "empty",
+                      "ask": "fields",
+                      "type": {
+                        "is": "list",
+                        "of": {
+                          "is": "record",
+                          "items": [
+                            {
+                              "absent": "refused",
+                              "ask": "name",
+                              "empty": false,
+                              "type": {
+                                "is": "text"
+                              },
+                              "view": {
+                                "label": "Name"
+                              }
+                            },
+                            {
+                              "absent": "refused",
+                              "ask": "value",
+                              "empty": false,
+                              "type": {
+                                "is": "text"
+                              },
+                              "view": {
+                                "label": "Value"
+                              }
+                            }
+                          ],
+                          "name": "Parameter"
+                        }
+                      },
+                      "view": {
+                        "label": "Fields",
+                        "widget": "key_value"
+                      }
+                    }
+                  ],
+                  "label": "Form"
+                },
+                {
+                  "arm": "text",
+                  "items": [
+                    {
+                      "absent": "refused",
+                      "ask": "text",
+                      "empty": false,
+                      "type": {
+                        "is": "text"
+                      },
+                      "view": {
+                        "label": "Text",
+                        "widget": "textarea"
+                      }
+                    },
+                    {
+                      "absent": {
+                        "is": "text/plain; charset=utf-8"
+                      },
+                      "ask": "content_type",
+                      "type": {
+                        "is": "text"
+                      },
+                      "view": {
+                        "example": "application/xml",
+                        "label": "Content type"
+                      }
+                    }
+                  ],
+                  "label": "Text"
+                }
+              ],
+              "is": "choice",
+              "name": "Body",
+              "wire": "mode/value"
+            },
+            "view": {
+              "label": "Body"
+            }
+          },
+          {
+            "absent": "null",
+            "ask": "idempotency_key",
+            "type": {
+              "is": "text"
+            },
+            "view": {
+              "example": "order-42",
+              "help": "For POST and PATCH, when the API supports the Idempotency-Key header.",
+              "label": "Idempotency key"
+            }
+          },
+          {
+            "absent": {
+              "is": false
+            },
+            "ask": "accept_rejections",
+            "type": {
+              "is": "bool"
+            },
+            "view": {
+              "help": "Pass on an answer such as 404 or 422 instead of failing.",
+              "label": "Return refusals"
+            }
+          },
+          {
+            "absent": {
+              "is": 3
+            },
+            "ask": "max_attempts",
+            "limits": {
+              "range": [
+                1,
+                10
+              ]
+            },
+            "type": {
+              "bounds": [
+                "0",
+                "4294967295"
+              ],
+              "is": "int"
+            },
+            "view": {
+              "label": "Attempts"
+            }
+          }
+        ],
+        "name": "RequestInput"
+      }
+    },
+    "Search": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": "refused",
+            "ask": "text",
+            "empty": false,
+            "type": {
+              "is": "text"
+            },
+            "view": {
+              "label": "Text"
+            }
+          },
+          {
+            "arms": [
+              {
+                "arm": "",
+                "items": [
+                  {
+                    "absent": {
+                      "is": 1
+                    },
+                    "ask": "page",
+                    "type": {
+                      "bounds": [
+                        "0",
+                        "4294967295"
+                      ],
+                      "is": "int"
+                    },
+                    "view": {
+                      "label": "Page"
+                    }
+                  },
+                  {
+                    "absent": {
+                      "is": 50
+                    },
+                    "ask": "size",
+                    "limits": {
+                      "range": [
+                        1,
+                        100
+                      ]
+                    },
+                    "type": {
+                      "bounds": [
+                        "0",
+                        "4294967295"
+                      ],
+                      "is": "int"
+                    },
+                    "view": {
+                      "label": "Size"
+                    }
+                  }
+                ]
+              }
+            ],
+            "cases": "paging",
+            "name": "paging"
+          }
+        ],
+        "name": "Search"
+      }
+    },
+    "UpdateEdit": {
+      "form_version": 3,
+      "root": {
+        "is": "record",
+        "items": [
+          {
+            "absent": "keep",
+            "ask": "a",
+            "type": {
+              "arms": [
+                {
+                  "arm": "clear",
+                  "label": "Clear"
+                },
+                {
+                  "arm": "set",
+                  "items": [
+                    {
+                      "absent": "refused",
+                      "ask": "value",
+                      "empty": false,
+                      "type": {
+                        "is": "text"
+                      }
+                    }
+                  ],
+                  "label": "Set"
+                }
+              ],
+              "is": "choice",
+              "name": "patch",
+              "wire": "beside"
+            },
+            "view": {
+              "label": "A"
+            }
+          }
+        ],
+        "name": "UpdateEdit"
+      }
+    }
+  }
+}
