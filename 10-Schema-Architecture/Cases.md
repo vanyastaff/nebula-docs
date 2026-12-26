@@ -1,11 +1,14 @@
 ---
 title: Cases
 tags: [nebula, architecture, schema, proposal]
-status: under review
+status: not adopted
 created: 2026-12-26
 ---
 
 # Cases
+
+> [!IMPORTANT]
+> Decision of 2026-12-26: `nebula-schema` is not changed. This folder stays as research.
 
 A form stays an ordinary Rust type. "Show this only if" stops being a property of a field and becomes an arm of an enum that the
 server picks from the neighbouring answers. The code of a node gets the arm, and not a set of `Option`s that the check has already proved.

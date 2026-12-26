@@ -8,7 +8,10 @@ created: 2026-12-26
 # Schema architecture
 
 How should `nebula-schema` describe a form: what the author writes, what is checked, what is stored for years? This folder holds
-the research, the contest of designs, the prototypes and the winner that is now under review.
+the research, the contest of designs, the prototypes and the winner.
+
+> [!IMPORTANT]
+> Decision of 2026-12-26: `nebula-schema` is not changed. This folder stays as research.
 
 > [!NOTE]
 > Ideas and prototypes. What is built is in [vanyastaff/nebula](https://github.com/vanyastaff/nebula). Nothing there was changed.
